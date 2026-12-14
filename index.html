@@ -5608,6 +5608,47 @@ $('#rescan').addEventListener('click',()=>startRescan());
 R.savedS=()=>{$('#savedL').innerHTML=S.saved.map((k,i)=>lookCard(k,i,true)).join('')||`<p class="note">${T('noSaved')}</p>`;show('savedS')};
 $('#savedL').addEventListener('click',e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;S.saved.splice(+b.closest('.look').dataset.i,1);save();redraw()});
 
+// ---- test report: what a phone test did, without any photo or video ----
+// Saved on the phone; shared as a JSON file (share sheet, download or copy); sent to Supabase when SUPA is filled in.
+const SUPA={url:'',key:'',table:'test_reports'};// Supabase project URL and anon key; the table allows insert only
+const TL=(()=>{let id;try{id=localStorage.getItem('moda-test-id')}catch(e){}if(!id){id=Math.random().toString(36).slice(2,10);try{localStorage.setItem('moda-test-id',id)}catch(e){}}
+ const t0=Date.now(),ev=[],cam={};const log=(k,d)=>{ev.push({t:Math.round((Date.now()-t0)/100)/10,k,...(d||{})});if(ev.length>400)ev.shift()};
+ return{id,t0,ev,cam,log,run:new Date(t0).toISOString(),sent:null}})();
+window.addEventListener('error',e=>TL.log('error',{msg:String(e.message||e.error||'').slice(0,300),src:(e.filename||'').split('/').pop()+':'+(e.lineno||'')}));
+window.addEventListener('unhandledrejection',e=>TL.log('error',{msg:String((e.reason&&(e.reason.message||e.reason))||'').slice(0,300)}));
+Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!=='function')return;R[k]=function(...a){TL.log('page',{p:k});return f.apply(this,a)}});
+{const cs=camStart;camStart=async f=>{const t=Date.now(),ok=await cs(f);const tr=camS&&camS.getVideoTracks&&camS.getVideoTracks()[0],st=tr&&tr.getSettings?tr.getSettings():{};
+ if(ok)Object.assign(TL.cam,{facing:f,w:st.width,h:st.height,fps:st.frameRate,label:tr?String(tr.label||'').slice(0,60):''});TL.log('camera',{facing:f,ok,ms:Date.now()-t,w:st.width,h:st.height});return ok}}
+{const an=R.analyze;R.analyze=async(...a)=>{const t=Date.now();TL.log('analyze-start',{ai:!!(window.claude&&window.claude.use)});await an(...a);
+ const err=($('#anErr')||{}).textContent||'';TL.log('analyze-end',{ms:Date.now()-t,ok:!!S.an&&!err,err:err.slice(0,200)});if(S.an&&!err)tlSend('auto')}}
+function tlReport(){const n=navigator,sc=screen,o=(S.an&&S.an.olculer)||{};
+ return{app:'mode-assistent',version:'2026-12-14',tester:TL.id,run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
+  device:{ua:n.userAgent,platform:n.platform||'',screen:`${sc.width}x${sc.height}`,dpr:devicePixelRatio,viewport:`${innerWidth}x${innerHeight}`,touch:n.maxTouchPoints||0,mem:n.deviceMemory||null,cores:n.hardwareConcurrency||null,webgl:!!(window.AV3&&AV3.ok),ai:!!(window.claude&&window.claude.use),https:location.protocol==='https:',host:location.host},
+  camera:TL.cam,
+  input:{height:S.height,weight:S.weight,bmi:S.height?Math.round(S.weight/((S.height/100)**2)*10)/10:null,cut:S.cut,mode:S.mode},
+  shots:{ok:Object.keys(S.ok||{}).filter(k=>S.ok[k]),fails:S.fails||{},need:S.need||[],done:!!S.scanDone},
+  result:S.an?{demo:!!S.demo,measures:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[v&&v.cm,v&&v.guven]])),body:S.an.vucut_tipi||null,colour:S.an.renk?S.an.renk.sezon:null,asked:S.ask||[]}:null,
+  final:S.meas||{},events:TL.ev}}
+async function tlSend(why){if(!SUPA.url||!SUPA.key)return false;try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/'+SUPA.table,{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:TL.id,run:TL.run,why,report:tlReport()})});TL.sent=r.ok?new Date().toISOString():'HTTP '+r.status;TL.log('upload',{ok:r.ok,status:r.status});return r.ok}catch(e){TL.sent='error';TL.log('upload',{ok:false,msg:String(e.message||e)});return false}}
+{const L={de:{btn:'Testbericht',title:'Testbericht',note:'Notiz (Handy, Licht, Kleidung …)',share:'Teilen',dl:'Herunterladen',copy:'Kopieren',send:'An Server senden',copied:'Kopiert',sent:'Gesendet',nosrv:'Kein Server eingerichtet',fail:'Senden fehlgeschlagen',info:'Ohne Fotos und Videos: Gerät, Kamera, Schritte, Maße, Fehler.',close:'Schließen'},
+ en:{btn:'Test report',title:'Test report',note:'Note (phone, light, clothing …)',share:'Share',dl:'Download',copy:'Copy',send:'Send to server',copied:'Copied',sent:'Sent',nosrv:'No server set up',fail:'Sending failed',info:'No photos or videos: device, camera, steps, measurements, errors.',close:'Close'}};
+ const t=k=>(L[LANG]||L.en)[k];const st=document.createElement('style');st.textContent=`#tlBtn{position:fixed;left:10px;bottom:10px;z-index:50;font:600 12px/1 inherit;padding:8px 11px;border-radius:16px;border:1px solid #2a3542;background:rgba(14,18,24,.88);color:#cfe0f0}#tlBox{position:fixed;inset:auto 10px 10px 10px;max-width:440px;z-index:51;background:#0f141b;border:1px solid #2a3542;border-radius:14px;padding:14px;color:#e6eef6;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)}#tlBox[hidden]{display:none}#tlBox h3{margin:0 0 6px;font-size:15px}#tlBox pre{max-height:30vh;overflow:auto;background:#0a0e13;padding:8px;border-radius:8px;font-size:11px;white-space:pre-wrap}#tlBox input{width:100%;box-sizing:border-box;margin:6px 0;padding:8px;border-radius:8px;border:1px solid #2a3542;background:#0a0e13;color:inherit}#tlBox .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#tlBox button{padding:8px 11px;border-radius:10px;border:1px solid #2a3542;background:#1a222c;color:inherit;font:inherit}#tlMsg{min-height:16px;margin-top:6px;color:#9fd8ff}`;document.head.appendChild(st);
+ const b=document.createElement('button');b.id='tlBtn';b.type='button';document.body.appendChild(b);
+ const box=document.createElement('div');box.id='tlBox';box.hidden=true;box.setAttribute('role','dialog');document.body.appendChild(box);
+ const sum=r=>{const D=LANG==='de';return[`${r.device.platform} · ${r.device.screen} · DPR ${r.device.dpr}`,`${D?'Kamera':'Camera'}: ${r.camera.w||'–'}×${r.camera.h||'–'} ${r.camera.facing||''}`,`${D?'Eingabe':'Input'}: ${r.input.height} cm · ${r.input.weight} kg · BMI ${r.input.bmi}`,`${D?'Aufnahmen OK':'Shots OK'}: ${r.shots.ok.join(', ')||'–'}`,`${D?'Analyse':'Analysis'}: ${r.result?(r.result.demo?'Demo':'OK'):'–'} · ${D?'KI':'AI'} ${r.device.ai?(D?'ja':'yes'):(D?'nein':'no')}`,`${D?'Maße':'Measures'}: ${Object.keys(r.final).length}`,`${D?'Fehler':'Errors'}: ${r.events.filter(e=>e.k==='error').length}`,`Server: ${TL.sent||'–'}`].join('\n')};
+ const file=()=>{const r=tlReport();return{r,name:`moda-test-${r.tester}-${r.run.slice(0,16).replace(/[:T]/g,'-')}.json`,txt:JSON.stringify(r,null,1)}};
+ const draw=()=>{b.textContent=t('btn');const r=tlReport();box.innerHTML=`<h3>${t('title')}</h3><div>${t('info')}</div><input id="tlNote" placeholder="${t('note')}" value="${(box._note||'').replace(/"/g,'&quot;')}"><pre>${sum(r).replace(/</g,'&lt;')}</pre><div class="row"><button data-a="share">${t('share')}</button><button data-a="dl">${t('dl')}</button><button data-a="copy">${t('copy')}</button><button data-a="send">${t('send')}</button><button data-a="close">${t('close')}</button></div><div id="tlMsg"></div>`};
+ b.addEventListener('click',()=>{draw();box.hidden=false});
+ box.addEventListener('input',e=>{if(e.target.id==='tlNote')box._note=e.target.value});
+ box.addEventListener('click',async e=>{const a=e.target.closest('button')&&e.target.closest('button').dataset.a;if(!a)return;const m=$('#tlMsg'),f=file();
+  if(a==='close'){box.hidden=true;return}
+  if(a==='share'){try{const fl=new File([f.txt],f.name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[fl]}))await navigator.share({files:[fl],title:f.name});else if(navigator.share)await navigator.share({title:f.name,text:f.txt});else a2('dl')}catch(x){}return}
+  if(a==='dl'){a2('dl');return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(f.txt);m.textContent=t('copied')}catch(x){m.textContent=x.message}return}
+  if(a==='send'){if(!SUPA.url){m.textContent=t('nosrv');return}m.textContent='…';m.textContent=(await tlSend('button'))?t('sent'):t('fail')+' ('+TL.sent+')'}
+  function a2(){const u=URL.createObjectURL(new Blob([f.txt],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
+ draw();TL.log('start',{host:location.host})}
+
 applyStatic();
 if(ready())R.dash();else R.welcome();
 }
