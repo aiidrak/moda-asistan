@@ -5068,7 +5068,7 @@ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.cl
 
 let samp=null;
 // Outside Claude (e.g. GitHub Pages) the AI runs through our own Cloudflare Worker, which keeps the API key. Empty = no AI there.
-const AI_PROXY='';
+const AI_PROXY='https://moda-ai.gavssen.workers.dev/';
 const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
 const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
 async function AI(){if(samp)return samp;if(!window.claude||!window.claude.use){if(AI_PROXY){samp=proxySampler;return samp}return null}try{samp=await window.claude.use('sample')}catch(e){samp=null}return samp}
