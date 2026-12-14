@@ -5067,7 +5067,11 @@ function applyStatic(){document.documentElement.lang=LANG;document.querySelector
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('moda-lang',LANG)}catch(x){}applyStatic();if(cur&&cur!=='analyze'&&cur!=='gen'&&!S.scanning)redraw()});
 
 let samp=null;
-async function AI(){if(samp)return samp;if(!window.claude||!window.claude.use)return null;try{samp=await window.claude.use('sample')}catch(e){samp=null}return samp}
+// Outside Claude (e.g. GitHub Pages) the AI runs through our own Cloudflare Worker, which keeps the API key. Empty = no AI there.
+const AI_PROXY='';
+const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
+const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
+async function AI(){if(samp)return samp;if(!window.claude||!window.claude.use){if(AI_PROXY){samp=proxySampler;return samp}return null}try{samp=await window.claude.use('sample')}catch(e){samp=null}return samp}
 function stepper(el,labels){el.innerHTML=labels.map(l=>`<li><i></i>${esc(l)}</li>`).join('');const li=[...el.children];let i=0;li[0].classList.add('run');
  const t=setInterval(()=>{if(i<li.length-2){li[i].className='ok';li[i].firstChild.textContent='✓';i++;li[i].classList.add('run')}},2600);
  return{done(){clearInterval(t);li.forEach(x=>{x.className='ok';x.firstChild.textContent='✓'})},fail(){clearInterval(t);li.forEach(x=>x.classList.remove('run'))}}}
