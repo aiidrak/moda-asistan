@@ -363,7 +363,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 #heroRes.photo .tag{position:absolute;top:10px;left:10px;z-index:1}
 #heroRes.photo .credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:9px;z-index:1}
 #heroRes.photo{cursor:grab;touch-action:pan-y}#heroRes.photo .turn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-</style>
+.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
 </head>
 <body>
 <div class="top"><div class="bar">
@@ -498,6 +498,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 <section class="scr" id="looks">
  <div class="say"><div class="mono">M</div><p id="lkSay"></p></div>
  <div class="holo" id="lkHolo" style="margin:14px 0"></div>
+ <div id="lkTry" class="tryb"></div>
  <div class="navb"><button id="lkPrev" aria-label="←">←</button><button id="lkNext" aria-label="→">→</button></div>
  <div class="looks" id="lk" tabindex="0"></div>
  <p class="note" id="lkNote"></p>
@@ -512,7 +513,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
   </div>
   <div>
    <div id="dDue"></div>
-   <div class="holo sm" id="dHolo" style="margin-top:18px"></div>
+   <div class="holo sm" id="dHolo" style="margin-top:18px"></div><div id="dTry"></div>
    <h3 data-t="identity" style="margin-top:20px"></h3><div id="dMini"></div>
    <h3 style="margin-top:24px" data-t="savedLooks"></h3><div class="minis" id="dSaved"></div>
    <div class="cta"><button class="btn line" id="dProfile" data-t="seeProfile"></button><button class="link" id="dReset" data-t="reset"></button></div>
@@ -5660,6 +5661,60 @@ async function tlSend(why){if(!SUPA.url||!SUPA.key)return false;try{const r=awai
 // Test phase: a clothed capture is flagged but no longer blocks the scan, so the flow can be tried on phones. Set TEST_CLOTHED=false to require undressing again.
 const TEST_CLOTHED=true;
 {const _cs=checkShot;checkShot=async(k,b)=>{const r=await _cs(k,b);if(TEST_CLOTHED&&r&&!r.ok&&r.problem==='clothed'){const it=r.item||'';S.clothSeen=[...new Set([...(S.clothSeen||[]),it||k])];try{TL.log('clothed',{k,item:it})}catch(e){}const z=r.zone||{y:.33};S.warn={y:z.y,label:T('clothHere')+(it?' · '+it:'')+' · Test',plain:true,yellow:true};setTimeout(()=>{const st=$('#shotStat');if(st&&cur==='shot'){st.className='stat warn';st.textContent=T('clothHere')+(it?': '+it:'')+' · '+(LANG==='de'?'Testmodus, Scan läuft weiter':'test mode, scan continues')}},60);return{...r,ok:true,problem:'none',clothed:true}}return r}}
+// ---- Try-on: dress the user's own scan photo in a suggested look (Cloudflare Worker -> Workers AI FLUX.2 klein 4B) ----
+// The photo goes to our Worker and Cloudflare Workers AI only; results are kept on this phone (IndexedDB) as "recently tried".
+const TRY={busy:false,urls:[]};
+const tD=()=>LANG==='de';
+const tTx={btn:()=>tD()?'Auf mir anprobieren':'Try it on me',again:()=>tD()?'Neu berechnen':'Render again',av:()=>tD()?'Avatar zeigen':'Show avatar',me:()=>tD()?'Mich zeigen':'Show me',
+ work:()=>tD()?'Wird angezogen … (ca. 5 Sek.)':'Dressing you … (about 5 s)',noPh:()=>tD()?'Ganzkörperfoto wählen':'Choose a full-body photo',
+ ok:()=>tD()?'Ich bin einverstanden: Mein Foto wird nur zur Bildberechnung an unseren Server (Cloudflare) gesendet und dort nicht gespeichert.':'I agree: my photo is sent only to our server (Cloudflare) to render the image and is not stored there.',
+ off:()=>tD()?'Anprobieren funktioniert in der Web-App (aiidrak.github.io).':'Try-on works in the web app (aiidrak.github.io).',
+ recent:()=>tD()?'Zuletzt anprobiert':'Recently tried',none:()=>tD()?'Noch nichts anprobiert. Wähle einen Look und tippe „Auf mir anprobieren“.':'Nothing tried yet. Pick a look and tap “Try it on me”.',
+ err:()=>tD()?'Das hat nicht geklappt. Bitte erneut versuchen.':'That did not work. Please try again.',ai:()=>tD()?'KI-Bild · Passform siehe Größenangabe':'AI image · for fit see the size note'};
+const tryKey=k=>'try-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
+const tryList=()=>{try{return JSON.parse(localStorage.getItem('moda-tries')||'[]')}catch(e){return[]}};
+const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slice(0,8)))}catch(e){}};
+async function tryGet(key){const m=await DB.all();return m&&m[key]&&m[key].blob||null}
+const tryURL=b=>{const u=URL.createObjectURL(b);TRY.urls.push(u);if(TRY.urls.length>24)URL.revokeObjectURL(TRY.urls.shift());return u};
+function tryPrompt(k){const parts=(k.parcalar||[]).filter(p=>!/iç giyim/.test(p.tur||'')).map(p=>`${p.renk_adi||''} ${p.isim||''}${p.kesim?' ('+p.kesim+')':''}`.trim()).join('; ');
+ return `Virtual try-on. Image 0 shows the real person. Dress this exact person in this outfit: ${parts}. `+
+ `Keep the person from image 0 unchanged: the same face and facial features, same hair, same skin tone, same body shape and proportions`+(S.height?` (${S.height} cm, ${S.weight} kg)`:'')+`, same pose, same framing and the same background. `+
+ `Only the clothes change. Realistic fabric, natural fit and folds, photorealistic, full body from head to feet.`}
+async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);const r=Math.min(1,(box-8)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const d=c.toDataURL('image/jpeg',.9);const L=1152,s=L/Math.max(c.width,c.height),w=Math.round(c.width*s/16)*16,h=Math.round(c.height*s/16)*16;return{d,w,h}}
+async function runTry(k,photo){
+ const p=await tryShrink(photo);
+ const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
+ const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
+ const blob=await (await fetch(d.image)).blob();const key=tryKey(k);
+ await DB.put(key,{blob,type:'try',ad:k.ad,date:Date.now()});
+ trySetList([{key,ad:k.ad,date:Date.now()},...tryList().filter(x=>x.key!==key)]);
+ try{TL.log('tryon',{ad:k.ad,w:p.w,h:p.h})}catch(e){}
+ return blob}
+function tryPhoto(){return S.imgs&&(S.imgs.on||S.imgs.yan)||TRY.pick||null}
+async function renderTry(i){
+ const box=$('#lkTry');if(!box)return;const k=((S.looks&&S.looks.kombinler)||[])[i];if(!k){box.innerHTML='';return}
+ if(!AI_PROXY||/claude\.(ai|site)/.test(location.hostname)){box.innerHTML=`<p class="note">${esc(tTx.off())}</p>`;return}
+ const have=await tryGet(tryKey(k)),ok=localStorage.getItem('moda-try-ok')==='1',ph=tryPhoto();
+ box.innerHTML=`${have?`<figure class="tryimg"><img alt="${esc(k.ad)}" src="${tryURL(have)}"><figcaption>${esc(tTx.ai())}</figcaption></figure>`:''}
+  ${ok?'':`<label class="tryok"><input type="checkbox" id="tryOk"> ${esc(tTx.ok())}</label>`}
+  <div class="cta">${ph?'':`<span class="btn line" style="position:relative">${esc(tTx.noPh())}<input type="file" accept="image/*" capture="user" id="tryPick" style="position:absolute;inset:0;opacity:0"></span>`}
+  <button class="btn acc" id="tryGo" ${(!ph||!ok)?'disabled':''}>${esc(have?tTx.again():tTx.btn())}</button></div><p class="note" id="tryStat"></p>`;
+ const go=$('#tryGo'),chk=$('#tryOk'),pick=$('#tryPick');
+ if(chk)chk.onchange=()=>{if(chk.checked){localStorage.setItem('moda-try-ok','1')}go.disabled=!(chk.checked&&tryPhoto())};
+ if(pick)pick.onchange=()=>{if(pick.files[0]){TRY.pick=pick.files[0];renderTry(i)}};
+ go.onclick=async()=>{if(TRY.busy)return;TRY.busy=true;go.disabled=true;$('#tryStat').textContent=tTx.work();
+  try{await runTry(k,tryPhoto());await renderTry(i)}catch(e){try{TL.log('error',{msg:'tryon '+(e.message||e)})}catch(x){}const st=$('#tryStat');if(st)st.textContent=tTx.err()+' ('+String(e.message||e).slice(0,80)+')';go.disabled=false}
+  TRY.busy=false};
+}
+{const _dl=dressLook;dressLook=i=>{_dl(i);renderTry(i)}}
+async function renderRecent(){const box=$('#dTry');if(!box)return;const L=tryList();
+ if(!L.length){box.innerHTML=`<h3 style="margin-top:20px">${esc(tTx.recent())}</h3><p class="note">${esc(tTx.none())}</p>`;return}
+ const m=await DB.all();const ok=L.filter(x=>m&&m[x.key]&&m[x.key].blob);if(!ok.length){box.innerHTML='';return}
+ box.innerHTML=`<h3 style="margin-top:20px">${esc(tTx.recent())}</h3><figure class="tryimg big"><img alt="${esc(ok[0].ad)}" src="${tryURL(m[ok[0].key].blob)}"><figcaption>${esc(ok[0].ad)}</figcaption></figure>
+  <div class="trythumbs">${ok.slice(1,6).map(x=>`<button data-k="${esc(x.key)}" title="${esc(x.ad)}"><img alt="${esc(x.ad)}" src="${tryURL(m[x.key].blob)}"></button>`).join('')}</div>`;
+ box.querySelectorAll('.trythumbs button').forEach(b=>b.onclick=()=>{const x=ok.find(y=>y.key===b.dataset.k);if(!x)return;const f=box.querySelector('.tryimg img');f.src=tryURL(m[x.key].blob);box.querySelector('.tryimg figcaption').textContent=x.ad})}
+{const _d=R.dash;R.dash=()=>{_d();renderRecent()}}
 applyStatic();
 if(ready())R.dash();else R.welcome();
 }
