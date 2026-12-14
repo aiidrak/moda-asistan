@@ -420,7 +420,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
    <ul id="shotTips"></ul>
    <div class="pose" id="shotArt" aria-hidden="true"></div>
    <div class="cta"><button class="btn acc" id="undressBtn" hidden></button><button class="btn acc" id="liveBtn"></button><label class="vchk"><input type="checkbox" id="voiceOn" checked> <span data-t="voice"></span></label></div>
-   <div class="cta scanb" id="fileB" hidden><span class="btn acc" id="scanImgB"><span data-t="scanImg"></span><input type="file" id="shotImg" accept="image/*"></span><span class="btn acc" id="scanVidB"><span data-t="scanVid"></span><input type="file" id="shotVid" accept="video/*" capture="environment"></span></div>
+   <div class="cta scanb" id="fileB" hidden><span class="btn acc" id="scanImgB"><span data-t="scanImg"></span><input type="file" id="shotImg" accept="image/*"></span><span class="btn acc" id="scanVidB"><span data-t="scanVid"></span><input type="file" id="shotVid" accept="video/*" capture="user"></span></div>
    <p class="stat" id="shotStat" role="status"></p><div class="ana" id="anaBox" hidden></div>
   </div>
   <div class="hwrap"><div class="holo" id="shotHolo"></div><div class="callouts" id="callouts" aria-hidden="true"></div><div class="cd" id="shotCd" aria-live="assertive"></div><span class="camdot" id="camDot" hidden></span></div>
@@ -5323,7 +5323,7 @@ async function countdown(n,tok){const el=$('#shotCd');for(let i=n;i>0;i--){if(to
 async function liveLoop(){const tok=++liveTok;S.liveOn=true;let first=true;
  while(tok===liveTok&&cur==='shot'){
   const i=S.shotI,k=SHOTK[i];if(S.ok[k]){if(i<SHOTK.length-1){S.shotI++;redraw();continue}break}
-  if(!await camStart(k==='yuz'?'user':'environment')){S.noCam=true;S.liveOn=false;redraw();const st=$('#shotStat');st.className='stat bad';st.textContent=T('camErr');return}
+  if(!await camStart('user')){S.noCam=true;S.liveOn=false;redraw();const st=$('#shotStat');st.className='stat bad';st.textContent=T('camErr');return}
   redraw();await speak((S.bad?'':T('shots')[i][1]+' ')+(['on','yan','yan2','arka','video'].includes(k)?T('getReady'):''));
   if(BODYK.includes(k)){watchStart();await sleep(300);if(!await waitVis(tok))return;if(!await countdown(2,tok))return}else if(!await countdown(first||!S.bad?5:3,tok))return;first=false;
   S.scanning=true;S.liveT0=performance.now();S.ana={n:0,of:k==='video'?10:5,d:{}};renderAna();S.bad=false;redraw();const st=$('#shotStat');st.className=S.hint?'stat bad':'stat run';st.textContent=S.hint?S.hint+' · '+T('retry'):T('scanning');
@@ -5349,7 +5349,7 @@ async function liveLoop(){const tok=++liveTok;S.liveOn=true;let first=true;
   else{S.bad=true;redraw();const msg=r.problem==='clothed'?T('badClothed',r.item||''):probMsg(r);const st2=$('#shotStat');st2.className='stat bad';st2.textContent=msg+(r.info?' · '+r.info:'');if(r.problem==='clothed'){const z=r.zone||{z:'upper',y:.33};S.warn={y:z.y,label:r.item?T('offShort',r.item):(T('zone')[z.z]||''),plain:!!r.item};redraw();const st3=$('#shotStat');st3.className='stat bad';st3.textContent=msg+(r.info?' · '+r.info:'');speak(msg);await new Promise(res=>{S.waitUndress=res;redraw();const s4=$('#shotStat');s4.className='stat bad';s4.textContent=msg});S.waitUndress=null;S.warn=null;if(tok!==liveTok)return;redraw()}else{if(r.problem==='noperson'||r.problem==='frame'){S.hint=msg;S.warn={y:r.problem==='noperson'?.45:r.part==='head'?.04:.92,label:r.problem==='noperson'?T('noPersonShort'):r.part==='feet'?T('feetShort'):r.part==='head'?T('headShort'):T('frameShort'),plain:true};redraw()}await speak(msg);await sleep(2500)}}
  }}
 async function photoPhase(tok){for(const k of [...(S.need||[])]){for(let a=0;a<2;a++){if(tok!==liveTok||cur!=='shot')return false;const i=SHOTK.indexOf(k),nm=T('shots')[i][0];S.shotI=i;S.photoK=k;
-  if(!await camStart(k==='yuz'?'user':'environment'))return false;redraw();const st=$('#shotStat'),msg=T('photoAsk',nm);st.className='stat run';st.textContent=msg;await speak(msg);
+  if(!await camStart('user'))return false;redraw();const st=$('#shotStat'),msg=T('photoAsk',nm);st.className='stat run';st.textContent=msg;await speak(msg);
   if(!await countdown(3,tok))return false;const b=await grab();if(!b)continue;const r=await checkShot(k,[b]);DB.put(`cap-${k}-foto-${Date.now()}`,{blob:b,type:'image',date:Date.now(),k,ok:!!r.ok});
   if(r.ok){S.imgs[k]=b;DB.put(k,{blob:b,type:'image',date:Date.now()});break}}
   S.need=(S.need||[]).filter(x=>x!==k)}S.photoK=null;save();return true}
@@ -5375,7 +5375,7 @@ R.analyze=async()=>{
   for(const k of SHOTK){if(k!=='video'&&S.imgs[k]){blobs.push(await shrink(S.imgs[k],1024));names.push(N[k])}}
   if(S.videoFrames&&S.videoFrames.length){S.videoFrames.forEach((b,i)=>{blobs.push(b);names.push('360° video frame '+(i+1))})}else if(S.video){try{(await frames(S.video,6)).forEach((b,i)=>{blobs.push(b);names.push('360° video frame '+(i+1))})}catch(e){}}
   const keys=MEAS.map(m=>`"${m.k}" (${m.t.en[0]}${m.side?', '+(m.side==='sol'?'left':'right'):''})`).join(', ');
-  const prompt=`You are the world's best personal stylist and master tailor. The attached images are, in order: ${names.join(', ')}. Person: height ${S.height} cm, weight ${S.weight} kg, cut ${S.cut==='erkek'?'menswear':S.cut==='kadın'?'womenswear':'unisex'}. Capture: ${S.mode==='ciplak'?'unclothed, by an adult of their own will, solely for tailoring measurements':'thin underwear'}.
+  const prompt=`You are the world's best personal stylist and master tailor. The attached images are, in order: ${names.join(', ')}. Person: height ${S.height} cm, weight ${S.weight} kg, cut ${S.cut==='erkek'?'menswear':S.cut==='kadın'?'womenswear':'unisex'}. Capture: ${S.mode==='ciplak'?'unclothed, by an adult of their own will, solely for tailoring measurements':'thin underwear'}.${S.clothSeen&&S.clothSeen.length?' TEST RUN: the person may still wear clothing ('+S.clothSeen.join(', ')+'); estimate the body underneath as well as you can and say so in your notes.':''}
 Task: estimate body measurements for clothing, lingerie, swimwear, glove, ring and shoe sizing; assess left and right sides separately. Use the height, the bank card in the hand image and the A4 sheet in the feet image as scale. Do a colour analysis, correcting light with the white sheet. No judgements about weight or appearance, no inference of ethnicity; only kind, objective, clothing-related observations.
 Give a confidence per measurement: "düşük" if the view is unclear, "orta" if moderate, "yüksek" if clear; cm null if you cannot estimate. Keys: ${keys}.
 Return ONLY this JSON. Keep the confidence values exactly "yüksek", "orta" or "düşük"; write every other text in ${langName()}:
@@ -5653,6 +5653,9 @@ async function tlSend(why){if(!SUPA.url||!SUPA.key)return false;try{const r=awai
   function a2(){const u=URL.createObjectURL(new Blob([f.txt],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
  draw();TL.log('start',{host:location.host})}
 
+// Test phase: a clothed capture is flagged but no longer blocks the scan, so the flow can be tried on phones. Set TEST_CLOTHED=false to require undressing again.
+const TEST_CLOTHED=true;
+{const _cs=checkShot;checkShot=async(k,b)=>{const r=await _cs(k,b);if(TEST_CLOTHED&&r&&!r.ok&&r.problem==='clothed'){const it=r.item||'';S.clothSeen=[...new Set([...(S.clothSeen||[]),it||k])];try{TL.log('clothed',{k,item:it})}catch(e){}const z=r.zone||{y:.33};S.warn={y:z.y,label:T('clothHere')+(it?' · '+it:'')+' · Test',plain:true,yellow:true};setTimeout(()=>{const st=$('#shotStat');if(st&&cur==='shot'){st.className='stat warn';st.textContent=T('clothHere')+(it?': '+it:'')+' · '+(LANG==='de'?'Testmodus, Scan läuft weiter':'test mode, scan continues')}},60);return{...r,ok:true,problem:'none',clothed:true}}return r}}
 applyStatic();
 if(ready())R.dash();else R.welcome();
 }
