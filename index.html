@@ -5627,11 +5627,11 @@ window.addEventListener('unhandledrejection',e=>TL.log('error',{msg:String((e.re
 Object.keys(R).forEach(k=>{const f=R[k];if(typeof f!=='function')return;R[k]=function(...a){TL.log('page',{p:k});return f.apply(this,a)}});
 {const cs=camStart;camStart=async f=>{const t=Date.now(),ok=await cs(f);const tr=camS&&camS.getVideoTracks&&camS.getVideoTracks()[0],st=tr&&tr.getSettings?tr.getSettings():{};
  if(ok)Object.assign(TL.cam,{facing:f,w:st.width,h:st.height,fps:st.frameRate,label:tr?String(tr.label||'').slice(0,60):''});TL.log('camera',{facing:f,ok,ms:Date.now()-t,w:st.width,h:st.height});return ok}}
-{const an=R.analyze;R.analyze=async(...a)=>{const t=Date.now();TL.log('analyze-start',{ai:!!(window.claude&&window.claude.use)});await an(...a);
+{const an=R.analyze;R.analyze=async(...a)=>{const t=Date.now();TL.log('analyze-start',{ai:!!(window.claude&&window.claude.use)||(typeof AI_PROXY!=='undefined'&&!!AI_PROXY)});await an(...a);
  const err=($('#anErr')||{}).textContent||'';TL.log('analyze-end',{ms:Date.now()-t,ok:!!S.an&&!err,err:err.slice(0,200)});if(S.an&&!err)tlSend('auto')}}
 function tlReport(){const n=navigator,sc=screen,o=(S.an&&S.an.olculer)||{};
  return{app:'mode-assistent',version:'2026-12-14',tester:TL.id,run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
-  device:{ua:n.userAgent,platform:n.platform||'',screen:`${sc.width}x${sc.height}`,dpr:devicePixelRatio,viewport:`${innerWidth}x${innerHeight}`,touch:n.maxTouchPoints||0,mem:n.deviceMemory||null,cores:n.hardwareConcurrency||null,webgl:!!(window.AV3&&AV3.ok),ai:!!(window.claude&&window.claude.use),https:location.protocol==='https:',host:location.host},
+  device:{ua:n.userAgent,platform:n.platform||'',screen:`${sc.width}x${sc.height}`,dpr:devicePixelRatio,viewport:`${innerWidth}x${innerHeight}`,touch:n.maxTouchPoints||0,mem:n.deviceMemory||null,cores:n.hardwareConcurrency||null,webgl:!!(window.AV3&&AV3.ok),ai:!!(window.claude&&window.claude.use)||(typeof AI_PROXY!=='undefined'&&!!AI_PROXY),https:location.protocol==='https:',host:location.host},
   camera:TL.cam,
   input:{height:S.height,weight:S.weight,bmi:S.height?Math.round(S.weight/((S.height/100)**2)*10)/10:null,cut:S.cut,mode:S.mode},
   shots:{ok:Object.keys(S.ok||{}).filter(k=>S.ok[k]),fails:S.fails||{},need:S.need||[],done:!!S.scanDone},
