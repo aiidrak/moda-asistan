@@ -5206,7 +5206,7 @@ const shotArt=k=>({on:()=>cro('<path d="M52 150l-12 4M148 150l12 4" stroke="var(
 const FACE_ANG={on:0,yan:-Math.PI/2,yan2:Math.PI/2,arka:Math.PI,yuz:0,eller:-.25,ayaklar:-.25,video:null};
 const okN=()=>SHOTK.filter(k=>S.ok[k]).length;
 /* Updates: the phone may keep an old copy for a while. Check for a newer version on start and when the app comes back; offer one tap to load it. */
-const BUILD='20261215214933';
+const BUILD='20261215215237';
 async function upCheck(manual){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(new RegExp('BUILD'+"='(\\w+)';"));const nb=m&&m[1];
  if(nb&&nb!==BUILD){upBar(true);return true}if(manual){const b=$('#upBtn');if(b)b.textContent=LANG==='de'?'Aktuell ✓':'Up to date ✓'}}catch(e){}return false}
 function upGo(){location.replace(location.pathname+'?u='+Date.now())}
@@ -5795,13 +5795,13 @@ const TEST_CLOTHED=true;
 // The photo goes to our Worker and Cloudflare Workers AI only; results are kept on this phone (IndexedDB) as "recently tried".
 const TRY={busy:false,urls:[]};
 const tD=()=>LANG==='de';
-const tTx={btn:()=>tD()?'Auf mir anprobieren':'Try it on me',timer:()=>tD()?'Foto mit Selbstauslöser (10 s)':'Self-timer photo (10 s)',timerHint:()=>tD()?'Stell das Handy ab, geh 2–3 m zurück, ganzer Körper ins Bild.':'Put the phone down, step back 2–3 m, whole body in frame.',cancel:()=>tD()?'Abbrechen':'Cancel',camErr:()=>tD()?'Kamera nicht verfügbar':'Camera not available',again:()=>tD()?'Neu berechnen':'Render again',av:()=>tD()?'Avatar zeigen':'Show avatar',me:()=>tD()?'Mich zeigen':'Show me',
+const tTx={btn:()=>tD()?'Auf mir anprobieren':'Try it on me',timer:()=>tD()?'Foto mit Selbstauslöser (10 s)':'Self-timer photo (10 s)',timerHint:()=>tD()?'Handy auf Brusthöhe aufstellen (z. B. Regal oder Stuhl mit Büchern), nicht auf den Boden. 2–3 m zurückgehen, ganzer Körper ins Bild.':'Stand the phone at chest height (e.g. a shelf or a chair with books), not on the floor. Step back 2–3 m, whole body in frame.',cancel:()=>tD()?'Abbrechen':'Cancel',camErr:()=>tD()?'Kamera nicht verfügbar':'Camera not available',again:()=>tD()?'Neu berechnen':'Render again',av:()=>tD()?'Avatar zeigen':'Show avatar',me:()=>tD()?'Mich zeigen':'Show me',
  work:()=>tD()?'Wird angezogen … (ca. 5 Sek.)':'Dressing you … (about 5 s)',noPh:()=>tD()?'Ganzkörperfoto wählen':'Choose a full-body photo',
  ok:()=>tD()?'Ich bin einverstanden: Mein Foto wird nur zur Bildberechnung an unseren Server (Cloudflare) gesendet und dort nicht gespeichert.':'I agree: my photo is sent only to our server (Cloudflare) to render the image and is not stored there.',
  off:()=>tD()?'Anprobieren funktioniert in der Web-App (aiidrak.github.io).':'Try-on works in the web app (aiidrak.github.io).',
  recent:()=>tD()?'Zuletzt anprobiert':'Recently tried',none:()=>tD()?'Noch nichts anprobiert. Wähle einen Look und tippe „Auf mir anprobieren“.':'Nothing tried yet. Pick a look and tap “Try it on me”.',
  err:()=>tD()?'Das hat nicht geklappt. Bitte erneut versuchen.':'That did not work. Please try again.',ai:()=>tD()?'KI-Bild · Passform siehe Größenangabe':'AI image · for fit see the size note'};
-const TRYV='v2';// bump when the try-on prompt changes, so old cached pictures are not shown again
+const TRYV='v3';// bump when the try-on prompt changes, so old cached pictures are not shown again
 const tryKey=k=>'try-'+TRYV+'-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
 const tryList=()=>{try{return JSON.parse(localStorage.getItem('moda-tries')||'[]')}catch(e){return[]}};
 const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slice(0,8)))}catch(e){}};
@@ -5810,8 +5810,8 @@ const tryURL=b=>{const u=URL.createObjectURL(b);TRY.urls.push(u);if(TRY.urls.len
 function tryPrompt(k){const parts=(k.parcalar||[]).filter(p=>!/iç giyim/.test(p.tur||'')).map(p=>`${p.renk_adi||''} ${p.isim||''}${p.kesim?' ('+p.kesim+')':''}`.trim()).join('; ');
  return `Virtual try-on, luxury fashion photo. Image 0 shows the real person. Dress this exact person in exactly this outfit and nothing else: ${parts}. `+
  `Remove every garment from image 0 that is not part of this outfit, including coats, jackets, scarves and shoes; if the outfit has no outerwear, the person wears no coat or jacket. `+
- `Keep the person unchanged: the same face and facial features, glasses if worn, same hair, same skin tone, same body shape, belly and proportions`+(S.height?` (${S.height} cm, ${S.weight} kg)`:'')+`. `+
- `Show the person standing upright, full body from head to feet, seen straight at chest height with natural proportions, in front of a plain warm light-grey studio wall with soft even light. `+
+ `Keep the person unchanged: the same face and facial features; if the person wears glasses, keep exactly the same clear prescription glasses and frame, never sunglasses or tinted lenses, and never add glasses if there are none; same hair, same skin tone, same body shape, belly and proportions`+(S.height?` (${S.height} cm, ${S.weight} kg)`:'')+`. `+
+ `Show the person standing upright, full body from head to feet, re-framed as if photographed straight on from chest height with a 50 mm lens: no low or high angle, no foreshortening, natural leg length and proportions. Replace the whole background with a plain seamless warm light-grey studio wall and floor with soft even light; keep nothing of the original room, furniture, kitchen or objects. `+
  `Realistic fabric, true colors, natural fit and folds for this body, photorealistic.`}
 async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);const r=Math.min(1,(box-8)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  const d=c.toDataURL('image/jpeg',.9);const L=1152,s=L/Math.max(c.width,c.height),w=Math.round(c.width*s/16)*16,h=Math.round(c.height*s/16)*16;return{d,w,h}}
@@ -5847,7 +5847,7 @@ function alertNote(t){const x=$('#tryStat');if(x)x.textContent=t}
 function snap(v){const c=document.createElement('canvas');c.width=v.videoWidth||720;c.height=v.videoHeight||1280;c.getContext('2d').drawImage(v,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
 /* Self-timer: 10 s countdown, then the person turns once (8 s); one frame per 45°. Frame 0 = front photo. */
 Object.assign(tTx,{
- v1:()=>tD()?'Hallo, schön, dass du da bist. Stell dein Handy bitte hochkant ab, so dass die Kamera zu dir schaut. Dann geh in Ruhe zwei bis drei Schritte zurück, bis du von Kopf bis Fuß im Bild bist.':'Hello, lovely to have you here. Please stand your phone upright, with the camera looking at you. Then, in your own time, step back two or three steps until you are in the picture from head to toe.',
+ v1:()=>tD()?'Hallo, schön, dass du da bist. Stell dein Handy bitte hochkant auf Brusthöhe ab, zum Beispiel auf ein Regal, nicht auf den Boden, so dass die Kamera gerade zu dir schaut. Dann geh in Ruhe zwei bis drei Schritte zurück, bis du von Kopf bis Fuß im Bild bist.':'Hello, lovely to have you here. Please stand your phone upright at chest height, for example on a shelf, not on the floor, with the camera looking straight at you. Then, in your own time, step back two or three steps until you are in the picture from head to toe.',
  v2:()=>tD()?'Wunderbar. Steh ganz entspannt und gerade, die Arme leicht vom Körper, und schau zur Kamera.':'Wonderful. Stand relaxed and straight, arms slightly away from your body, and look at the camera.',
  v3:()=>tD()?'Ich zähle jetzt langsam bis zum Foto.':'I will now count down slowly to the photo.',
  v4:()=>tD()?'Und bitte kurz stillhalten.':'And please hold still for a moment.',
