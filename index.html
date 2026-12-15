@@ -5759,7 +5759,8 @@ const tTx={btn:()=>tD()?'Auf mir anprobieren':'Try it on me',timer:()=>tD()?'Fot
  off:()=>tD()?'Anprobieren funktioniert in der Web-App (aiidrak.github.io).':'Try-on works in the web app (aiidrak.github.io).',
  recent:()=>tD()?'Zuletzt anprobiert':'Recently tried',none:()=>tD()?'Noch nichts anprobiert. Wähle einen Look und tippe „Auf mir anprobieren“.':'Nothing tried yet. Pick a look and tap “Try it on me”.',
  err:()=>tD()?'Das hat nicht geklappt. Bitte erneut versuchen.':'That did not work. Please try again.',ai:()=>tD()?'KI-Bild · Passform siehe Größenangabe':'AI image · for fit see the size note'};
-const tryKey=k=>'try-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
+const TRYV='v2';// bump when the try-on prompt changes, so old cached pictures are not shown again
+const tryKey=k=>'try-'+TRYV+'-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
 const tryList=()=>{try{return JSON.parse(localStorage.getItem('moda-tries')||'[]')}catch(e){return[]}};
 const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slice(0,8)))}catch(e){}};
 async function tryGet(key){const m=await DB.all();return m&&m[key]&&m[key].blob||null}
