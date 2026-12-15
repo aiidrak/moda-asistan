@@ -363,7 +363,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 #heroRes.photo .tag{position:absolute;top:10px;left:10px;z-index:1}
 #heroRes.photo .credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:9px;z-index:1}
 #heroRes.photo{cursor:grab;touch-action:pan-y}#heroRes.photo .turn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
+#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryimg.spin img{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
 </head>
 <body>
 <div class="top"><div class="bar">
@@ -5691,7 +5691,6 @@ async function runTry(k,photo){
  trySetList([{key,ad:k.ad,date:Date.now()},...tryList().filter(x=>x.key!==key)]);
  try{TL.log('tryon',{ad:k.ad,w:p.w,h:p.h})}catch(e){}
  return blob}
-function tryPhoto(){return TRY.pick||S.imgs&&(S.imgs.on||S.imgs.yan)||TRY.auto||null}
 function vidFrame(b){return new Promise(res=>{try{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(b);let done=false;const end=x=>{if(done)return;done=true;URL.revokeObjectURL(u);res(x)};
  v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{try{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(x=>end(x),'image/jpeg',.9)}catch(e){end(null)}};v.onerror=()=>end(null);setTimeout(()=>end(null),6000);v.src=u;v.load()}catch(e){res(null)}})}
 async function tryFindPhoto(){let p=tryPhoto();if(p)return p;
@@ -5699,36 +5698,79 @@ async function tryFindPhoto(){let p=tryPhoto();if(p)return p;
   const vids=[S.video,...Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&v.type==='video').map(([k,v])=>v.blob)].filter(Boolean);for(const vb of vids){const f=await vidFrame(vb);if(f){TRY.auto=f;return f}}}catch(e){}
  return null}
 
+const NTURN=8;
+Object.assign(tTx,{
+ rec:()=>tD()?'Rundum-Video aufnehmen (10 s Vorlauf)':'Record turn-around video (10 s countdown)',
+ redo:()=>tD()?'Neu aufnehmen':'Record again',
+ recHint:()=>tD()?'Stell das Handy ab, geh 2–3 m zurück, ganzer Körper ins Bild.':'Put the phone down, step back 2–3 m, whole body in frame.',
+ turnNow:()=>tD()?'Jetzt langsam einmal um dich selbst drehen':'Now turn around slowly once',
+ spin:()=>tD()?'360° auf mir ansehen':'See 360° on me',
+ spinWork:(n)=>tD()?`360° wird berechnet … ${n}/${NTURN}`:`Rendering 360° … ${n}/${NTURN}`,
+ drag:()=>tD()?'Zum Drehen wischen':'Swipe to rotate',
+ same:()=>tD()?'Dein Foto wird für alle Looks verwendet.':'Your photo is used for every look.'});
 function beep(f,d){try{const A=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+d)}catch(e){}}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=tD()?'de-DE':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function alertNote(t){const x=$('#tryStat');if(x)x.textContent=t}
-async function timerShot(sec){try{beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)();beep.a.resume&&beep.a.resume()}catch(e){}
+function snap(v){const c=document.createElement('canvas');c.width=v.videoWidth||720;c.height=v.videoHeight||1280;c.getContext('2d').drawImage(v,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
+/* Self-timer: 10 s countdown, then the person turns once (8 s); one frame per 45°. Frame 0 = front photo. */
+async function timerTurn(sec=10,turnS=8){try{beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)();beep.a.resume&&beep.a.resume()}catch(e){}
  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920}},audio:false})}catch(e){alertNote(tTx.camErr());return null}
- const ov=document.createElement('div');ov.id='tsOv';ov.innerHTML=`<video playsinline muted autoplay></video><div class="tsN"></div><p class="tsH">${esc(tTx.timerHint())}</p><button class="btn line" id="tsX">${esc(tTx.cancel())}</button>`;document.body.appendChild(ov);
+ const ov=document.createElement('div');ov.id='tsOv';ov.innerHTML=`<video playsinline muted autoplay></video><div class="tsN"></div><p class="tsH">${esc(tTx.recHint())}</p><button class="btn line" id="tsX">${esc(tTx.cancel())}</button>`;document.body.appendChild(ov);
  const v=ov.querySelector('video');v.srcObject=st;try{await v.play()}catch(e){}
- let stop=false;ov.querySelector('#tsX').onclick=()=>{stop=true};
- const fin=()=>{st.getTracks().forEach(t=>t.stop());ov.remove()};
- for(let n=sec;n>0;n--){if(stop){fin();return null}ov.querySelector('.tsN').textContent=n;beep(n<=3?880:660,.12);await new Promise(r=>setTimeout(r,1000))}
- if(stop){fin();return null}
- ov.querySelector('.tsN').textContent='';beep(1320,.25);
- const c=document.createElement('canvas');c.width=v.videoWidth||720;c.height=v.videoHeight||1280;c.getContext('2d').drawImage(v,0,0,c.width,c.height);fin();
- return await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
-async function renderTry(i){
+ let stop=false;ov.querySelector('#tsX').onclick=()=>{stop=true};const N=ov.querySelector('.tsN'),H=ov.querySelector('.tsH');
+ const fin=()=>{st.getTracks().forEach(t=>t.stop());ov.remove()};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ say(tTx.recHint());
+ for(let n=sec;n>0;n--){if(stop){fin();return null}N.textContent=n;beep(n<=3?880:660,.12);await wait(1000)}
+ const frames=[];beep(1320,.25);N.textContent='0°';const front=await snap(v);frames.push(front);
+ H.textContent=tTx.turnNow();say(tTx.turnNow());
+ const t0=performance.now();for(let i=1;i<NTURN;i++){const due=t0+i*turnS*1000/NTURN;while(performance.now()<due){if(stop){fin();return null}await wait(40)}N.textContent=(i*360/NTURN)+'°';beep(660,.06);frames.push(await snap(v))}
+ await wait(500);beep(1320,.3);fin();
+ for(let i=0;i<frames.length;i++)await DB.put('trym-'+i,{blob:frames[i],type:'trym',date:Date.now()});
+ TRY.me=front;TRY.turn=frames;TL&&TL.log&&TL.log('turnvideo',{n:frames.length});return frames}
+async function tryLoadMe(){if(TRY.me!==undefined)return;try{const m=await DB.all();const f=[];for(let i=0;i<NTURN;i++){const x=m&&m['trym-'+i];if(x&&x.blob)f.push(x.blob)}TRY.me=f[0]||null;TRY.turn=f.length===NTURN?f:null}catch(e){TRY.me=null}}
+function turnKey(k,i){return tryKey(k)+'-a'+i}
+async function runTurn(k,base,onStep){const frames=TRY.turn;if(!frames)throw new Error('no video');
+ const g=await tryShrink(base,512);const out=[];
+ for(let i=0;i<frames.length;i++){onStep&&onStep(i+1);const ex=await tryGet(turnKey(k,i));if(ex){out.push(ex);continue}
+  let blob;if(i===0){blob=base}else{const p=await tryShrink(frames[i]);
+   const prompt=`Virtual try-on, view ${i*360/NTURN} degrees around the person. Image 0 shows the real person from this angle. Image 1 shows the same person wearing the target outfit from the front. Dress the person in image 0 in exactly the same outfit as in image 1: same garments, colors, fabrics and lengths. Keep image 0 unchanged otherwise: same pose, same viewing angle, same face, hair, skin tone, body shape, framing and background. Photorealistic, full body.`;
+   const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});
+   const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));blob=await (await fetch(d.image)).blob()}
+  await DB.put(turnKey(k,i),{blob,type:'tryturn',date:Date.now()});out.push(blob)}
+ TL&&TL.log&&TL.log('tryon360',{ad:k.ad});return out}
+function spinView(box,blobs,cap){const urls=blobs.map(b=>tryURL(b));let a=0,x0=null,auto=true;
+ box.innerHTML=`<figure class="tryimg spin"><img alt="" src="${urls[0]}" draggable="false"><figcaption>${esc(cap)} · ${esc(tTx.drag())}</figcaption></figure>`;
+ const im=box.querySelector('img');const set=()=>{const n=urls.length;im.src=urls[((Math.round(a)%n)+n)%n]};
+ im.onpointerdown=e=>{x0=e.clientX;auto=false;im.setPointerCapture(e.pointerId)};im.onpointermove=e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>28){a+=dx>0?-1:1;x0=e.clientX;set()}};im.onpointerup=()=>{x0=null};
+ const tick=()=>{if(!im.isConnected)return;if(auto){a+=1;set()}setTimeout(tick,700)};setTimeout(tick,1200)}
+async function renderTry(i,autoRun){
  const box=$('#lkTry');if(!box)return;const k=((S.looks&&S.looks.kombinler)||[])[i];if(!k){box.innerHTML='';return}
  if(!AI_PROXY||/claude\.(ai|site)/.test(location.hostname)){box.innerHTML=`<p class="note">${esc(tTx.off())}</p>`;return}
+ await tryLoadMe();
  const have=await tryGet(tryKey(k)),ok=localStorage.getItem('moda-try-ok')==='1',ph=await tryFindPhoto();
- box.innerHTML=`${have?`<figure class="tryimg"><img alt="${esc(k.ad)}" src="${tryURL(have)}"><figcaption>${esc(tTx.ai())}</figcaption></figure>`:''}
+ let spun=null;if(have&&TRY.turn){const a=[];for(let j=0;j<NTURN;j++){const b=await tryGet(turnKey(k,j));if(!b)break;a.push(b)}if(a.length===NTURN)spun=a}
+ box.innerHTML=`<div id="tryView">${have?`<figure class="tryimg"><img alt="${esc(k.ad)}" src="${tryURL(have)}"><figcaption>${esc(tTx.ai())}</figcaption></figure>`:''}</div>
   ${ok?'':`<label class="tryok"><input type="checkbox" id="tryOk"> ${esc(tTx.ok())}</label>`}
-  <div class="cta">${ph?'':`<span class="btn line" style="position:relative">${esc(tTx.noPh())}<input type="file" accept="image/*" capture="user" id="tryPick" style="position:absolute;inset:0;opacity:0"></span>`}
-  <button class="btn ${ph?'line':'acc'}" id="tryTimer">${esc(tTx.timer())}</button><button class="btn acc" id="tryGo" ${(!ph||!ok)?'disabled':''}>${esc(have?tTx.again():tTx.btn())}</button></div><p class="note" id="tryStat"></p>`;
- const go=$('#tryGo'),chk=$('#tryOk'),pick=$('#tryPick');
- if(chk)chk.onchange=()=>{if(chk.checked){localStorage.setItem('moda-try-ok','1')}go.disabled=!(chk.checked&&tryPhoto())};
- $('#tryTimer').onclick=async()=>{const b=await timerShot(10);if(b){TRY.pick=b;await renderTry(i);const g=$('#tryGo');if(g&&!g.disabled)g.click()}};
- if(pick)pick.onchange=()=>{if(pick.files[0]){TRY.pick=pick.files[0];renderTry(i)}};
- go.onclick=async()=>{if(TRY.busy)return;TRY.busy=true;go.disabled=true;$('#tryStat').textContent=tTx.work();
-  try{await runTry(k,await tryFindPhoto());await renderTry(i)}catch(e){try{TL.log('error',{msg:'tryon '+(e.message||e)})}catch(x){}const st=$('#tryStat');if(st)st.textContent=tTx.err()+' ('+String(e.message||e).slice(0,80)+')';go.disabled=false}
+  <div class="cta">
+  ${ph?'':`<button class="btn acc" id="tryRec">${esc(tTx.rec())}</button><span class="btn line" style="position:relative">${esc(tTx.noPh())}<input type="file" accept="image/*" id="tryPick" style="position:absolute;inset:0;opacity:0"></span>`}
+  ${ph&&!have?`<button class="btn acc" id="tryGo" ${ok?'':'disabled'}>${esc(tTx.btn())}</button>`:''}
+  ${have&&TRY.turn&&!spun?`<button class="btn acc" id="trySpin" ${ok?'':'disabled'}>${esc(tTx.spin())}</button>`:''}
+  ${ph?`<button class="btn line" id="tryRec">${esc(tTx.redo())}</button>`:''}
+  </div><p class="note" id="tryStat">${ph&&!have?esc(tTx.same()):''}</p>`;
+ if(spun)spinView($('#tryView'),spun,k.ad);
+ const go=$('#tryGo'),chk=$('#tryOk'),pick=$('#tryPick'),rec=$('#tryRec'),spin=$('#trySpin');
+ if(chk)chk.onchange=()=>{if(chk.checked){localStorage.setItem('moda-try-ok','1');renderTry(i,true)}};
+ if(pick)pick.onchange=async()=>{if(pick.files[0]){TRY.pick=pick.files[0];await DB.put('trym-0',{blob:TRY.pick,type:'trym',date:Date.now()});TRY.me=TRY.pick;renderTry(i,true)}};
+ if(rec)rec.onclick=async()=>{const f=await timerTurn();if(f){TRY.pick=null;const m=await DB.all();for(const key of Object.keys(m||{}))if(/^try-/.test(key))await DB.del(key);trySetList([]);renderTry(i,true)}};
+ const busy=async(fn)=>{if(TRY.busy)return;TRY.busy=true;box.querySelectorAll('.cta button').forEach(b=>b.disabled=true);
+  try{await fn();await renderTry(i)}catch(e){try{TL.log('error',{msg:'tryon '+(e.message||e)})}catch(x){}alertNote(tTx.err()+' ('+String(e.message||e).slice(0,80)+')');box.querySelectorAll('.cta button').forEach(b=>b.disabled=false)}
   TRY.busy=false};
+ if(go)go.onclick=()=>busy(async()=>{alertNote(tTx.work());await runTry(k,await tryFindPhoto())});
+ if(spin)spin.onclick=()=>busy(async()=>{await runTurn(k,have,n=>alertNote(tTx.spinWork(n)))});
+ if(autoRun&&go&&ok&&!TRY.busy)go.click();
 }
-{const _dl=dressLook;dressLook=i=>{_dl(i);renderTry(i)}}
+function tryPhoto(){return TRY.pick||TRY.me||S.imgs&&(S.imgs.on||S.imgs.yan)||TRY.auto||null}
+{const _dl=dressLook;dressLook=i=>{_dl(i);renderTry(i,true)}}
 async function renderRecent(){const box=$('#dTry');if(!box)return;const L=tryList();
  if(!L.length){box.innerHTML=`<h3 style="margin-top:20px">${esc(tTx.recent())}</h3><p class="note">${esc(tTx.none())}</p>`;return}
  const m=await DB.all();const ok=L.filter(x=>m&&m[x.key]&&m[x.key].blob);if(!ok.length){box.innerHTML='';return}
