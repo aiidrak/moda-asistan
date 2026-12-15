@@ -5765,13 +5765,15 @@ const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slic
 async function tryGet(key){const m=await DB.all();return m&&m[key]&&m[key].blob||null}
 const tryURL=b=>{const u=URL.createObjectURL(b);TRY.urls.push(u);if(TRY.urls.length>24)URL.revokeObjectURL(TRY.urls.shift());return u};
 function tryPrompt(k){const parts=(k.parcalar||[]).filter(p=>!/iç giyim/.test(p.tur||'')).map(p=>`${p.renk_adi||''} ${p.isim||''}${p.kesim?' ('+p.kesim+')':''}`.trim()).join('; ');
- return `Virtual try-on. Image 0 shows the real person. Dress this exact person in this outfit: ${parts}. `+
- `Keep the person from image 0 unchanged: the same face and facial features, same hair, same skin tone, same body shape and proportions`+(S.height?` (${S.height} cm, ${S.weight} kg)`:'')+`, same pose, same framing and the same background. `+
- `Only the clothes change. Realistic fabric, natural fit and folds, photorealistic, full body from head to feet.`}
+ return `Virtual try-on, luxury fashion photo. Image 0 shows the real person. Dress this exact person in exactly this outfit and nothing else: ${parts}. `+
+ `Remove every garment from image 0 that is not part of this outfit, including coats, jackets, scarves and shoes; if the outfit has no outerwear, the person wears no coat or jacket. `+
+ `Keep the person unchanged: the same face and facial features, glasses if worn, same hair, same skin tone, same body shape, belly and proportions`+(S.height?` (${S.height} cm, ${S.weight} kg)`:'')+`. `+
+ `Show the person standing upright, full body from head to feet, seen straight at chest height with natural proportions, in front of a plain warm light-grey studio wall with soft even light. `+
+ `Realistic fabric, true colors, natural fit and folds for this body, photorealistic.`}
 async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);const r=Math.min(1,(box-8)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  const d=c.toDataURL('image/jpeg',.9);const L=1152,s=L/Math.max(c.width,c.height),w=Math.round(c.width*s/16)*16,h=Math.round(c.height*s/16)*16;return{d,w,h}}
 async function runTry(k,photo){
- const p=await tryShrink(photo);
+ const p=await tryShrink(photo,768);
  const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
  const blob=await (await fetch(d.image)).blob();const key=tryKey(k);
