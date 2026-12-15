@@ -1,6 +1,7 @@
 // Mode-Assistent AI proxy (Cloudflare Worker).
 // The page posts {prompt, images:[dataURL...], tier}; this Worker adds the secret API key and asks Claude.
 // Secrets/vars to set in Cloudflare: ANTHROPIC_API_KEY (secret), ALLOWED_ORIGINS (comma list, e.g. https://aiidrak.github.io)
+// Body {mode:'find', pieces:[{isim,renk,kesim,tur,size}], cut} -> {items:[{i,shop,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
 // Binding for try-on: Workers AI, variable name AI. Body {mode:'tryon', person:dataURL, garment?:dataURL, prompt, seed?} -> {image:dataURL}
 // Photos sent here go only to Cloudflare Workers AI, which does not store inputs or train on them.
 // Raw HTTP is used on purpose: this file is pasted into the Cloudflare dashboard editor, which has no npm build step.
@@ -27,6 +28,7 @@ export default {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'bad json' }, 400, h); }
     if (body.mode === 'tryon') return tryon(body, env, h);
+    if (body.mode === 'find') return findProducts(body, env, h);
     const prompt = String(body.prompt || '').slice(0, 20000);
     const images = Array.isArray(body.images) ? body.images.slice(0, MAX_IMAGES) : [];
     if (!prompt) return json({ error: 'no prompt' }, 400, h);
@@ -90,4 +92,52 @@ async function tryon(body, env, h) {
   } catch (e) {
     return json({ error: String(e && e.message || e).slice(0, 300) }, 502, h);
   }
+}
+
+const SHOP_DOMAINS = ['zalando.de', 'aboutyou.de', 'cos.com', 'hm.com', 'asos.com'];
+async function callClaude(env, payload) {
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'anthropic-beta': 'server-side-fallback-2026-07-01', 'content-type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return { ok: r.ok, status: r.status, out: await r.json().catch(() => ({})) };
+}
+async function findProducts(body, env, h) {
+  const pieces = (Array.isArray(body.pieces) ? body.pieces : []).slice(0, 6).map((p, i) => ({
+    i, type: String(p.tur || '').slice(0, 40), name: String(p.isim || '').slice(0, 120), colour: String(p.renk || '').slice(0, 60),
+    cut: String(p.kesim || '').slice(0, 60), size: String(p.size || '').slice(0, 30) }));
+  if (!pieces.length) return json({ error: 'no pieces' }, 400, h);
+  const gender = /erkek|herren|men/i.test(String(body.cut || '')) ? 'men' : 'women';
+  const prompt = `Find real products to buy for this outfit (${gender}'s fashion, German shops).\n` +
+    `Pieces (JSON): ${JSON.stringify(pieces)}\n` +
+    `For each piece, search only these shops: ${SHOP_DOMAINS.join(', ')}. Pick one product that is listed right now and matches the type, colour and cut as closely as possible. ` +
+    `The url must be the product detail page of that single product (not a search, category or brand page). Open the page with web_fetch to confirm it exists and to check whether the given size is in stock. ` +
+    `Answer with JSON only, no other text: {"items":[{"i":0,"shop":"Zalando","url":"https://...","title":"...","price":"49,95 €","image":"https://... product image url or empty","size":"M","inStock":true|false|null}]}. ` +
+    `Use null for inStock when the page does not show stock per size. Leave out a piece only if nothing fitting exists.`;
+  const tools = [
+    { type: 'web_search_20260318', name: 'web_search', max_uses: 8, allowed_domains: SHOP_DOMAINS },
+    { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: 8, allowed_domains: SHOP_DOMAINS },
+  ];
+  const messages = [{ role: 'user', content: prompt }];
+  let container, out;
+  for (let turn = 0; turn < 5; turn++) {
+    const payload = { model: MODEL, max_tokens: 16000, output_config: { effort: 'low' }, fallbacks: 'default', tools, messages };
+    if (container) payload.container = container;
+    const r = await callClaude(env, payload);
+    out = r.out;
+    if (!r.ok) return json({ error: (out.error && (out.error.message || out.error.type)) || 'upstream', status: r.status }, r.status === 429 ? 429 : 502, h);
+    if (out.container && out.container.id) container = out.container.id;
+    if (out.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: out.content });
+  }
+  if (out.stop_reason === 'refusal') return json({ error: 'refusal' }, 422, h);
+  const text = (out.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const m = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
+  let items = [];
+  try { items = JSON.parse(m).items || []; } catch { return json({ error: 'no json', text: text.slice(0, 300) }, 502, h); }
+  const okUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && SHOP_DOMAINS.some(d => x.hostname === d || x.hostname.endsWith('.' + d)); } catch { return false; } };
+  items = items.filter(x => x && okUrl(x.url)).map(x => ({ i: x.i | 0, shop: String(x.shop || ''), url: x.url, title: String(x.title || ''), price: String(x.price || ''),
+    image: okUrl(x.image) || /^https:\/\//.test(x.image || '') ? String(x.image) : '', size: String(x.size || ''), inStock: x.inStock === true ? true : x.inStock === false ? false : null }));
+  return json({ items }, 200, h);
 }
