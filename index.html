@@ -5205,8 +5205,8 @@ const shotArt=k=>({on:()=>cro('<path d="M52 150l-12 4M148 150l12 4" stroke="var(
 const FACE_ANG={on:0,yan:-Math.PI/2,yan2:Math.PI/2,arka:Math.PI,yuz:0,eller:-.25,ayaklar:-.25,video:null};
 const okN=()=>SHOTK.filter(k=>S.ok[k]).length;
 /* Updates: the phone may keep an old copy for a while. Check for a newer version on start and when the app comes back; offer one tap to load it. */
-const BUILD='20261215203914';
-async function upCheck(manual){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const BUILD='20261215203914']+)'/);const nb=m&&m[1];
+const BUILD='20261215204130';
+async function upCheck(manual){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(new RegExp('BUILD'+"='(\\w+)';"));const nb=m&&m[1];
  if(nb&&nb!==BUILD){upBar(true);return true}if(manual){const b=$('#upBtn');if(b)b.textContent=LANG==='de'?'Aktuell ✓':'Up to date ✓'}}catch(e){}return false}
 function upGo(){location.replace(location.pathname+'?u='+Date.now())}
 function upBar(show){let b=document.getElementById('upBar');if(!show){if(b)b.remove();return}if(!b){b=document.createElement('button');b.id='upBar';b.type='button';b.onclick=upGo;document.body.appendChild(b)}b.textContent=LANG==='de'?'↻ Neue Version · Aktualisieren':'↻ New version · Update'}
