@@ -2,6 +2,7 @@
 // The page posts {prompt, images:[dataURL...], tier}; this Worker adds the secret API key and asks Claude.
 // Secrets/vars to set in Cloudflare: ANTHROPIC_API_KEY (secret), ALLOWED_ORIGINS (comma list, e.g. https://aiidrak.github.io)
 // Body {mode:'find', pieces:[{isim,renk,kesim,tur,size}], cut} -> {items:[{i,shop,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
+// Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name= with header X-Test-Code.
 // Binding for try-on: Workers AI, variable name AI. Body {mode:'tryon', person:dataURL, garment?:dataURL, prompt, seed?} -> {image:dataURL}
 // Photos sent here go only to Cloudflare Workers AI, which does not store inputs or train on them.
 // Raw HTTP is used on purpose: this file is pasted into the Cloudflare dashboard editor, which has no npm build step.
@@ -13,7 +14,7 @@ const MAX_IMAGES = 6, MAX_BODY = 12 * 1024 * 1024;
 function cors(origin, env) {
   const ok = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   const allow = ok.includes(origin) ? origin : '';
-  return { 'Access-Control-Allow-Origin': allow, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
+  return { 'Access-Control-Allow-Origin': allow, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Test-Code', 'Vary': 'Origin' };
 }
 const json = (obj, status, h) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...h } });
 
@@ -23,6 +24,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     if (req.method !== 'POST') return json({ error: 'method' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'origin not allowed' }, 403, h);
+    const path = new URL(req.url).pathname;
+    if (path.startsWith('/archive/')) return archive(req, env, h, path);
     if (+(req.headers.get('Content-Length') || 0) > MAX_BODY) return json({ error: 'too large' }, 413, h);
 
     let body;
@@ -140,4 +143,49 @@ async function findProducts(body, env, h) {
   items = items.filter(x => x && okUrl(x.url)).map(x => ({ i: x.i | 0, shop: String(x.shop || ''), url: x.url, title: String(x.title || ''), price: String(x.price || ''),
     image: okUrl(x.image) || /^https:\/\//.test(x.image || '') ? String(x.image) : '', size: String(x.size || ''), inStock: x.inStock === true ? true : x.inStock === false ? false : null }));
   return json({ items }, 200, h);
+}
+
+const ARCH_MAX = 60 * 1024 * 1024;
+function sameCode(a, b) { a = String(a || ''); b = String(b || ''); if (!a || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+async function archive(req, env, h, path) {
+  if (!env.ARCHIVE || !env.TEST_CODE) return json({ error: 'archive not set up' }, 501, h);
+  // brute-force guard: 5 wrong codes per IP lock the archive for that IP for 15 minutes
+  const ip = (req.headers.get('CF-Connecting-IP') || 'x').replace(/[^0-9a-fA-F:.]/g, ''), lockKey = '_lock/' + ip, now = Date.now();
+  let lk = null; try { const o = await env.ARCHIVE.get(lockKey); lk = o ? await o.json() : null; } catch {}
+  if (lk && lk.n >= 5 && now - lk.t < 15 * 60 * 1000) return json({ error: 'too many attempts' }, 429, h);
+  if (!sameCode(req.headers.get('X-Test-Code'), env.TEST_CODE)) {
+    const n = lk && now - lk.t < 15 * 60 * 1000 ? lk.n + 1 : 1;
+    await env.ARCHIVE.put(lockKey, JSON.stringify({ n, t: now }));
+    return json({ error: 'wrong code', left: Math.max(0, 5 - n) }, 401, h);
+  }
+  if (lk) await env.ARCHIVE.delete(lockKey);
+  const u = new URL(req.url), name = (u.searchParams.get('name') || '').replace(/[^A-Za-z0-9._\/-]/g, '').replace(/\.\.+/g, '.').slice(0, 200);
+  if (path === '/archive/put') {
+    if (!/^[A-Za-z0-9_-]{2,40}\/[A-Za-z0-9._-]{3,150}$/.test(name) || name.startsWith('_lock')) return json({ error: 'bad name' }, 400, h);
+    if (+(req.headers.get('Content-Length') || 0) > ARCH_MAX) return json({ error: 'too large' }, 413, h);
+    const type = (req.headers.get('Content-Type') || 'application/octet-stream').slice(0, 60);
+    const meta = { device: (u.searchParams.get('device') || '').slice(0, 60), kind: (u.searchParams.get('kind') || '').slice(0, 40) };
+    await env.ARCHIVE.put(name, req.body, { httpMetadata: { contentType: type }, customMetadata: meta });
+    return json({ ok: true, name }, 200, h);
+  }
+  if (path === '/archive/list') {
+    const out = []; let cursor;
+    for (let i = 0; i < 10; i++) {
+      const r = await env.ARCHIVE.list({ cursor, limit: 1000, include: ['customMetadata', 'httpMetadata'] });
+      for (const o of r.objects) if (!o.key.startsWith('_lock/')) out.push({ name: o.key, size: o.size, date: o.uploaded, device: (o.customMetadata || {}).device || '', kind: (o.customMetadata || {}).kind || '', type: (o.httpMetadata || {}).contentType || '' });
+      if (!r.truncated) break; cursor = r.cursor;
+    }
+    out.sort((a, b) => (a.date < b.date ? 1 : -1));
+    return json({ items: out }, 200, h);
+  }
+  if (path === '/archive/get') {
+    const o = await env.ARCHIVE.get(name);
+    if (!o) return json({ error: 'not found' }, 404, h);
+    return new Response(o.body, { headers: { 'Content-Type': (o.httpMetadata && o.httpMetadata.contentType) || 'application/octet-stream', 'Cache-Control': 'private, max-age=3600', ...h } });
+  }
+  if (path === '/archive/del') {
+    if (!name || name.startsWith('_lock')) return json({ error: 'bad name' }, 400, h);
+    await env.ARCHIVE.delete(name); return json({ ok: true }, 200, h);
+  }
+  return json({ error: 'unknown' }, 404, h);
 }

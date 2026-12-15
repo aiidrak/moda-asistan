@@ -363,7 +363,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 #heroRes.photo .tag{position:absolute;top:10px;left:10px;z-index:1}
 #heroRes.photo .credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:9px;z-index:1}
 #heroRes.photo{cursor:grab;touch-action:pan-y}#heroRes.photo .turn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryimg.spin img{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.buyit{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.buyit img{width:64px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:#222}.buyit .btn{min-height:40px;padding:8px 12px;font-size:14px}.buyit .note{margin:4px 0 0;font-size:12px}details.shops summary{cursor:pointer;font-size:12px;opacity:.7}button.find{font-weight:700}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
+#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryimg.spin img{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.buyit{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.buyit img{width:64px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:#222}.buyit .btn{min-height:40px;padding:8px 12px;font-size:14px}.buyit .note{margin:4px 0 0;font-size:12px}details.shops summary{cursor:pointer;font-size:12px;opacity:.7}button.find{font-weight:700}.medlock{display:grid;gap:10px;max-width:320px}.medlock input{padding:12px;font-size:20px;letter-spacing:6px;text-align:center;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
 </head>
 <body>
 <div class="top"><div class="bar">
@@ -528,6 +528,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
  <div class="cta"><button class="btn line" id="rescan" data-t="rescan"></button></div>
  <h3 style="margin-top:30px" data-t="media"></h3>
  <p class="note" data-t="mediaNote"></p>
+ <div class="cta"><button class="btn line" id="cloudBtn" type="button" onclick="openArchive()"></button></div>
  <div class="media" id="mediaL"></div>
  <div class="cta"><button class="link" id="delAll" data-t="delAll"></button></div>
 </section>
@@ -5622,13 +5623,30 @@ R.settings=()=>{
  const prog=okN();$('#scanInfo').innerHTML=(prog&&prog<SHOTK.length?`${T('scanProg',prog,SHOTK.length)}<br>`:'')+(d?`${T('lastScan')}: <b>${fmt(d)}</b><br>${T('nextScan')}: <b>${fmt(new Date(d.getTime()+90*DAY))}</b>`:T('noScan'))+`<br><small class="note">${T('storeL')}: ${STORE.ls?'✓':'✗'} · ${T('storeM')}: ${STORE.idb?'✓':STORE.idb===false?'✗':'…'}</small>`;
  const names=Object.fromEntries(SHOTK.map((k,i)=>[k,T('shots')[i][0]]));
  $('#mediaL').innerHTML='';
- DB.all().then(m=>{const e=Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&k.startsWith('cap-')).sort((a,b)=>(b[1].date||0)-(a[1].date||0));
-  MEDIA.e=e;MEDIA.names=names;renderMedia();
-  $('#delAll').hidden=!e.length});
+ if(!medOpen()){medLock();show('settings');return}
+ $('#cloudBtn').hidden=false;
+ DB.all().then(async m=>{const e=Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&/^(cap-|trym-)/.test(k)).map(([k,v])=>[k,/^trym-/.test(k)?{...v,type:'image',k:'360° '+(+k.slice(5)*45)+'°'}:v]);
+  MEDIA.e=e.sort((a,b)=>(b[1].date||0)-(a[1].date||0));MEDIA.names=names;renderMedia();$('#delAll').hidden=!e.length;
+  if(typeof ARCH==='undefined'||!ARCH.ok())return;const mine=new Set(Object.values(ARCH.map));const cl=(await ARCH.list()).filter(x=>!mine.has(x.name)).map(x=>{const mk=/^cap-([a-z0-9]+)-/.exec(x.kind||'');const tm=/^trym-(\d)/.exec(x.kind||'');
+   return['cloud:'+x.name,{cloud:x.name,type:/video/.test(x.type)?'video':'image',date:Date.parse(x.date)||0,k:mk?mk[1]:tm?'360° '+(+tm[1]*45)+'°':(x.kind||''),dev:x.device}]});
+  if(!cl.length||cur!=='settings')return;MEDIA.e=[...MEDIA.e,...cl].sort((a,b)=>(b[1].date||0)-(a[1].date||0));renderMedia();$('#delAll').hidden=!MEDIA.e.length});
  show('settings');
 };
 $('#gearBtn').addEventListener('click',()=>{MEDIA.open=null;go('settings')});
 const MEDIA={e:[],names:{},open:null,urls:[]};
+/* The media folder opens only with the PIN, on every phone; the Worker checks it (5 wrong tries lock it for 15 minutes). */
+const medOpen=()=>{try{return sessionStorage.getItem('moda-med-ok')==='1'}catch(e){return false}};
+const mTx=k=>({de:{t:'Der Medien-Ordner ist geschützt. Bitte gib den Code ein.',go:'Öffnen',bad:n=>`Falscher Code.${n!=null?` Noch ${n} Versuche.`:''}`,many:'Zu viele Versuche. Bitte warte 15 Minuten.',off:'Der Medien-Ordner öffnet nur in der Web-App (aiidrak.github.io).',nosrv:'Der Cloud-Ordner ist im Worker noch nicht eingerichtet.',net:'Keine Verbindung. Bitte später erneut versuchen.',lock:'Sperren'},
+ en:{t:'The media folder is protected. Please enter the code.',go:'Open',bad:n=>`Wrong code.${n!=null?` ${n} tries left.`:''}`,many:'Too many tries. Please wait 15 minutes.',off:'The media folder opens only in the web app (aiidrak.github.io).',nosrv:'The cloud folder is not set up in the Worker yet.',net:'No connection. Please try again later.',lock:'Lock'}}[LANG==='de'?'de':'en'][k]);
+function medLock(){const el=$('#mediaL');$('#delAll').hidden=true;$('#cloudBtn').hidden=true;el.className='media';
+ if(typeof ARCH==='undefined'||!ARCH.base()||/claude\.(ai|site)/.test(location.hostname)){el.innerHTML=`<p class="note">🔒 ${esc(mTx('off'))}</p>`;return}
+ el.innerHTML=`<form id="medF" class="medlock"><p>🔒 ${esc(mTx('t'))}</p><input id="medPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN"><button class="btn acc" type="submit">${esc(mTx('go'))}</button><p class="note" id="medMsg"></p></form>`;
+ $('#medF').onsubmit=async e=>{e.preventDefault();const pin=$('#medPin').value.trim(),m=$('#medMsg');if(!pin)return;m.textContent='…';
+  let r;try{r=await fetch(ARCH.base()+'list',{method:'POST',headers:{'X-Test-Code':pin}})}catch(x){m.textContent=mTx('net');return}
+  if(r.ok){try{sessionStorage.setItem('moda-med-ok','1')}catch(x){}ARCH.code=pin;try{if(localStorage.getItem('moda-arch-on')==null)ARCH.on=true}catch(x){}R.settings();return}
+  const d=await r.json().catch(()=>({}));m.textContent=r.status===429?mTx('many'):r.status===501?mTx('nosrv'):r.status===401?mTx('bad')(d.left):mTx('net');$('#medPin').value=''}}
+async function mediaFill(day){const need=MEDIA.e.filter(([k,v])=>v.cloud&&!v.blob&&dayKey(v.date)===day);const el=$('#mediaL');if(need.length&&el)el.innerHTML=`<p class="note">…</p>`;
+ await Promise.all(need.map(async([k,v])=>{try{v.blob=await ARCH.blob(v.cloud)}catch(e){}}));MEDIA.e=MEDIA.e.filter(([k,v])=>v.blob)}
 const dayKey=t=>{const d=new Date(t||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const loc=()=>LANG==='de'?'de-DE':'en-GB';
 const FOLD='<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h13l4 5h21a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#2a2a31"/><path d="M2 13h44v22a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#3a3a44"/><path d="M2 13h44" stroke="#ff5a3c" stroke-width="1.5"/></svg>';
@@ -5637,18 +5655,19 @@ function renderMedia(){MEDIA.urls.forEach(u=>URL.revokeObjectURL(u));MEDIA.urls=
  const g={};e.forEach(x=>{(g[dayKey(x[1].date)]||=[]).push(x)});const days=Object.keys(g).sort().reverse();
  if(!MEDIA.open||!g[MEDIA.open]){el.className='media folders';el.innerHTML=days.map(d=>{const dt=new Date(g[d][0][1].date);return `<button class="fold" data-day="${d}">${FOLD}<b>${dt.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}</b><span>${g[d].length} ${T(g[d].length===1?'file1':'files')}</span></button>`}).join('');return}
  const d=MEDIA.open,dt=new Date(g[d][0][1].date);el.className='media inside';
- el.innerHTML=`<div class="fhead"><button class="back" id="foldBack" aria-label="←">←</button><b>${dt.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}</b><span class="note">${T(matchMedia('(pointer:coarse)').matches?'tapHint':'openHint')}</span></div><div class="thumbs">`+g[d].map(([k,v])=>{const u=URL.createObjectURL(v.blob);MEDIA.urls.push(u);const nm=MEDIA.names[v.k]||v.k||k;return `<figure class="th" data-k="${esc(k)}" tabindex="0">${v.type==='video'?`<video src="${u}" muted playsinline preload="metadata"></video><i class="play">▶</i>`:`<img src="${u}" alt="${esc(nm)}">`}${v.ok===false?'<i class="flag">✗</i>':''}<figcaption>${esc(nm)}<br><small>${new Date(v.date||0).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})}</small></figcaption></figure>`}).join('')+'</div>'}
+ el.innerHTML=`<div class="fhead"><button class="back" id="foldBack" aria-label="←">←</button><b>${dt.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}</b><span class="note">${T(matchMedia('(pointer:coarse)').matches?'tapHint':'openHint')}</span></div><div class="thumbs">`+g[d].map(([k,v])=>{const u=URL.createObjectURL(v.blob);MEDIA.urls.push(u);const nm=(MEDIA.names[v.k]||v.k||k)+(v.dev?' · '+v.dev:'');return `<figure class="th" data-k="${esc(k)}" tabindex="0">${v.type==='video'?`<video src="${u}" muted playsinline preload="metadata"></video><i class="play">▶</i>`:`<img src="${u}" alt="${esc(nm)}">`}${v.ok===false?'<i class="flag">✗</i>':''}<figcaption>${esc(nm)}<br><small>${new Date(v.date||0).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'})}</small></figcaption></figure>`}).join('')+'</div>'}
 function lightbox(k){const x=MEDIA.e.find(y=>y[0]===k);if(!x)return;const v=x[1],u=URL.createObjectURL(v.blob);const ext=v.type==='video'?((v.blob.type||'').includes('mp4')?'mp4':'webm'):'jpg';const fn=`${v.k||'scan'}-${dayKey(v.date)}.${ext}`;
  const box=document.createElement('div');box.className='lb';box.innerHTML=`<div class="lbin">${v.type==='video'?`<video src="${u}" controls autoplay playsinline></video>`:`<img src="${u}" alt="">`}<div class="lbbar"><span>${esc(MEDIA.names[v.k]||v.k||'')} · ${new Date(v.date||0).toLocaleString(loc(),{dateStyle:'medium',timeStyle:'short'})}</span><a class="btn" href="${u}" download="${fn}">${T('download')}</a><button class="btn line" data-del="${esc(k)}">${T('del')}</button><button class="btn line" data-x>×</button></div></div>`;
  const close=()=>{box.remove();URL.revokeObjectURL(u)};
  box.querySelector('a[download]').addEventListener('click',async ev=>{if(!(window.claude&&window.claude.use))return;ev.preventDefault();try{const d=await window.claude.use('downloads');if(!d)return;await d.save({filename:fn,data:new Uint8Array(await v.blob.arrayBuffer())})}catch(x){}});box.addEventListener('click',async ev=>{if(ev.target===box||ev.target.closest('[data-x]'))close();const dl=ev.target.closest('[data-del]');if(dl){await DB.del(dl.dataset.del);close();redraw()}});
  document.addEventListener('keydown',function f(ev){if(ev.key==='Escape'){close();document.removeEventListener('keydown',f)}});document.body.appendChild(box)}
-$('#mediaL').addEventListener('click',e=>{const f=e.target.closest('.fold');if(f){MEDIA.open=f.dataset.day;renderMedia();return}if(e.target.closest('#foldBack')){MEDIA.open=null;renderMedia();return}
+$('#mediaL').addEventListener('click',e=>{const f=e.target.closest('.fold');if(f){MEDIA.open=f.dataset.day;mediaFill(f.dataset.day).then(renderMedia);return}if(e.target.closest('#foldBack')){MEDIA.open=null;renderMedia();return}
  const t=e.target.closest('.th');if(t&&matchMedia('(pointer:coarse)').matches)lightbox(t.dataset.k)});
 $('#mediaL').addEventListener('dblclick',e=>{const t=e.target.closest('.th');if(t)lightbox(t.dataset.k)});
 $('#mediaL').addEventListener('keydown',e=>{const t=e.target.closest('.th');if(t&&e.key==='Enter')lightbox(t.dataset.k)});
 $('#mediaL').addEventListener('click',async e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;await DB.del(k);if(!k.startsWith('cap-')){if(k==='video')S.video=null;else delete S.imgs[k]}redraw()});
-$('#delAll').addEventListener('click',async()=>{await DB.clear();S.imgs={};S.video=null;redraw()});
+$('#delAll').addEventListener('click',async()=>{const cl=MEDIA.e.filter(([k,v])=>v.cloud);if(cl.length&&!confirm(LANG==='de'?'Alle Aufnahmen werden auch aus der Cloud gelöscht, auf allen Handys. Fortfahren?':'All captures will also be deleted from the cloud, on every phone. Continue?'))return;
+ if(typeof ARCH!=='undefined'){for(const n of new Set([...Object.values(ARCH.map),...cl.map(([k,v])=>v.cloud)]))await ARCH.rm(n)}await DB.clear();S.imgs={};S.video=null;redraw()});
 $('#rescan').addEventListener('click',()=>startRescan());
 R.savedS=()=>{$('#savedL').innerHTML=S.saved.map((k,i)=>lookCard(k,i,true)).join('')||`<p class="note">${T('noSaved')}</p>`;show('savedS')};
 $('#savedL').addEventListener('click',e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;S.saved.splice(+b.closest('.look').dataset.i,1);save();redraw()});
@@ -5831,6 +5850,54 @@ async function renderRecent(){const box=$('#dTry');if(!box)return;const L=tryLis
   <div class="trythumbs">${ok.slice(1,6).map(x=>`<button data-k="${esc(x.key)}" title="${esc(x.ad)}"><img alt="${esc(x.ad)}" src="${tryURL(m[x.key].blob)}"></button>`).join('')}</div>`;
  box.querySelectorAll('.trythumbs button').forEach(b=>b.onclick=()=>{const x=ok.find(y=>y.key===b.dataset.k);if(!x)return;const f=box.querySelector('.tryimg img');f.src=tryURL(m[x.key].blob);box.querySelector('.tryimg figcaption').textContent=x.ad})}
 {const _d=R.dash;R.dash=()=>{_d();renderRecent()}}
+
+// ---- test archive: scans, turn videos and try-on images go to the team's Cloudflare R2, readable from every phone with the test code ----
+const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const A={get code(){return g('moda-arch-code')},set code(v){s('moda-arch-code',v)},get on(){return g('moda-arch-on')==='1'},set on(v){s('moda-arch-on',v?'1':'0')},
+  get dev(){return g('moda-arch-dev')||((/iphone/i.test(navigator.userAgent)?'iPhone':/android/i.test(navigator.userAgent)?'Android':'Web')+'-'+(TL&&TL.id||'x').slice(0,4))},set dev(v){s('moda-arch-dev',v)},
+  base:()=>AI_PROXY?AI_PROXY.replace(/\/$/,'')+'/archive/':'',q:[],busy:false,sent:0,fail:0};
+ A.ok=()=>!!(A.base()&&A.code&&A.on&&!/claude\.(ai|site)/.test(location.hostname));
+ A.map=(()=>{try{return JSON.parse(g('moda-arch-map')||'{}')}catch(e){return {}}})();A.saveMap=()=>s('moda-arch-map',JSON.stringify(A.map));
+ A.rm=async n=>{if(!A.base()||!A.code)return;for(const[k,v]of Object.entries(A.map))if(v===n)delete A.map[k];A.saveMap();try{await A.call('del?name='+encodeURIComponent(n))}catch(e){}};
+ A.list=async()=>{if(!A.ok())return [];try{const r=await A.call('list');if(!r.ok)return [];const d=await r.json();return (d.items||[]).filter(x=>!/\.json$/.test(x.name))}catch(e){return []}};
+ A.blob=async n=>{const r=await A.call('get?name='+encodeURIComponent(n));if(!r.ok)throw new Error('http '+r.status);return r.blob()};
+ A.call=(p,opt={})=>fetch(A.base()+p,{method:'POST',...opt,headers:{'X-Test-Code':A.code,...(opt.headers||{})}});
+ const slug=x=>String(x||'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
+ A.up=(blob,kind)=>{if(!A.ok()||!blob)return;A.q.push([blob,kind]);A.pump()};
+ A.pump=async()=>{if(A.busy)return;A.busy=true;while(A.q.length){const[b,kind]=A.q.shift();const ext=/video/.test(b.type)?((b.type||'').includes('mp4')?'mp4':'webm'):/json/.test(b.type)?'json':'jpg';
+   const d=new Date(),ts=d.toISOString().replace(/[:.]/g,'-').slice(0,19);const name=`${slug(A.dev)}/${ts}-${slug(kind)}.${ext}`;
+   for(let t=0;t<3;t++){try{const r=await A.call(`put?name=${encodeURIComponent(name)}&device=${encodeURIComponent(A.dev)}&kind=${encodeURIComponent(kind)}`,{body:b,headers:{'Content-Type':b.type||'application/octet-stream'}});if(r.ok){A.sent++;A.map[kind]=name;A.saveMap();break}if(r.status===401){A.fail++;A.q.length=0;break}}catch(e){}if(t===2)A.fail++;await new Promise(r=>setTimeout(r,1500*(t+1)))}}
+  A.busy=false};
+ // every capture, turn frame, try-on result and scan video is stored through DB.put; copy those to the archive
+ const KINDS=/^(cap-|trym-|video$)/;const _put=DB.put;DB.put=(k,v)=>{const r=_put(k,v);try{if(v&&v.blob&&KINDS.test(k)){const old=A.map[k];if(old&&!/^cap-/.test(k))A.rm(old);A.up(v.blob,k)}}catch(e){}return r};
+ const _del=DB.del;DB.del=k=>{try{if(/^cloud:/.test(k)){A.rm(k.slice(6));return Promise.resolve()}const n=A.map[k];if(n)A.rm(n)}catch(e){}return _del(k)};
+ return A})();
+{const L={de:{t:'Cloud-Ordner',info:'Nur deine Fotos und Videos (Scan und Rundum-Video) werden mit dem Testcode in euren Cloudflare-Ordner geladen. Im Medien-Ordner siehst du sie auf jedem Handy mit demselben Code. Löschst du dort etwas, wird es auch in der Cloud gelöscht. Alles andere bleibt nur auf diesem Handy.',code:'Testcode',dev:'Name dieses Handys',on:'Aufnahmen hochladen',open:'Medien-Ordner öffnen',save:'Speichern',none:'Noch keine Aufnahmen.',bad:'Falscher Code',noarch:'Archiv ist im Worker noch nicht eingerichtet',close:'Schließen',stat:(a,b)=>`Hochgeladen: ${a}${b?' · Fehler: '+b:''}`,load:'Lade …',del:'Löschen'},
+ en:{t:'Cloud folder',info:'Only your photos and videos (scan and turn-around video) are uploaded with the test code to your Cloudflare folder. The media folder shows them on every phone with the same code. Deleting there deletes them in the cloud too. Everything else stays on this phone only.',code:'Test code',dev:'Name of this phone',on:'Upload captures',open:'Open media folder',save:'Save',none:'No captures yet.',bad:'Wrong code',noarch:'Archive is not set up in the Worker yet',close:'Close',stat:(a,b)=>`Uploaded: ${a}${b?' · errors: '+b:''}`,load:'Loading …',del:'Delete'}};
+ const t=k=>(L[LANG]||L.en)[k];
+ const st=document.createElement('style');st.textContent=`#arBox{position:fixed;inset:0;z-index:60;background:#0b0f14;color:#e6eef6;overflow:auto;padding:16px 14px 40px;font-size:14px}#arBox[hidden]{display:none}#arBox h3{margin:4px 0 8px}#arBox input[type=text],#arBox input[type=password]{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px;border-radius:10px;border:1px solid #2a3542;background:#0a0e13;color:inherit;font:inherit}#arBox .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#arBox button{padding:10px 14px;border-radius:12px;border:1px solid #2a3542;background:#1a222c;color:inherit;font:inherit}#arBox .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#arBox figure{margin:0;position:relative}#arBox figure img,#arBox figure video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#151c24}#arBox figcaption{font-size:10px;opacity:.7;word-break:break-all}#arBox h4{margin:18px 0 6px;font-size:14px}#arMsg{min-height:18px;color:#9fd8ff}`;document.head.appendChild(st);
+ const box=document.createElement('div');box.id='arBox';box.hidden=true;box.setAttribute('role','dialog');document.body.appendChild(box);
+ const urls=[];const clear=()=>{while(urls.length)URL.revokeObjectURL(urls.pop())};
+ const form=()=>{clear();box.innerHTML=`<div class="row" style="justify-content:space-between;margin:0"><h3>${t('t')}</h3><button data-a="x">${t('close')}</button></div><p style="opacity:.8">${t('info')}</p>
+  <label>${t('dev')}<input type="text" id="arDev" value="${esc(ARCH.dev)}"></label>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="arOn" ${ARCH.on?'checked':''}> ${t('on')}</label>
+  <div class="row"><button data-a="save">${t('save')}</button><button data-a="open">${t('open')}</button></div><div id="arMsg">${ARCH.sent||ARCH.fail?esc(t('stat')(ARCH.sent,ARCH.fail)):''}</div><div id="arList"></div>`};
+ const keep=()=>{ARCH.dev=$('#arDev').value.trim()||ARCH.dev;ARCH.on=$('#arOn').checked};
+ const openList=async()=>{const m=$('#arMsg'),L2=$('#arList');m.textContent=t('load');L2.innerHTML='';
+  let r;try{r=await ARCH.call('list')}catch(e){m.textContent=String(e.message||e);return}
+  if(r.status===401){m.textContent=t('bad');return}if(r.status===501){m.textContent=t('noarch');return}
+  const d=await r.json().catch(()=>({items:[]}));const it=(d.items||[]).filter(x=>!/\.json$/.test(x.name));m.textContent=it.length?'':t('none');
+  const by={};it.forEach(x=>{const k=x.device||x.name.split('/')[0];(by[k]=by[k]||[]).push(x)});
+  L2.innerHTML=Object.entries(by).map(([dv,xs])=>`<h4>${esc(dv)} · ${xs.length}</h4><div class="g">${xs.slice(0,60).map(x=>`<figure data-n="${esc(x.name)}" data-v="${/video/.test(x.type)?1:0}"><img alt=""><figcaption>${esc((x.kind||'').replace(/^cap-/,''))} · ${new Date(x.date).toLocaleString(loc(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</figcaption></figure>`).join('')}</div>`).join('');
+  const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=e.target;try{const rr=await ARCH.call('get?name='+encodeURIComponent(f.dataset.n));if(!rr.ok)return;const b=await rr.blob();const u=URL.createObjectURL(b);urls.push(u);
+    if(f.dataset.v==='1'){const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.preload='metadata';f.querySelector('img').replaceWith(v)}else{f.querySelector('img').src=u;f.querySelector('img').onclick=()=>window.open(u,'_blank')}}catch(x){}}),{root:box,rootMargin:'200px'});
+  L2.querySelectorAll('figure').forEach(f=>io.observe(f))};
+ box.addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(!a)return;if(a.dataset.a==='x'){clear();box.hidden=true;return}keep();if(a.dataset.a==='save'){$('#arMsg').textContent='✓';return}if(a.dataset.a==='open'){clear();box.hidden=true;MEDIA.open=null;go('settings')}});
+ window.openArchive=()=>{if(!medOpen()){MEDIA.open=null;go('settings');return}form();box.hidden=false};
+ const cb=()=>{const b=document.getElementById('cloudBtn');if(b)b.textContent='☁ '+t('t')+(ARCH.ok()?' ✓':'')};cb();box.addEventListener('click',()=>setTimeout(cb,0));
+ // entry: a button in the test report dialog
+ const tl=document.getElementById('tlBox');if(tl)new MutationObserver(()=>{const row=tl.querySelector('.row');if(row&&!row.querySelector('[data-arch]')){const b=document.createElement('button');b.dataset.arch='1';b.textContent=t('t');b.onclick=()=>{tl.hidden=true;openArchive()};row.prepend(b)}}).observe(tl,{childList:true,subtree:true});
+}
 applyStatic();
 if(ready())R.dash();else R.welcome();
 }
