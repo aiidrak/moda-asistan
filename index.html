@@ -5900,6 +5900,33 @@ const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){ret
 }
 applyStatic();
 if(ready())R.dash();else R.welcome();
+// ---- app lock: every phone sets its own code on first start; it is asked on every start and after 5 minutes in the background ----
+// The code is kept only on this phone, as a salted SHA-256 hash. Forgetting it means resetting this phone's data.
+(()=>{const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const L={de:{set:'Leg einen Code für dieses Handy fest',set2:'Bitte den Code noch einmal eingeben',setN:'4 bis 8 Ziffern. Er gilt nur auf diesem Handy und schützt deine Daten hier.',ask:'Bitte gib deinen Code ein',ok:'Weiter',bad:'Falscher Code',diff:'Die Codes stimmen nicht überein. Bitte noch einmal.',short:'Bitte 4 bis 8 Ziffern',forgot:'Code vergessen?',reset:'Ohne Code geht es nur mit Zurücksetzen: Alle Daten dieses Handys (Profil, Looks, Aufnahmen auf dem Handy) werden gelöscht. Fortfahren?',wait:s=>`Zu viele Versuche. Bitte ${s} Sek. warten.`},
+  en:{set:'Choose a code for this phone',set2:'Please enter the code again',setN:'4 to 8 digits. It works only on this phone and protects your data here.',ask:'Please enter your code',ok:'Continue',bad:'Wrong code',diff:'The codes do not match. Please try again.',short:'Please use 4 to 8 digits',forgot:'Forgot the code?',reset:'Without the code you can only reset: all data on this phone (profile, looks, captures on the phone) will be deleted. Continue?',wait:s=>`Too many tries. Please wait ${s} s.`}};
+ const t=k=>(L[LANG]||L.en)[k];
+ const hash=async(pin,salt)=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')};
+ const st=document.createElement('style');st.textContent=`#alk{position:fixed;inset:0;z-index:200;background:var(--bg,#0b0f14);color:var(--ink,#eee);display:grid;place-items:center;padding:24px}#alk[hidden]{display:none}#alk form{display:grid;gap:14px;width:min(320px,100%);text-align:center}#alk h2{font-size:22px;margin:0}#alk input{font-size:28px;letter-spacing:10px;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line,#333);background:transparent;color:inherit}#alk .note{min-height:18px}#alk .link{background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;font:inherit}`;document.head.appendChild(st);
+ const box=document.createElement('div');box.id='alk';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.appendChild(box);
+ let fails=0,until=0,first=null;
+ const draw=mode=>{box.innerHTML=`<form autocomplete="off"><div class="mark" style="font-family:'Bodoni Moda',serif;font-size:28px">${esc(T('brand'))}<span style="color:var(--acc,#ff6a3d)">.</span></div><h2>${esc(mode==='set'?t('set'):mode==='set2'?t('set2'):t('ask'))}</h2>${mode==='set'?`<p class="note">${esc(t('setN'))}</p>`:''}<input id="alkPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autofocus><button class="btn acc" type="submit">${esc(t('ok'))}</button><p class="note" id="alkMsg"></p>${mode==='ask'?`<button type="button" class="link" id="alkForgot">${esc(t('forgot'))}</button>`:''}</form>`;
+  const f=box.querySelector('form'),inp=$('#alkPin'),msg=$('#alkMsg');setTimeout(()=>inp.focus(),50);
+  f.onsubmit=async e=>{e.preventDefault();const pin=inp.value.trim();inp.value='';
+   if(mode!=='ask'&&!/^\d{4,8}$/.test(pin)){msg.textContent=t('short');return}
+   if(mode==='set'){first=pin;draw('set2');return}
+   if(mode==='set2'){if(pin!==first){first=null;draw('set');$('#alkMsg').textContent=t('diff');return}const salt=crypto.getRandomValues(new Uint32Array(4)).join('-');SS('moda-lock-salt',salt);SS('moda-lock-hash',await hash(pin,salt));open();return}
+   if(Date.now()<until){msg.textContent=t('wait')(Math.ceil((until-Date.now())/1000));return}
+   if(await hash(pin,LS('moda-lock-salt')||'')===LS('moda-lock-hash')){fails=0;open();return}
+   fails++;if(fails>=5){until=Date.now()+30000*Math.pow(2,Math.min(4,fails-5));msg.textContent=t('wait')(Math.ceil((until-Date.now())/1000))}else msg.textContent=t('bad')};
+  const fg=$('#alkForgot');if(fg)fg.onclick=async()=>{if(!confirm(t('reset')))return;try{localStorage.clear();sessionStorage.clear()}catch(e){}try{await DB.clear()}catch(e){}location.reload()}};
+ const open=()=>{try{sessionStorage.setItem('moda-lock-ok','1')}catch(e){}box.hidden=true;document.documentElement.style.overflow=''};
+ const lock=()=>{const has=!!LS('moda-lock-hash');try{sessionStorage.removeItem('moda-lock-ok')}catch(e){}box.hidden=false;document.documentElement.style.overflow='hidden';draw(has?'ask':'set')};
+ let okNow=false;try{okNow=sessionStorage.getItem('moda-lock-ok')==='1'}catch(e){}
+ if(!okNow||!LS('moda-lock-hash'))lock();
+ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>5*60*1000&&box.hidden)lock()});
+ window.appLock=lock})();
+
 }
 
 </script>
