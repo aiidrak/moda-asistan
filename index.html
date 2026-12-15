@@ -363,7 +363,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 #heroRes.photo .tag{position:absolute;top:10px;left:10px;z-index:1}
 #heroRes.photo .credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:9px;z-index:1}
 #heroRes.photo{cursor:grab;touch-action:pan-y}#heroRes.photo .turn{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryimg.spin img{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.buyit{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.buyit img{width:64px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:#222}.buyit .btn{min-height:40px;padding:8px 12px;font-size:14px}.buyit .note{margin:4px 0 0;font-size:12px}details.shops summary{cursor:pointer;font-size:12px;opacity:.7}button.find{font-weight:700}.medlock{display:grid;gap:10px;max-width:320px}.medlock input{padding:12px;font-size:20px;letter-spacing:6px;text-align:center;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
+#tsOv{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}#tsOv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#tsOv .tsN{position:relative;font:700 120px/1 system-ui;color:#fff;text-shadow:0 2px 12px #000}#tsOv .tsH{position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:16px;right:16px;color:#fff;text-align:center;text-shadow:0 1px 6px #000;margin:0}#tsOv #tsX{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);background:#0008;color:#fff;border-color:#fff}.tryimg.spin img{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.buyit{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.buyit img{width:64px;height:84px;object-fit:cover;border-radius:6px;flex:none;background:#222}.buyit .btn{min-height:40px;padding:8px 12px;font-size:14px}.buyit .note{margin:4px 0 0;font-size:12px}details.shops summary{cursor:pointer;font-size:12px;opacity:.7}button.find{font-weight:700}.medlock{display:grid;gap:10px;max-width:320px}.medfold{width:120px}.medlock.sm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:none}.medlock.sm input{width:110px;padding:8px;font-size:17px;letter-spacing:4px}.medlock.sm .btn{padding:8px 14px}.medlock.sm .note{flex-basis:100%;margin:0}.medlock input{padding:12px;font-size:20px;letter-spacing:6px;text-align:center;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit}.tryb{margin:0 0 14px}.tryimg{margin:0 0 10px;border-radius:18px;overflow:hidden;background:#0b0f14;position:relative}.tryimg img{display:block;width:100%;height:auto}.tryimg figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:9px}.tryimg.big{max-width:420px}.tryok{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;margin:6px 0 10px}.trythumbs{display:flex;gap:8px;flex-wrap:wrap}.trythumbs button{padding:0;border:1px solid #2a3542;border-radius:10px;overflow:hidden;width:64px;background:none}.trythumbs img{display:block;width:100%}</style>
 </head>
 <body>
 <div class="top"><div class="bar">
@@ -5072,7 +5072,7 @@ let samp=null;
 // Outside Claude (e.g. GitHub Pages) the AI runs through our own Cloudflare Worker, which keeps the API key. Empty = no AI there.
 const AI_PROXY='https://moda-ai.gavssen.workers.dev/';
 const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
-const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
+const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const t0=Date.now();const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));TL.log('ai',{ms:Date.now()-t0,tier:o.modelTier||'default',st:r.status});if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
 async function AI(){if(samp)return samp;if(!window.claude||!window.claude.use){if(AI_PROXY){samp=proxySampler;return samp}return null}try{samp=await window.claude.use('sample')}catch(e){samp=null}return samp}
 function stepper(el,labels){el.innerHTML=labels.map(l=>`<li><i></i>${esc(l)}</li>`).join('');const li=[...el.children];let i=0;li[0].classList.add('run');
  const t=setInterval(()=>{if(i<li.length-2){li[i].className='ok';li[i].firstChild.textContent='✓';i++;li[i].classList.add('run')}},2600);
@@ -5303,10 +5303,10 @@ function pickVoice(){const l=LANG==='de'?'de':'en';if(VOICE.v&&VOICE.lang===l)re
  const score=v=>{const n=v.name.toLowerCase();let sc=0;VF[l].forEach((k,i)=>{if(n.includes(k))sc+=i<4?50:30-i});if(v.localService)sc+=5;if(l==='de'&&/de-de/i.test(v.lang))sc+=3;if(l==='en'&&/en-us|en-gb/i.test(v.lang))sc+=2;return sc};
  vs.sort((a,b)=>score(b)-score(a));VOICE.v=vs[0];VOICE.lang=l;return VOICE.v}
 try{speechSynthesis.onvoiceschanged=()=>{VOICE.v=null}}catch(e){}
-function voiceUnlock(){if(VOICE.unlocked)return;VOICE.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
-document.addEventListener('pointerdown',voiceUnlock,{once:true,capture:true});
+function voiceUnlock(){if(VOICE.unlocked)return;try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('.');u.volume=.01;u.rate=2;const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:(LANG==='de'?'de-DE':'en-US');speechSynthesis.speak(u);speechSynthesis.resume();VOICE.unlocked=true;TL.log('voice',{unlock:true,voice:v?v.name:null,n:(speechSynthesis.getVoices()||[]).length})}catch(e){}}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,voiceUnlock,{capture:true,passive:true}));
 function sayOne(t){return new Promise(res=>{let done=false;const end=()=>{if(!done){done=true;clearTimeout(to);res()}};const to=setTimeout(end,1500+t.length*95);
- try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:(LANG==='de'?'de-DE':'en-US');u.rate=.86;u.pitch=1.1;u.volume=1;u.onend=end;u.onerror=end;speechSynthesis.speak(u)}catch(e){end()}})}
+ try{const u=new SpeechSynthesisUtterance(t);const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:(LANG==='de'?'de-DE':'en-US');u.rate=.86;u.pitch=1.1;u.volume=1;u.onend=end;u.onerror=e=>{TL.log('voice',{err:e&&e.error});end()};try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){end()}})}
 let speakQ=Promise.resolve();
 const voiceOn=()=>{const c=$('#voiceOn');return !c||c.checked};
 const speak=x=>{x=String(x||'').trim();if(!x||!voiceOn())return Promise.resolve();
@@ -5360,12 +5360,12 @@ async function liveLoop(){const tok=++liveTok;S.liveOn=true;let first=true;
   try{rec=new MediaRecorder(camS);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.start()}catch(e){rec=null}
   if(k==='video'){speak(T('turnSay'));for(let j=0;j<10&&tok===liveTok;j++){await sleepA(3000,tok);if(j===2)speak(T('turnGo'));else if(j===5)speak(T('turnHalf'));else if(j===8)speak(T('turnEnd'));const b=await grab();if(b){blobs.push(b);checkShot(k,[b]).then(rr=>{if(tok===liveTok){S.ana={n:j+1,of:10,d:rr.d};renderAna();uwHint(rr)}})}}}
   let early=null,clHits=0;
-  if(k!=='video'){const act={t:0};for(let j=0;j<5&&tok===liveTok;j++){await sleepA(j?3000:1500,tok,act);const b=await grab();if(!b)continue;blobs.push(b);const rr=await checkShot(k,[b]);S.ana={n:j+1,of:5,d:rr.d};renderAna();uwHint(rr);if(!rr.ok&&rr.problem==='clothed'){if(++clHits>=2){early=rr;break}}}if(!early){const w=15000-act.t;if(w>0)await sleepA(w,tok)}}
+  const pr=[];if(k!=='video'){S.ana.of=3;for(let j=0;j<3&&tok===liveTok&&!early;j++){await sleepA(j?2000:1200,tok);const b=await grab();if(!b)continue;blobs.push(b);const n=j+1;pr[blobs.length-1]=checkShot(k,[b]).then(rr=>{if(tok===liveTok){S.ana={n,of:3,d:rr.d};renderAna();uwHint(rr);if(!rr.ok&&rr.problem==='clothed'&&++clHits>=2)early=rr}return rr})}}
   if(rec&&rec.state!=='inactive'){await new Promise(r=>{rec.onstop=r;rec.stop()})}
   const capK=`cap-${k}-${Date.now()}`,vb0=chunks.length?new Blob(chunks,{type:chunks[0].type||'video/webm'}):null;
   const capV=vb0?{blob:vb0,type:'video',date:Date.now(),k}:blobs[0]?{blob:blobs[0],type:'image',date:Date.now(),k}:null;if(capV)DB.put(capK,capV);
   if(tok!==liveTok){S.scanning=false;return}
-  const r=early||(blobs.length?await checkShot(k,k==='video'?blobs.slice(1,4):[blobs[1]||blobs[0]]):{ok:false,problem:'frame'});
+  let r=early;if(!r&&k!=='video'&&pr.length){const rs=await Promise.all(pr.filter(Boolean));r=early||rs[1]||rs[0];const best=rs.findIndex(x=>x&&x.ok);if(!early&&best>=0){r=rs[best];if(blobs[best]){const fb=blobs[best];blobs[1]=fb}}}if(!r)r=blobs.length?await checkShot(k,k==='video'?blobs.slice(1,4):[blobs[1]||blobs[0]]):{ok:false,problem:'frame'};
   S.fails=S.fails||{};const soft=!r.ok&&!['clothed','noperson','frame'].includes(r.problem)&&k!=='video'&&blobs.length&&(S.fails[k]=(S.fails[k]||0)+1)>=2;if(soft)S.need=[...new Set([...(S.need||[]),k])];
   if(capV)DB.put(capK,{...capV,ok:!!r.ok});
   if(tok!==liveTok){S.scanning=false;return}
@@ -5640,11 +5640,12 @@ const mTx=k=>({de:{t:'Der Medien-Ordner ist geschützt. Bitte gib den Code ein.'
  en:{t:'The media folder is protected. Please enter the code.',go:'Open',bad:n=>`Wrong code.${n!=null?` ${n} tries left.`:''}`,many:'Too many tries. Please wait 15 minutes.',off:'The media folder opens only in the web app (aiidrak.github.io).',nosrv:'The cloud folder is not set up in the Worker yet.',net:'No connection. Please try again later.',lock:'Lock'}}[LANG==='de'?'de':'en'][k]);
 function medLock(){const el=$('#mediaL');$('#delAll').hidden=true;$('#cloudBtn').hidden=true;el.className='media';
  if(typeof ARCH==='undefined'||!ARCH.base()||/claude\.(ai|site)/.test(location.hostname)){el.innerHTML=`<p class="note">🔒 ${esc(mTx('off'))}</p>`;return}
- el.innerHTML=`<form id="medF" class="medlock"><p>🔒 ${esc(mTx('t'))}</p><input id="medPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN"><button class="btn acc" type="submit">${esc(mTx('go'))}</button><p class="note" id="medMsg"></p></form>`;
+ el.className='media folders';el.innerHTML=`<button class="fold medfold" id="medFold" type="button">${FOLD}<b>Medien 🔒</b></button>`;
+ $('#medFold').onclick=ev=>{ev.stopPropagation();el.className='media';el.innerHTML=`<form id="medF" class="medlock sm"><span>🔒 Code</span><input id="medPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><button class="btn acc" type="submit">${esc(mTx('go'))}</button><p class="note" id="medMsg"></p></form>`;$('#medPin').focus();
  $('#medF').onsubmit=async e=>{e.preventDefault();const pin=$('#medPin').value.trim(),m=$('#medMsg');if(!pin)return;m.textContent='…';
   let r;try{r=await fetch(ARCH.base()+'list',{method:'POST',headers:{'X-Test-Code':pin}})}catch(x){m.textContent=mTx('net');return}
   if(r.ok){try{sessionStorage.setItem('moda-med-ok','1')}catch(x){}ARCH.code=pin;try{if(localStorage.getItem('moda-arch-on')==null)ARCH.on=true}catch(x){}R.settings();return}
-  const d=await r.json().catch(()=>({}));m.textContent=r.status===429?mTx('many'):r.status===501?mTx('nosrv'):r.status===401?mTx('bad')(d.left):mTx('net');$('#medPin').value=''}}
+  const d=await r.json().catch(()=>({}));m.textContent=r.status===429?mTx('many'):r.status===501?mTx('nosrv'):r.status===401?mTx('bad')(d.left):mTx('net');$('#medPin').value=''}}}
 async function mediaFill(day){const need=MEDIA.e.filter(([k,v])=>v.cloud&&!v.blob&&dayKey(v.date)===day);const el=$('#mediaL');if(need.length&&el)el.innerHTML=`<p class="note">…</p>`;
  await Promise.all(need.map(async([k,v])=>{try{v.blob=await ARCH.blob(v.cloud)}catch(e){}}));MEDIA.e=MEDIA.e.filter(([k,v])=>v.blob)}
 const dayKey=t=>{const d=new Date(t||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -5782,9 +5783,9 @@ Object.assign(tTx,{
    Frame 0 = front photo; then one frame per 45° while the person turns (turnS seconds). */
 async function timerTurn(count=5,turnS=10){voiceUnlock();try{beep.a=beep.a||new (window.AudioContext||window.webkitAudioContext)();beep.a.resume&&beep.a.resume()}catch(e){}
  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920}},audio:false})}catch(e){alertNote(tTx.camErr());speak(tTx.camErr());return null}
- const ov=document.createElement('div');ov.id='tsOv';ov.innerHTML=`<video playsinline muted autoplay></video><div class="tsN"></div><p class="tsH"></p><button class="btn line" id="tsX">${esc(tTx.cancel())}</button>`;document.body.appendChild(ov);
+ const ov=document.createElement('div');ov.id='tsOv';ov.innerHTML=`<video playsinline muted autoplay></video><div class="tsN"></div><p class="tsH"></p><div class="tsB"><button class="btn line" id="tsX">■ ${esc(LANG==='de'?'Stopp':'Stop')}</button><button class="btn line" id="tsR">↺ ${esc(LANG==='de'?'Neu starten':'Start over')}</button></div>`;document.body.appendChild(ov);
  const v=ov.querySelector('video');v.srcObject=st;try{await v.play()}catch(e){}
- let stop=false;ov.querySelector('#tsX').onclick=()=>{stop=true;try{speechSynthesis.cancel()}catch(e){}};const N=ov.querySelector('.tsN'),H=ov.querySelector('.tsH');
+ let stop=false;ov.querySelector('#tsX').onclick=()=>{stop=true;try{speechSynthesis.cancel()}catch(e){}};ov.querySelector('#tsR').onclick=()=>{stop=true;timerTurn.again=true;try{speechSynthesis.cancel()}catch(e){}};const N=ov.querySelector('.tsN'),H=ov.querySelector('.tsH');
  const fin=()=>{st.getTracks().forEach(t=>t.stop());ov.remove()};const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const step=async t=>{H.textContent=t;await speak(t);return !stop};
  if(!await step(tTx.v1())){fin();return null}await wait(4000);
@@ -5802,14 +5803,18 @@ async function timerTurn(count=5,turnS=10){voiceUnlock();try{beep.a=beep.a||new 
 async function tryLoadMe(){if(TRY.me!==undefined)return;try{const m=await DB.all();const f=[];for(let i=0;i<NTURN;i++){const x=m&&m['trym-'+i];if(x&&x.blob)f.push(x.blob)}TRY.me=f[0]||null;TRY.turn=f.length===NTURN?f:null}catch(e){TRY.me=null}}
 function turnKey(k,i){return tryKey(k)+'-a'+i}
 async function runTurn(k,base,onStep){const frames=TRY.turn;if(!frames)throw new Error('no video');
- const g=await tryShrink(base,512);const out=[];
- for(let i=0;i<frames.length;i++){onStep&&onStep(i+1);const ex=await tryGet(turnKey(k,i));if(ex){out.push(ex);continue}
+ const g=await tryShrink(base,512);const out=new Array(frames.length);let done=0;const t0=Date.now();
+ const one=async i=>{const ex=await tryGet(turnKey(k,i));if(ex){out[i]=ex}else{
   let blob;if(i===0){blob=base}else{const p=await tryShrink(frames[i]);
    const prompt=`Virtual try-on, view ${i*360/NTURN} degrees around the person. Image 0 shows the real person from this angle. Image 1 shows the same person wearing the target outfit from the front. Dress the person in image 0 in exactly the same outfit as in image 1: same garments, colors, fabrics and lengths. Keep image 0 unchanged otherwise: same pose, same viewing angle, same face, hair, skin tone, body shape, framing and background. Photorealistic, full body.`;
-   const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});
-   const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));blob=await (await fetch(d.image)).blob()}
-  await DB.put(turnKey(k,i),{blob,type:'tryturn',date:Date.now()});out.push(blob)}
- TL&&TL.log&&TL.log('tryon360',{ad:k.ad});return out}
+   let d={},r;for(let t=0;t<2;t++){r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});d=await r.json().catch(()=>({}));if(r.ok&&d.image)break;await new Promise(x=>setTimeout(x,1500))}
+   if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));blob=await (await fetch(d.image)).blob()}
+  await DB.put(turnKey(k,i),{blob,type:'tryturn',date:Date.now()});out[i]=blob}
+  onStep&&onStep(++done)};
+ // three at a time: about three times faster than one after another
+ let next=0;const worker=async()=>{while(next<frames.length){const i=next++;await one(i)}};
+ await Promise.all([worker(),worker(),worker()]);
+ TL&&TL.log&&TL.log('tryon360',{ad:k.ad,ms:Date.now()-t0});return out}
 function spinView(box,blobs,cap){const urls=blobs.map(b=>tryURL(b));let a=0,x0=null,auto=true;
  box.innerHTML=`<figure class="tryimg spin"><img alt="" src="${urls[0]}" draggable="false"><figcaption>${esc(cap)} · ${esc(tTx.drag())}</figcaption></figure>`;
  const im=box.querySelector('img');const set=()=>{const n=urls.length;im.src=urls[((Math.round(a)%n)+n)%n]};
@@ -5833,7 +5838,7 @@ async function renderTry(i,autoRun){
  const go=$('#tryGo'),chk=$('#tryOk'),pick=$('#tryPick'),rec=$('#tryRec'),spin=$('#trySpin');
  if(chk)chk.onchange=()=>{if(chk.checked){localStorage.setItem('moda-try-ok','1');renderTry(i,true)}};
  if(pick)pick.onchange=async()=>{if(pick.files[0]){TRY.pick=pick.files[0];await DB.put('trym-0',{blob:TRY.pick,type:'trym',date:Date.now()});TRY.me=TRY.pick;renderTry(i,true)}};
- if(rec)rec.onclick=async()=>{const f=await timerTurn();if(f){TRY.pick=null;const m=await DB.all();for(const key of Object.keys(m||{}))if(/^try-/.test(key))await DB.del(key);trySetList([]);renderTry(i,true)}};
+ if(rec)rec.onclick=async()=>{let f=await timerTurn();while(!f&&timerTurn.again){timerTurn.again=false;await new Promise(r=>setTimeout(r,600));f=await timerTurn()}timerTurn.again=false;if(f){TRY.pick=null;const m=await DB.all();for(const key of Object.keys(m||{}))if(/^try-/.test(key))await DB.del(key);trySetList([]);renderTry(i,true)}};
  const busy=async(fn)=>{if(TRY.busy)return;TRY.busy=true;box.querySelectorAll('.cta button').forEach(b=>b.disabled=true);
   try{await fn();await renderTry(i)}catch(e){try{TL.log('error',{msg:'tryon '+(e.message||e)})}catch(x){}alertNote(tTx.err()+' ('+String(e.message||e).slice(0,80)+')');box.querySelectorAll('.cta button').forEach(b=>b.disabled=false)}
   TRY.busy=false};
@@ -5864,7 +5869,7 @@ const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){ret
  A.call=(p,opt={})=>fetch(A.base()+p,{method:'POST',...opt,headers:{'X-Test-Code':A.code,...(opt.headers||{})}});
  const slug=x=>String(x||'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
  A.up=(blob,kind)=>{if(!A.ok()||!blob)return;A.q.push([blob,kind]);A.pump()};
- A.pump=async()=>{if(A.busy)return;A.busy=true;while(A.q.length){const[b,kind]=A.q.shift();const ext=/video/.test(b.type)?((b.type||'').includes('mp4')?'mp4':'webm'):/json/.test(b.type)?'json':'jpg';
+ A.pump=async()=>{if(A.busy)return;A.busy=true;while(A.q.length){while((S.scanning||S.liveOn&&cur==='shot'||(typeof TRY!=='undefined'&&TRY.busy))&&A.q.length)await new Promise(r=>setTimeout(r,2000));const[b,kind]=A.q.shift();const ext=/video/.test(b.type)?((b.type||'').includes('mp4')?'mp4':'webm'):/json/.test(b.type)?'json':'jpg';
    const d=new Date(),ts=d.toISOString().replace(/[:.]/g,'-').slice(0,19);const name=`${slug(A.dev)}/${ts}-${slug(kind)}.${ext}`;
    for(let t=0;t<3;t++){try{const r=await A.call(`put?name=${encodeURIComponent(name)}&device=${encodeURIComponent(A.dev)}&kind=${encodeURIComponent(kind)}`,{body:b,headers:{'Content-Type':b.type||'application/octet-stream'}});if(r.ok){A.sent++;A.map[kind]=name;A.saveMap();break}if(r.status===401){A.fail++;A.q.length=0;break}}catch(e){}if(t===2)A.fail++;await new Promise(r=>setTimeout(r,1500*(t+1)))}}
   A.busy=false};
@@ -5900,6 +5905,16 @@ const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){ret
 }
 applyStatic();
 if(ready())R.dash();else R.welcome();
+/* Stop and start-over controls during the camera scan: big, always on top, reachable from far away. */
+(()=>{const st=document.createElement('style');st.textContent='#scanCtl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:90;display:flex;gap:10px}#scanCtl[hidden]{display:none}#scanCtl button{font:600 17px/1 system-ui;padding:14px 20px;border-radius:999px;border:2px solid #fff;background:#000c;color:#fff;min-width:130px}.tsB{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:0;right:0;display:flex;gap:10px;justify-content:center}#tsOv .tsB .btn{position:static;background:#0008;color:#fff;border-color:#fff}';document.head.appendChild(st);
+ const bar=document.createElement('div');bar.id='scanCtl';bar.hidden=true;document.body.appendChild(bar);
+ const lbl=()=>LANG==='de'?['■ Stopp','↺ Neu starten']:['■ Stop','↺ Start over'];
+ const stopScan=()=>{liveTok++;S.liveOn=false;S.scanning=false;const cd=$('#shotCd');if(cd)cd.textContent='';try{camStop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}speakQ=Promise.resolve();redraw();TL.log('scan',{stop:true})};
+ const fresh=()=>{stopScan();S.ok={};S.fails={};S.need=[];S.hint=null;S.warn=null;S.uwSaid=false;S.bad=false;S.shotI=0;save();redraw();TL.log('scan',{restart:true});setTimeout(()=>{if(cur==='shot')liveLoop()},500)};
+ bar.innerHTML='<button type="button" id="scStop"></button><button type="button" id="scNew"></button>';
+ bar.querySelector('#scStop').onclick=stopScan;bar.querySelector('#scNew').onclick=()=>{if(!S.liveOn&&!Object.keys(S.ok||{}).length){liveLoop();return}if(Object.keys(S.ok||{}).length&&!confirm(LANG==='de'?'Alle Aufnahmen neu machen?':'Redo all captures?'))return;fresh()};
+ setInterval(()=>{const on=cur==='shot'&&(S.liveOn||Object.keys(S.ok||{}).length>0);bar.hidden=!on;if(on){const[a,b]=lbl();bar.querySelector('#scStop').textContent=a;bar.querySelector('#scStop').hidden=!S.liveOn;bar.querySelector('#scNew').textContent=b}},400)})();
+
 // ---- app lock: every phone sets its own code on first start; it is asked on every start and after 5 minutes in the background ----
 // The code is kept only on this phone, as a salted SHA-256 hash. Forgetting it means resetting this phone's data.
 (()=>{const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
