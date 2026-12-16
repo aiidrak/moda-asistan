@@ -5215,7 +5215,7 @@ const shotArt=k=>({on:()=>cro('<path d="M52 150l-12 4M148 150l12 4" stroke="var(
 const FACE_ANG={on:0,yan:-Math.PI/2,yan2:Math.PI/2,arka:Math.PI,yuz:0,eller:-.25,ayaklar:-.25,video:null};
 const okN=()=>SHOTK.filter(k=>S.ok[k]).length;
 /* Updates: the phone may keep an old copy for a while. Check for a newer version on start and when the app comes back; offer one tap to load it. */
-const BUILD='20261216075927';
+const BUILD='20261216081340';
 async function upCheck(manual){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(new RegExp('BUILD'+"='(\\w+)';"));const nb=m&&m[1];
  if(nb&&nb!==BUILD){upBar(true);return true}if(manual){const b=$('#upBtn');if(b)b.textContent=LANG==='de'?'Aktuell ✓':'Up to date ✓'}}catch(e){}return false}
 function upGo(){location.replace(location.pathname+'?u='+Date.now())}
@@ -6053,7 +6053,39 @@ const TRYV='v3';// bump when the try-on prompt changes, so old cached pictures a
 const tryKey=k=>'try-'+TRYV+'-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
 const tryList=()=>{try{return JSON.parse(localStorage.getItem('moda-tries')||'[]')}catch(e){return[]}};
 const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slice(0,8)))}catch(e){}};
-async function tryGet(key){const m=await DB.all();return m&&m[key]&&m[key].blob||null}
+/* Try-on backdrop: the person is cut out on the phone (MediaPipe segmentation) and placed in a studio or in a scene for the
+   chosen occasion. The generated person and outfit are not changed; only the pixels around them are replaced. Scenes in /bg are generated, no people. */
+const BGK=['studio','interview','office','wedding','date','dinner','weekend','beach','party','ceremony','sport','travel','business'];
+const bgImg=k=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src='bg/'+(BGK.includes(k)?k:'studio')+'.jpg'});
+const TRYBGT=new Set();
+const tryOcc=()=>(S.occ&&BGK.includes(S.occ.event)&&S.occ.event)||'studio';
+let MPS=null;
+function mpSeg(){return MPS||(MPS=(async()=>{const base=new URL('mp/',location.href).href;const v=await import(base+'vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(base+'wasm');
+ return v.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:base+'selfie_multiclass_256x256.tflite',delegate:'CPU'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false})})().catch(e=>{MPS=null;throw e}))}
+/* person alpha: where the pose mask is certain it wins; in its soft border the multiclass mask decides, which gives crisp edges
+   and clears the old background between legs and arms */
+async function tryAlpha(bm,W,H,d){const pl=await mpPose(),sg=await mpSeg();let r=pl.detect(bm),q=sg.segment(bm);
+ const pm=r&&r.segmentationMasks&&r.segmentationMasks[0],cm=q&&q.confidenceMasks&&q.confidenceMasks[0];if(!pm||!cm){try{r.close()}catch(e){}try{q.close()}catch(e){}throw new Error('no person')}
+ const rs=(m)=>{const f=m.getAsFloat32Array(),w=m.width,h=m.height;if(w===W&&h===H)return Float32Array.from(f);const o=new Float32Array(W*H);for(let y=0;y<H;y++){const yy=Math.min(h-1,(y*h/H)|0)*w;for(let x=0;x<W;x++)o[y*W+x]=f[yy+Math.min(w-1,(x*w/W)|0)]}return o};
+ const P=rs(pm),Bg=rs(cm);try{r.close()}catch(e){}try{q.close()}catch(e){}
+ const ss=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};const bs=[];for(let i=0;i<P.length;i+=7)if(P[i]<.05)bs.push(1-Bg[i]);bs.sort((x,y)=>x-y);const b0=bs.length?bs[bs.length>>1]:.05;
+ const A=new Float32Array(W*H);for(let i=0;i<A.length;i++){const w=ss(P[i],.9,.98);A[i]=ss(w+(1-w)*ss(P[i],.15,.6)*ss(1-Bg[i],b0+.02,b0+.09),.4,.95)}
+ /* holes: pixels the multiclass model calls background and whose colour is common in the sure background (e.g. between the legs) */
+ const bin=i=>(d[i*4]>>4)<<8|(d[i*4+1]>>4)<<4|(d[i*4+2]>>4),hist=new Uint32Array(4096);let nb=0;for(let i=0;i<P.length;i+=3)if(P[i]<.05){hist[bin(i)]++;nb++}
+ if(nb>500)for(let i=0;i<A.length;i++)if(A[i]>0&&1-Bg[i]<b0+.03&&hist[bin(i)]>nb*.003)A[i]=0;return A}
+async function tryBg(blob,occ){
+ const bm=await createImageBitmap(blob),W=bm.width,H=bm.height,pc=document.createElement('canvas');pc.width=W;pc.height=H;const px=pc.getContext('2d');px.drawImage(bm,0,0);
+ const id=px.getImageData(0,0,W,H),d=id.data;let A;try{A=await tryAlpha(bm,W,H,d)}finally{bm.close&&bm.close()}
+ let n=0,y0=H,y1=0,x0=W,x1=0;for(let i=0;i<A.length;i++)if(A[i]>.5){n++;const y=(i/W)|0,x=i-y*W;if(y<y0)y0=y;if(y>y1)y1=y;if(x<x0)x0=x;if(x>x1)x1=x}
+ if(n<W*H*.03)throw new Error('no person');
+ for(let i=0;i<A.length;i++)d[i*4+3]=Math.round(A[i]*255);px.putImageData(id,0,0);
+ const out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d'),bg=await bgImg(occ),sc=Math.max(W/bg.width,H/bg.height);
+ if(occ!=='studio')o.filter='blur(2px)';o.drawImage(bg,(W-bg.width*sc)/2,(H-bg.height*sc)/2,bg.width*sc,bg.height*sc);o.filter='none';
+ const fy=y1,cx=(x0+x1)/2,sw=Math.max(20,(x1-x0)*.42),g=o.createRadialGradient(cx,fy,1,cx,fy,sw);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');
+ o.save();o.translate(cx,fy);o.scale(1,.13);o.translate(-cx,-fy);o.fillStyle=g;o.beginPath();o.arc(cx,fy,sw,0,7);o.fill();o.restore();o.drawImage(pc,0,0);
+ return new Promise(res=>out.toBlob(b=>res(b||blob),'image/jpeg',.9))}
+async function tryGet(key){const m=await DB.all(),e=m&&m[key];if(!e||!e.blob)return null;if(e.bg||!/^try-/.test(key))return e.blob;
+ try{const b=await tryBg(e.blob,e.occ||tryOcc());await DB.put(key,{...e,blob:b,raw:e.blob,bg:1,occ:e.occ||tryOcc()});return b}catch(err){try{TL.log('trybg',{err:String(err.message||err).slice(0,60)})}catch(_){}return e.blob}}
 const tryURL=b=>{const u=URL.createObjectURL(b);TRY.urls.push(u);if(TRY.urls.length>24)URL.revokeObjectURL(TRY.urls.shift());return u};
 function tryPrompt(k){const parts=(k.parcalar||[]).filter(p=>!/iç giyim/.test(p.tur||'')).map(p=>`${p.renk_adi||''} ${p.isim||''}${p.kesim?' ('+p.kesim+')':''}`.trim()).join('; ');
  return `Virtual try-on, luxury fashion photo. Image 0 shows the real person. Dress this exact person in exactly this outfit and nothing else: ${parts}. `+
@@ -6067,8 +6099,8 @@ async function runTry(k,photo){
  const p=await tryShrink(photo,768);
  const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
- const blob=await (await fetch(d.image)).blob();const key=tryKey(k);
- await DB.put(key,{blob,type:'try',ad:k.ad,date:Date.now()});
+ const raw=await (await fetch(d.image)).blob(),key=tryKey(k),occ=tryOcc();let blob=raw,bg=0;try{blob=await tryBg(raw,occ);bg=1}catch(e){}
+ await DB.put(key,{blob,raw,bg,occ,type:'try',ad:k.ad,date:Date.now()});
  trySetList([{key,ad:k.ad,date:Date.now()},...tryList().filter(x=>x.key!==key)]);
  try{TL.log('tryon',{ad:k.ad,w:p.w,h:p.h})}catch(e){}
  return blob}
@@ -6134,7 +6166,8 @@ async function runTurn(k,base,onStep){const frames=TRY.turn;if(!frames)throw new
    const prompt=`Virtual try-on, view ${i*360/NTURN} degrees around the person. Image 0 shows the real person from this angle. Image 1 shows the same person wearing the target outfit from the front. Dress the person in image 0 in exactly the same outfit as in image 1: same garments, colors, fabrics and lengths. Keep image 0 unchanged otherwise: same pose, same viewing angle, same face, hair, skin tone, body shape, framing and background. Photorealistic, full body.`;
    let d={},r;for(let t=0;t<2;t++){r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});d=await r.json().catch(()=>({}));if(r.ok&&d.image)break;await new Promise(x=>setTimeout(x,1500))}
    if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));blob=await (await fetch(d.image)).blob()}
-  await DB.put(turnKey(k,i),{blob,type:'tryturn',date:Date.now()});out[i]=blob}
+  const occ=tryOcc();let raw=blob,bg=0;if(i>0){try{blob=await tryBg(raw,occ);bg=1}catch(e){}}else bg=1;
+  await DB.put(turnKey(k,i),{blob,raw,bg,occ,type:'tryturn',date:Date.now()});out[i]=blob}
   onStep&&onStep(++done)};
  // three at a time: about three times faster than one after another
  let next=0;const worker=async()=>{while(next<frames.length){const i=next++;await one(i)}};
@@ -6176,6 +6209,7 @@ function tryPhoto(){return TRY.pick||TRY.me||S.imgs&&(S.imgs.on||S.imgs.yan)||TR
 async function renderRecent(){const box=$('#dTry');if(!box)return;const L=tryList();
  if(!L.length){box.innerHTML=`<h3 style="margin-top:20px">${esc(tTx.recent())}</h3><p class="note">${esc(tTx.none())}</p>`;return}
  const m=await DB.all();const ok=L.filter(x=>m&&m[x.key]&&m[x.key].blob);if(!ok.length){box.innerHTML='';return}
+ const todo=ok.slice(0,6).filter(x=>!m[x.key].bg&&!TRYBGT.has(x.key));if(!renderRecent.busy&&todo.length){renderRecent.busy=true;setTimeout(async()=>{try{for(const x of todo){TRYBGT.add(x.key);await tryGet(x.key)}}finally{renderRecent.busy=false}renderRecent()},50)}
  box.innerHTML=`<h3 style="margin-top:20px">${esc(tTx.recent())}</h3><figure class="tryimg big"><img alt="${esc(ok[0].ad)}" src="${tryURL(m[ok[0].key].blob)}"><figcaption>${esc(ok[0].ad)}</figcaption></figure>
   <div class="trythumbs">${ok.slice(1,6).map(x=>`<button data-k="${esc(x.key)}" title="${esc(x.ad)}"><img alt="${esc(x.ad)}" src="${tryURL(m[x.key].blob)}"></button>`).join('')}</div>`;
  box.querySelectorAll('.trythumbs button').forEach(b=>b.onclick=()=>{const x=ok.find(y=>y.key===b.dataset.k);if(!x)return;const f=box.querySelector('.tryimg img');f.src=tryURL(m[x.key].blob);box.querySelector('.tryimg figcaption').textContent=x.ad})}
