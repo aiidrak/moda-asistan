@@ -5215,7 +5215,7 @@ const shotArt=k=>({on:()=>cro('<path d="M52 150l-12 4M148 150l12 4" stroke="var(
 const FACE_ANG={on:0,yan:-Math.PI/2,yan2:Math.PI/2,arka:Math.PI,yuz:0,eller:-.25,ayaklar:-.25,video:null};
 const okN=()=>SHOTK.filter(k=>S.ok[k]).length;
 /* Updates: the phone may keep an old copy for a while. Check for a newer version on start and when the app comes back; offer one tap to load it. */
-const BUILD='20261215230227';
+const BUILD='20261216030559';
 async function upCheck(manual){try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(new RegExp('BUILD'+"='(\\w+)';"));const nb=m&&m[1];
  if(nb&&nb!==BUILD){upBar(true);return true}if(manual){const b=$('#upBtn');if(b)b.textContent=LANG==='de'?'Aktuell ✓':'Up to date ✓'}}catch(e){}return false}
 function upGo(){location.replace(location.pathname+'?u='+Date.now())}
@@ -5460,7 +5460,7 @@ Task: estimate body measurements for clothing, lingerie, swimwear, glove, ring a
 Give a confidence per measurement: "düşük" if the view is unclear, "orta" if moderate, "yüksek" if clear; cm null if you cannot estimate. Keys: ${keys}.
 Return ONLY this JSON. Keep the confidence values exactly "yüksek", "orta" or "düşük"; write every other text in ${langName()}:
 {"olculer":{"<key>":{"cm":number|null,"guven":"yüksek|orta|düşük"}},"vucut_tipi":"hourglass, pear, apple, rectangle or inverted triangle","vucut_aciklama":"2 sentences","durus":"1 sentence","asimetri":"1 sentence","renk":{"alt_ton":"warm, cool or neutral","sezon":"e.g. soft summer","palet":["#rrggbb" x8],"kacin":["#rrggbb" x4],"aciklama":"2 sentences"},"stilist_notu":"1 warm, confidence-building sentence to the person","stil":{"kontrast":"low, medium or high (value difference between hair, skin and eyes, judged in greyscale)","yuz":"oval, round, square, heart, long or diamond","boyun":"short, medium or long","cizgi":"straight, curved or mixed (skeleton outline: shoulders, hips, jaw)","olcek":"small, medium or large bone structure","bacak":"short, balanced or long legs relative to torso"}}`;
-  const r=await s.json(prompt+calibNote(),{images:blobs,modelTier:'complex'});
+  const r=await s.json(prompt+regNote()+calibNote(),{images:blobs,modelTier:'complex'});
   if(!r||!r.olculer)throw{message:T('unread')};
   st.done();S.an=r;S.demo=false;S.scanDate=new Date().toISOString();startMeasure();
  }catch(e){st.fail();$('#anErr').textContent=errText(e)+(S.mode==='ciplak'?T('nudeRefused'):'');$('#anRetry').hidden=false}
@@ -5468,7 +5468,7 @@ Return ONLY this JSON. Keep the confidence values exactly "yüksek", "orta" or "
 $('#retry').addEventListener('click',()=>redraw());
 $('#useDemo').addEventListener('click',()=>{S.an=demoFull();S.demo=true;S.scanDate=new Date().toISOString();startMeasure()});
 
-function startMeasure(){const o=S.an.olculer||{};S.meas={};for(const k in o){const v=o[k];if(v&&typeof v.cm==='number'&&typeof v.raw!=='number'){const f=calibF(k);if(f!==1){v.raw=v.cm;v.cm=r1(v.cm*f)}}}
+function startMeasure(){const o=S.an.olculer||{};S.meas={};regFix(o);for(const k in o){const v=o[k];if(v&&typeof v.cm==='number'&&typeof v.raw!=='number'){const f=calibF(k);if(f!==1){v.raw=v.cm;v.cm=r1(v.cm*f)}}}
  MEAS.forEach(m=>{const v=o[m.k];if(v&&typeof v.cm==='number')S.meas[m.k]=r1(v.cm)});
  S.ask=MEAS.filter(m=>{const v=o[m.k];return !v||typeof v.cm!=='number'||v.guven!=='yüksek'}).map(m=>m.k);S.mi=0;S.ri=0;save();go('reveal')}
 R.reveal=()=>{
@@ -5610,6 +5610,21 @@ function mRule(k){const b=k.replace(/_(sol|sag)$/,''),tp=TP[b]||{},de=LANG==='de
 function calibRec(k,x){const v=((S.an||{}).olculer||{})[k];const e=v&&(typeof v.raw==='number'?v.raw:v.cm);if(typeof e!=='number'||!(x>0))return;S.calib=S.calib||{};S.calib[k]={e:r1(e),r:r1(x)}}
 function calibF(k){const C=S.calib||{},b=k.replace(/_(sol|sag)$/,'');const c=C[k]||C[b+'_sol']||C[b+'_sag']||C[b];if(!c||!c.e)return 1;return Math.min(1.25,Math.max(.8,c.r/c.e))}
 function calibNote(){const C=S.calib||{},o=[];for(const k in C){const c=C[k];const d=r1(c.r-c.e);if(Math.abs(d)>=1)o.push(`${k}: estimate ${c.e} cm, tape ${c.r} cm (${d>0?'+':''}${d})`)}return o.length?`\nCalibration from this person's earlier tape measurements (correct your estimates in the same direction): ${o.join('; ')}.`:''}
+/* Statistical prior from ANSUR II (2012 US Army anthropometric survey, public release, 4,082 men and 1,986 women).
+   Per sex: cm = b0 + bh*height + bw*weight + ba*age + bb*BMI; the last value is the residual SD in cm (5-fold cross-validated MAE is about 0.8 x SD). */
+const ANSUR={"m":{"boyun":[19.2187,0.0349,0.0396,0.0278,0.3683,1.46],"gogus":[23.7502,0.1533,0.1668,0.1073,1.3615,3.06],"gobek":[20.9143,0.0112,0.3382,0.1948,1.3139,4.04],"kalca":[7.4156,0.2799,0.1002,-0.0513,1.3854,2.56],"kol_boyu":[-0.4841,0.3413,0.0204,0.0008,-0.0695,1.84],"pazi":[13.9185,0.0149,0.0835,-0.0077,0.4468,1.87],"onkol":[10.6196,0.0511,0.0465,0.0052,0.2627,1.28],"bilek":[2.8841,0.0638,0.0001,0.0043,0.1214,0.6],"uyluk":[17.9354,0.0588,0.1608,-0.0901,0.8384,2.11],"baldir":[11.9528,0.065,0.0506,-0.0296,0.4487,1.58],"ayak_bilegi":[2.7572,0.082,-0.0042,-0.0376,0.2627,0.95],"el_cevre":[4.132,0.0794,-0.0102,0.0093,0.1352,0.79],"el_boyu":[1.6433,0.0953,0.0026,0.0089,0.0168,0.72],"ayak_boy":[-2.6194,0.1611,-0.0248,-0.0057,0.1349,0.88],"ayak_genis":[4.4673,0.0248,0.0098,-0.0052,0.025,0.41],"bas_cevre":[39.0128,0.082,-0.0024,-0.019,0.1735,1.36],"ic_bacak":[-17.2862,0.5997,-0.0181,-0.0064,-0.0613,2.34],"torso":[-1.7054,0.7123,0.0357,0.0587,1.3823,3.94]},"f":{"boyun":[12.6985,0.061,0.0187,0.0197,0.3337,1.2],"gogus":[8.6628,0.2139,0.076,0.1236,1.6657,4.11],"gobek":[0.637,0.136,0.1792,0.112,1.8799,4.73],"kalca":[-7.8984,0.388,0.007,0.0046,1.8129,2.9],"kol_boyu":[-4.2942,0.3526,0.012,-0.0079,0.0251,1.78],"pazi":[4.7663,0.0384,0.0696,0.0187,0.5601,1.38],"onkol":[4.6024,0.0729,0.0221,-0.0089,0.3411,1.05],"bilek":[2.7818,0.061,0.0023,-0.007,0.1102,0.53],"uyluk":[3.5146,0.1437,0.1091,-0.0229,1.0971,2.25],"baldir":[9.8245,0.0791,0.0665,-0.0414,0.4435,1.66],"ayak_bilegi":[2.061,0.0905,-0.0135,-0.0413,0.2701,1.13],"el_cevre":[8.4575,0.0485,0.0164,0.0015,0.0449,0.71],"el_boyu":[8.416,0.0517,0.0576,0.0043,-0.1084,0.75],"ayak_boy":[4.1624,0.116,0.0264,-0.0032,-0.0046,0.83],"ayak_genis":[5.9107,0.0131,0.0193,-0.0017,-0.0013,0.4],"bas_cevre":[29.1522,0.1465,-0.0667,-0.024,0.3259,1.77],"ic_bacak":[-9.8357,0.5563,0.0439,-0.0226,-0.1902,2.33],"torso":[8.9603,0.6955,0.005,0.0124,1.2951,3.77]}};
+const AGE_MID={'18–24':21,'25–34':30,'35–44':40,'45–54':50,'55–64':60,'65+':68};
+function regPred(k){const h=+S.height,w=+S.weight;if(!(h>120&&h<230&&w>35&&w<250))return null;const key=k.replace(/_(sol|sag)$/,'');
+ const sx=S.cut==='kadın'?['f']:S.cut==='erkek'?['m']:['m','f'];const a=Math.max(17,Math.min(65,(S.dna&&AGE_MID[S.dna.age])||35)),b=w/((h/100)**2);
+ let y=0,sd=0;for(const x of sx){const c=ANSUR[x][key];if(!c)return null;y+=c[0]+c[1]*h+c[2]*w+c[3]*a+c[4]*b;sd+=c[5]}
+ y/=sx.length;sd/=sx.length;if(sx.length>1)sd*=1.3;if(h<148||h>195||w<45||w>130)sd*=1.5;
+ if(key==='pazi')y-=1.5;
+ return{cm:r1(y),sd:Math.max(.3,r1(sd))}}
+function regNote(){if(S.demo)return'';const o=[];for(const m of MEAS){if(m.side==='sag')continue;const p=regPred(m.k);if(p)o.push(`${m.pair||m.k} ${p.cm}±${p.sd}`)}
+ return o.length?`\nStatistical prior from a large body-measurement survey for this sex, height, weight and age (expected cm ± 1 SD for people of the same build; left and right use the same value): ${o.join(', ')}. Start from these values and move away only where the images clearly show a different body, for example a larger belly, broader hips or longer arms. Stay within about 3 SD unless the images are unambiguous.`:''}
+function regFix(o){if(S.demo)return;for(const m of MEAS){const p=regPred(m.k);if(!p)continue;const v=o[m.k];
+ if(!v||typeof v.cm!=='number'){o[m.k]={cm:p.cm,guven:'düşük',src:'reg'};continue}
+ const lo=r1(p.cm-3.5*p.sd),hi=r1(p.cm+3.5*p.sd);if(v.cm<lo||v.cm>hi){v.ai=v.cm;v.cm=v.cm<lo?lo:hi;v.guven='düşük';v.src='reg'}}}
 function nextM(){save();if(S.mi<S.ask.length-1){S.mi++;cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else go('colors')}
 $('#mPrev').addEventListener('click',()=>{const k=S.ask[S.mi],x=+$('#mVal').value;if(x>0){S.meas[k]=r1(x);calibRec(k,x)}if(S.mi>0){S.mi--;save();cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else{save();history.length;$('#back')&&!$('#back').hidden&&$('#back').click()}});
 $('#mSkip').addEventListener('click',()=>{delete S.meas[S.ask[S.mi]];nextM()});
