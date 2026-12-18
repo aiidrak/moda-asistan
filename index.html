@@ -372,6 +372,41 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 .mrule p{display:flex;gap:8px}.mrule b{flex:0 0 64px}@media(max-width:700px){#measure .two{display:flex;flex-direction:column}#measure #mArt{order:-1;width:100%;align-self:stretch;height:38vh;min-height:260px;margin-bottom:6px}}.mrule{margin:10px 0 4px;padding:10px 12px;border:1px solid #ffc83d55;border-radius:12px;background:#ffc83d0d}.mrule p{margin:3px 0;font-size:13.5px;line-height:1.4}.mrule b{display:inline-block;min-width:64px;color:#ffc83d;font-weight:600}
 .load{display:inline-flex;align-items:center;gap:8px}.spin{width:14px;height:14px;border:2px solid #ffffff33;border-top-color:#ffc83d;border-radius:50%;animation:spinA .8s linear infinite;display:inline-block}@keyframes spinA{to{transform:rotate(360deg)}}
 .dcard{border-radius:18px;overflow:hidden;max-width:420px;margin:10px auto 0;aspect-ratio:3/4;max-height:56vh;background:#111}.dcard img{width:100%;height:100%;object-fit:cover;display:block}.dbtn{display:flex;gap:8px;justify-content:center;margin:14px auto 8px;max-width:420px}.dbtn button{flex:1;padding:12px 6px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0a;color:inherit;font:inherit;font-size:14px}.dbtn button:active{background:#ffc83d33}.dbar{display:grid;grid-template-columns:1fr 90px 42px;gap:10px;align-items:center;margin:10px 0}.dbar b{display:block}.dbar span{font-size:12.5px;opacity:.7}.dbar i{height:8px;border-radius:4px;background:#ffffff14;position:relative;overflow:hidden}.dbar i:after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#ffc83d}.dbar em{font-style:normal;text-align:right;opacity:.85}
+/* wardrobe scan */
+.wscan{position:relative;width:100%;max-width:520px;margin:6px auto 0;aspect-ratio:3/4;max-height:62vh;border-radius:var(--r);overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#10263a,#06080c 70%);border:1px solid #1f2a36}
+.wscan canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wscan #wCv{opacity:.25;transition:opacity .4s}.wscan.live #wCv{opacity:1}
+.wscan::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.wtag{position:absolute;left:12px;top:12px;z-index:2;font:600 12px/1.3 "Hanken Grotesk",sans-serif;color:#d6ecff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:99px;letter-spacing:.04em}
+.wstate{position:absolute;left:50%;top:46px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 40px);text-align:center;font:700 13px/1.3 "Hanken Grotesk",sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:99px;border:1px solid rgba(159,212,255,.35)}
+.wstate:empty{display:none}.wstate.ok{border-color:#3ddc84;color:#bff5d6}.wstate.warn{border-color:#ffc83d;color:#ffe3a1}.wstate.run{border-color:#9fd4ff}
+.wbot{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.wmet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:rgba(0,0,0,.5);padding:7px 9px;border-radius:12px;flex:1;max-width:320px}
+.wmet div{display:grid;gap:3px}.wmet span{font:600 10.5px/1 "Hanken Grotesk",sans-serif;color:#cfe6ff;letter-spacing:.03em}
+.wmet i{height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;display:block}.wmet b{display:block;height:100%;transition:width .2s}
+.wcols{display:flex;gap:4px;background:rgba(0,0,0,.5);padding:6px;border-radius:12px}.wcols:empty{display:none}
+.wcols i{width:24px;height:30px;border-radius:6px;position:relative;outline:1px solid rgba(255,255,255,.25)}
+.wcols em{position:absolute;left:0;right:0;bottom:-1px;font:700 8.5px/1 system-ui;color:#fff;text-shadow:0 0 3px #000;text-align:center;font-style:normal}
+.wov{position:absolute;inset:auto 12px 60px 12px;z-index:3;background:rgba(6,8,12,.82);border:1px solid rgba(159,212,255,.35);border-radius:14px;padding:4px 14px}
+.wov .steps{margin:6px 0}.wov .steps li{font-size:14px;padding:7px 0;color:#cfe6ff;border-color:rgba(159,212,255,.18)}
+#ward .wctl{display:flex;justify-content:center;margin-top:12px}#ward .wctl .btn{min-width:min(100%,320px)}
+#ward .stat{text-align:center}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.witem{display:flex;gap:12px;background:var(--surf);border-radius:14px;padding:12px;border:1.5px solid transparent}
+.witem.new{border-color:#3ddc84}
+.wtw{flex:none;width:72px;display:grid;place-items:center;background:var(--surf2);border-radius:10px;padding:4px}
+.wtx{display:grid;gap:2px;flex:1;align-content:start}.wtx b{font-size:16px;line-height:1.25}.wtx small{font-size:13px;color:var(--mute)}.wtx .note{font-size:12.5px}
+.wcl{display:flex;align-items:center;gap:6px;font-size:14px}.wcl i{width:12px;height:12px;border-radius:3px;outline:1px solid var(--line);display:inline-block}
+.wact{display:flex;gap:4px;margin-top:2px}.wact .link{min-height:36px;font-size:13px;padding:0 4px}
+.wfix{margin-top:6px}.wfix .chips{gap:6px}.wfix .chip{min-height:38px;padding:6px 11px;font-size:13px}
+#wTaste h4,.wpcard h4{margin:16px 0 4px;font:700 13px/1.3 "Hanken Grotesk",sans-serif;color:var(--mute);letter-spacing:.02em}
+.wdna{font-weight:600;margin:4px 0 6px}
+.wfam{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.wfam span{display:flex;align-items:center;gap:6px}.wfam i{width:14px;height:14px;border-radius:4px;outline:1px solid var(--line)}.wfam em{font-style:normal;color:var(--mute)}
+.wfacts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:14.5px}.wfacts dt{color:var(--mute);font-weight:600}.wfacts dd{margin:0;font-weight:600}
+.wown{display:inline-flex;align-items:center;gap:8px;background:var(--surf2);border:1px solid #3ddc84;border-radius:99px;padding:3px 12px 3px 6px;font-weight:700;font-size:13px;color:#bff5d6}.wown svg{width:24px;height:29px}
+.wmini{margin-top:8px}
+.wpcard{grid-column:1/-1}
+.widle{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}.widle svg{width:110px;opacity:.85}.widle p{color:#cfe6ff;font-size:15px;max-width:260px;margin:0}.wscan.live .widle,.wscan:not(.live) .wbot{display:none}
 </style>
 </head>
 <body>
@@ -554,6 +589,21 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 <section class="scr" id="savedS">
  <div class="say"><div class="mono">M</div><p data-t="savedLooks"></p></div>
  <div class="looks" id="savedL"></div>
+</section>
+<section class="scr" id="ward">
+ <div class="say"><div class="mono">M</div><p id="wSay"></p></div>
+ <div class="wscan" id="wScan">
+  <canvas id="wCv" width="240" height="320"></canvas><canvas id="wHud"></canvas>
+  <span class="wtag" id="wTag">SCAN</span><span class="wstate" id="wState" role="status" aria-live="polite"></span>
+  <div class="widle" id="wIdle"><svg viewBox="0 0 100 70" fill="none" stroke="#9fd4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 20q0-8 7-8t7 7q0 5-7 8l-7 4L8 56q-4 3 0 5h84q4-2 0-5L50 31"/></svg><p id="wIdleT"></p></div><div class="wov" id="wOv" hidden><ul class="steps" id="wSteps"></ul></div>
+  <div class="wbot"><div class="wmet" id="wMet"></div><div class="wcols" id="wCols" aria-hidden="true"></div></div>
+ </div>
+ <video id="wCam" playsinline webkit-playsinline muted autoplay disablepictureinpicture style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+ <div class="wctl"><button class="btn acc" id="wGo" type="button"></button></div>
+ <p class="stat" id="wStat" role="status"></p>
+ <h3 style="margin-top:24px" id="wH"></h3>
+ <div class="wgrid" id="wGrid"></div>
+ <div id="wTaste"></div>
 </section>
 </main>
 
@@ -5050,7 +5100,7 @@ const SREG={on:[0,1],yan:[0,1],yan2:[0,1],arka:[0,1],video:[0,1],yuz:[.84,1],ell
 const HL_KEYS=['boyun','omuz','gogus','gogus_alti','bel','gobek','kalca','uyluk','diz','baldir','ayak_bilegi','pazi','onkol','bilek','bas_cevre'];
 
 const S={mode:'ic',cut:'kadın',imgs:{},video:null,an:null,meas:{},ask:[],mi:0,like:[],no:[],styles:[],fit:1,budget:1,areas:[],areaNote:'',city:'Berlin',height:170,weight:65,demo:false,saved:[],fb:[],occ:{},occStep:1,looks:null,shotI:0,ri:0,ok:{},fails:{},need:[],scanDate:null};
-const KEEP=['dna','calib','mode','cut','an','meas','like','no','styles','fit','budget','areas','areaNote','city','height','weight','demo','saved','fb','scanDate','ok','scanDone'];
+const KEEP=['dna','ward','calib','mode','cut','an','meas','like','no','styles','fit','budget','areas','areaNote','city','height','weight','demo','saved','fb','scanDate','ok','scanDone'];
 try{const v=JSON.parse(localStorage.getItem('moda-v3')||'null');if(v)KEEP.forEach(k=>{if(v[k]!==undefined)S[k]=v[k]})}catch(e){}
 S.mode='ic';
 const save=()=>{try{localStorage.setItem('moda-v3',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
@@ -5064,7 +5114,7 @@ const ready=()=>!!(S.an&&S.scanDone);
 const DAY=864e5,scanAge=()=>S.scanDate?(Date.now()-new Date(S.scanDate).getTime())/DAY:0;
 const hist=[];let cur=null,nextFn=null;const R={};
 const STG={de:{on:['Über dich','Körper-Scan','Analyse','Dein Geschmack','Dein Profil'],ou:['Anlass','Zeitpunkt','Stimmung','Deine Looks'],of:(a,b)=>`Schritt ${a} von ${b}`},en:{on:['About you','Body scan','Analysis','Your taste','Your profile'],ou:['Occasion','When','Mood','Your looks'],of:(a,b)=>`Step ${a} of ${b}`}};
-const ONB={mode:0,basics:0,shot:1,analyze:2,reveal:2,measure:2,colors:3,style:3,body:3,profile:4};
+const ONB={mode:0,basics:0,shot:1,analyze:2,reveal:2,measure:2,ward:3,colors:3,style:3,body:3,profile:4};
 function stage(id,prog){const g=STG[LANG]||STG.de;let list=null,i=0;
  if(id in ONB){list=g.on;i=ONB[id]}else if(id==='occ'){list=g.ou;i=Math.round(prog*3)}else if(id==='gen'||id==='looks'){list=g.ou;i=3}
  const el=$('#stage');el.hidden=!list;if(!list)return;
@@ -5478,7 +5528,7 @@ R.reveal=()=>{
  const a=S.an,r=a.renk||{},i=S.ri;
  if(i===0){$('#revSay').textContent=a.stilist_notu||'';$('#revBody').innerHTML=`<p class="note">${T('bodyType')}</p><h2>${esc(a.vucut_tipi)}</h2><p>${esc(a.vucut_aciklama)}</p><p class="note">${T('posture')}: ${esc(a.durus||'—')}</p>`;$('#revArt').className='holo';holo($('#revArt'),avO({mode:'life',scene:'atelier',tag:`${T('avatar')} · ${a.vucut_tipi||''}`}))}
  else{$('#revArt').className='art';$('#revSay').textContent=T('colorsSay');$('#revBody').innerHTML=`<p class="note">${esc(r.alt_ton||'')} · ${T('undertone')}</p><h2>${esc(r.sezon||'')}</h2><p>${esc(r.aciklama)}</p><p class="note">${T('awayFace')}</p><div class="pal no">${(r.kacin||[]).map(h=>`<i style="background:${hex(h)}"></i>`).join('')}</div>`;$('#revArt').innerHTML=`<div class="pal" style="width:100%;grid-template-columns:repeat(4,minmax(0,1fr))">${(r.palet||[]).map(h=>`<i style="background:${hex(h)}"></i>`).join('')}</div>`}
- show('reveal',{prog:.56+i*.02,next:()=>{if(i===0){S.ri=1;cur=null;go('reveal')}else S.ask.length?go('measure'):go('colors')},label:i===0?T('next'):S.ask.length?T('toMeasure',S.ask.length):T('next')});
+ show('reveal',{prog:.56+i*.02,next:()=>{if(i===0){S.ri=1;cur=null;go('reveal')}else S.ask.length?go('measure'):go('ward')},label:i===0?T('next'):S.ask.length?T('toMeasure',S.ask.length):T('next')});
 };
 const measArt=m=>{
  if(m.y==='hand')return HANDS;if(m.y==='foot')return FEET;
@@ -5696,10 +5746,10 @@ function regFix(o){if(S.demo)return;for(const m of MEAS){const p=regPred(m.k),v=
  if(!v||typeof v.cm!=='number'){o[m.k]={cm:p.cm,guven:'düşük',src:'reg'};continue}
  if(sv){if(Math.abs(v.cm-sv)>=6){v.ai=v.cm;v.cm=sv;v.guven='düşük';v.src='sil'}continue}
  const lo=r1(p.cm-3.5*p.sd),hi=r1(p.cm+3.5*p.sd);if(v.cm<lo||v.cm>hi){v.ai=v.cm;v.cm=v.cm<lo?lo:hi;v.guven='düşük';v.src='reg'}}}
-function nextM(){save();if(S.mi<S.ask.length-1){S.mi++;cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else go('colors')}
+function nextM(){save();if(S.mi<S.ask.length-1){S.mi++;cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else go('ward')}
 $('#mPrev').addEventListener('click',()=>{const k=S.ask[S.mi],x=+$('#mVal').value;if(x>0){S.meas[k]=r1(x);calibRec(k,x)}if(S.mi>0){S.mi--;save();cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else{save();history.length;$('#back')&&!$('#back').hidden&&$('#back').click()}});
 $('#mSkip').addEventListener('click',()=>{delete S.meas[S.ask[S.mi]];nextM()});
-$('#mAll').addEventListener('click',()=>{save();go('colors')});
+$('#mAll').addEventListener('click',()=>{save();go('ward')});
 
 const palNear=h=>{const P=((S.an||{}).renk||{}).palet||[];const rgb=x=>[1,3,5].map(i=>parseInt(hex(x).slice(i,i+2),16));const a=rgb(h);return P.some(p=>{const b=rgb(p);return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<70})};
 R.colors=()=>{
@@ -5883,7 +5933,7 @@ Person: cut ${S.cut==='erkek'?'menswear':S.cut==='kadın'?'womenswear':'unisex'}
 Colour: ${r.sezon}, ${r.alt_ton} undertone, palette ${JSON.stringify(r.palet||[])}, avoid ${JSON.stringify(r.kacin||[])}. Loves: ${JSON.stringify(S.like)}. NEVER: ${JSON.stringify(S.no)}. Rule: pieces near the face come from the palette; loved colours outside the palette go on bottoms, shoes and accessories.
 Style: ${JSON.stringify(S.styles)}, fit ${['close-fitting','regular','relaxed'][S.fit]}, budget ${['budget','mid','premium','luxury'][S.budget]}. Areas to cover or not draw attention to: ${JSON.stringify(S.areas)}; note: ${S.areaNote||'none'}. Handle them with cut, fabric, print placement and layering, also in hot weather and short or revealing clothes. For beach or pool include a swimsuit or bikini (tur "mayo"): cut, rise, leg line, control panels and print placement chosen for these areas and the body shape; suggest a cover-up. Add suitable lingerie where it matters (tur "iç giyim").
 Context: occasion ${(EVENTS.find(e=>e[0]===S.occ.event)||[])[2]}, time ${S.occ.when}, place ${S.occ.place||S.city}, desired feeling ${S.occ.feel}. ${S.wx?'Real weather forecast: '+S.wx+'. Dress for it (layers by feels-like temperature: below −1 °C warm coat, hat, gloves; −1 to 10 °C coat or heavy jacket and knit; 10 to 21 °C light jacket or cardigan; above 21 °C breathable single layer; rain chance over 40% means water-resistant outerwear and shoes; strong wind means no flyaway skirts or loose scarves) and mention it in hava_notu.':'Estimate the seasonal weather for that date and place and say it is an estimate.'} Follow the dress code and local norms.
-${stylistBlock()}${dnaText()}${extra}
+${stylistBlock()}${dnaText()}${wardText()}${extra}
 Work like a senior personal stylist: before answering, draft at least twice as many candidate outfits as requested, score each from 1 to 10 on Style DNA fit, flattering the body and colouring, occasion and weather, overall coherence, and being realistic to buy in Germany; drop anything under 8 and return only the strongest. Each outfit must look like one intentional idea, not a list of safe basics.
 Be kind and non-judgemental; never use the word "flaw". In "neden" explain by body shape, colour, covered areas and occasion.
 Return ONLY JSON. Keep the "tur" values exactly from this list: üst, alt, elbise, dış giyim, ayakkabı, aksesuar, iç giyim, mayo. Write all other text in ${langName()}; "arama" is always a German shop search of 2-4 words.
@@ -5905,14 +5955,14 @@ const bTx={find:()=>LANG==='de'?'Echte Produkte in deiner Größe finden':'Find 
  work:()=>LANG==='de'?'Suche in den Shops … (ca. 30–60 Sek.)':'Searching the shops … (about 30–60 s)',buy:(sh,sz)=>LANG==='de'?`Bei ${sh} kaufen · Größe ${sz}`:`Buy at ${sh} · size ${sz}`,
  pick:(sz)=>LANG==='de'?`Im Shop Größe ${sz} wählen`:`Choose size ${sz} in the shop`,in:()=>LANG==='de'?'Größe verfügbar':'Size in stock',out:()=>LANG==='de'?'Größe ausverkauft':'Size sold out',
  other:()=>LANG==='de'?'Andere Shops':'Other shops',none:()=>LANG==='de'?'Kein passendes Produkt gefunden.':'No matching product found.',err:()=>LANG==='de'?'Suche fehlgeschlagen':'Search failed'};
-function buyRow(k,j,p){const it=(k.buy||[]).find(x=>x.i===j),sz=pieceSize(p.tur);
+function buyRow(k,j,p){if(wOwn(p))return wOwnRow(p);const it=(k.buy||[]).find(x=>x.i===j),sz=pieceSize(p.tur);
  if(!it)return `<div class="shops">${k.buy?`<small class="note">${esc(bTx.none())}</small>`:''}${shops(p.arama||p.isim)}</div>`;
  return `<div class="buyit">${it.image?`<img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<div><a class="btn acc" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(bTx.buy(it.shop,sz))}</a>
   <p class="note">${esc(it.title)}${it.price?' · '+esc(it.price):''}<br>${it.inStock===true?'✓ '+esc(bTx.in()):it.inStock===false?'✗ '+esc(bTx.out()):esc(bTx.pick(sz))}</p></div></div>
   <details class="shops"><summary>${esc(bTx.other())}</summary>${shops(p.arama||p.isim)}</details>`}
-async function findBuy(k){const pieces=(k.parcalar||[]).map(p=>({tur:p.tur,isim:p.isim,renk:p.renk_adi,kesim:p.kesim,size:pieceSize(p.tur)}));
+async function findBuy(k){const idx=[];const pieces=(k.parcalar||[]).filter((p,j)=>{if(wOwn(p))return false;idx.push(j);return true}).map(p=>({tur:p.tur,isim:p.isim,renk:p.renk_adi,kesim:p.kesim,size:pieceSize(p.tur)}));
  const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'find',pieces,cut:S.cut})});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('http '+r.status));k.buy=d.items||[];save();try{TL.log('find',{ad:k.ad,n:k.buy.length})}catch(e){}return k.buy}
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('http '+r.status));k.buy=(d.items||[]).map(x=>({...x,i:idx[x.i]??x.i}));save();try{TL.log('find',{ad:k.ad,n:k.buy.length})}catch(e){}return k.buy}
 const lookCard=(k,i,saved)=>`<article class="look" data-i="${i}">${board(k.parcalar)}<div class="in"><p class="note" style="margin:0">${T('look')} ${i+1}</p><h3>${esc(k.ad)}</h3><p style="margin:0">${esc(k.fikir)}</p><p class="why">${esc(k.neden)}</p>${saved?'':fbRow(k)}${(k.parcalar||[]).map((p,j)=>`<div class="pc"><div class="t"><b>${esc(p.isim)}</b><span class="sz">${esc(pieceSize(p.tur))}</span></div><div class="m"><i style="background:${hex(p.renk_hex)}"></i>${esc(p.renk_adi)}${p.kesim?' · '+esc(p.kesim):''}</div>${buyRow(k,j,p)}</div>`).join('')}<div class="acts">${AI_PROXY&&!/claude\.(ai|site)/.test(location.hostname)?`<button data-a="find" class="find">${esc(k.buy?bTx.again():bTx.find())}</button>`:''}${saved?`<button data-a="del">${T('remove')}</button>`:`<button data-a="save" aria-pressed="${S.saved.some(x=>x.ad===k.ad)}">${T('save')}</button><button data-a="re" data-f="more relaxed">${T('rel')}</button><button data-a="re" data-f="more elegant">${T('ele')}</button><button data-a="re" data-f="different colours">${T('col')}</button>`}</div></div></article>`;
 R.looks=()=>{
  const L=(S.looks&&S.looks.kombinler)||[];
@@ -6360,6 +6410,279 @@ if(ready())R.dash();else R.welcome();
  if(!okNow||!LS('moda-lock-hash'))lock();
  let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>5*60*1000&&box.hidden)lock()});
  window.appLock=lock})();
+
+
+/* ===== Wardrobe scan + taste profile =====
+   The rear camera is never shown as a picture: each frame is turned into a hologram scan view on the phone
+   (garment found against its background, outline, live colour measurement, quality gates). When the piece is
+   steady, sharp, lit and framed, the scan locks by itself; one crop goes to the AI, which returns structured
+   attributes. Only those attributes are kept, never the image. All pieces together give the wardrobe taste,
+   which joins body, colouring, Style DNA, occasion, place and time in one stylist profile used everywhere. */
+const WT={
+de:{say0:'Jetzt dein Kleiderschrank. Halte jedes Teil vor die Kamera, aufgehängt oder flach hingelegt. Ich erkenne Art, Farbe, Muster, Material und Schnitt.',
+ sayN:n=>n<5?`${n} ${n===1?'Teil':'Teile'} gescannt. Ab 5 Teilen lese ich deinen Geschmack.`:`${n} Teile gescannt. Dein Geschmack ist erkennbar, jedes weitere Teil schärft ihn.`,
+ start:'Schrank-Scan starten',pause:'Scan pausieren',resume:'Scan fortsetzen',
+ m:{light:'Licht',sharp:'Schärfe',still:'Ruhe',frame:'Abstand'},
+ idle:'Kamera auf ein Kleidungsstück richten. Der Scan erfasst es automatisch.',
+ st:{boot:'Scanner startet …',search:'Suche Kleidungsstück …',far:'Näher heran',near:'Etwas weiter weg',center:'Teil mittig ausrichten',dark:'Mehr Licht',still:'Ruhig halten',blur:'Stelle scharf …',contrast:'Kaum Kontrast. Teil vor einen ruhigen, andersfarbigen Hintergrund halten.',hold:'Halten …',lock:'Erfasst',ana:'Analysiere …',next:'Nächstes Teil',notG:'Kein Kleidungsstück erkannt. Nächster Versuch.',paused:'Scan pausiert'},
+ camErr:'Kamera nicht verfügbar. Erlaube den Kamerazugriff und versuche es erneut.',
+ aiErr:'Feinanalyse gerade nicht verfügbar. Farbe ist gemessen, bitte die Art wählen.',
+ steps:['Kontur erfasst','Farben gemessen','Material und Schnitt','Stil-Einordnung'],
+ card:'Erkannt',fix:'Art ändern',del:'Entfernen',
+ formal:['sehr lässig','lässig','smart casual','business','festlich'],
+ fit:{eng:'eng',regular:'regulär',locker:'locker',oversize:'oversize'},
+ pat:{uni:'Uni',streifen:'Streifen',karo:'Karo',punkte:'Punkte',blumen:'Blumen',animal:'Animal-Print',grafik:'Grafisch',denim:'Denim',strick:'Strick',andere:'Muster'},
+ tur:{'üst':'Oberteil','alt':'Hose / Rock','elbise':'Kleid','dış giyim':'Jacke / Mantel','ayakkabı':'Schuhe','aksesuar':'Accessoire','iç giyim':'Wäsche','mayo':'Bademode'},
+ wardH:n=>`Dein Kleiderschrank · ${n} ${n===1?'Teil':'Teile'}`,empty:'Noch keine Teile gescannt.',
+ tasteH:'Dein Geschmack',few:n=>`Noch ${n} ${n===1?'Teil':'Teile'} bis zum Geschmacksprofil.`,
+ tStyle:'Stil im Schrank',tCol:'Farbwelt',neutral:p=>`${p}% neutrale Basis`,inPal:p=>`${p}% in deiner Farbpalette`,
+ tPat:'Muster',uniP:p=>`${p}% uni`,tFormal:'Formalität',tFit:'Passform',tMat:'Materialien',tGap:'Was noch fehlt',noGap:'Gut aufgestellt für den Alltag.',
+ dnaSame:a=>`Dein Schrank bestätigt deine Stil-DNA: ${a}.`,dnaDiff:(a,b)=>`Im Schrank: ${a}. Stil-DNA: ${b}. Ich verbinde beides.`,dnaOpen:'Stil-DNA noch offen. Mit dem Test wird das Profil genauer.',dnaTest:'Stil-DNA-Test',
+ joint:'Für deine Outfits zählt alles zusammen: Figur und Maße, Farbtyp, Stil-DNA, Anlass, Ort, Zeit und dieser Geschmack.',
+ gaps:{'alt':'Hosen oder Röcke','üst':'Oberteile','dış giyim':'eine Jacke oder ein Mantel','ayakkabı':'Schuhe',formal:'ein Teil für formelle Anlässe',color:'ein Farbakzent aus deiner Palette',casual:'bequeme Alltagsteile'},
+ more:'Weitere Teile scannen',dash:n=>`Kleiderschrank · ${n}`,own:'Aus deinem Schrank',later:'Du kannst den Schrank auch später scannen.',
+ pCard:'Geschmack aus dem Schrank',pNone:'Noch kein Schrank-Scan.',scanN:n=>`Teil ${n}`,fixQ:'Welche Art ist das?'},
+en:{say0:'Now your wardrobe. Hold each piece up to the camera, hung up or laid flat. I recognise type, colour, pattern, fabric and cut.',
+ sayN:n=>n<5?`${n} ${n===1?'piece':'pieces'} scanned. From 5 pieces I can read your taste.`:`${n} pieces scanned. Your taste is clear; each new piece sharpens it.`,
+ start:'Start wardrobe scan',pause:'Pause scan',resume:'Resume scan',
+ m:{light:'Light',sharp:'Focus',still:'Steady',frame:'Distance'},
+ idle:'Point the camera at a garment. The scan captures it automatically.',
+ st:{boot:'Starting scanner …',search:'Looking for a garment …',far:'Move closer',near:'Move back a little',center:'Centre the piece',dark:'More light',still:'Hold still',blur:'Focusing …',contrast:'Low contrast. Hold the piece against a plain background of another colour.',hold:'Hold …',lock:'Captured',ana:'Analysing …',next:'Next piece',notG:'No garment found. Trying again.',paused:'Scan paused'},
+ camErr:'Camera not available. Allow camera access and try again.',
+ aiErr:'Detailed analysis not available right now. Colour is measured; please choose the type.',
+ steps:['Outline captured','Colours measured','Fabric and cut','Style reading'],
+ card:'Recognised',fix:'Change type',del:'Remove',
+ formal:['very casual','casual','smart casual','business','formal'],
+ fit:{eng:'fitted',regular:'regular',locker:'relaxed',oversize:'oversized'},
+ pat:{uni:'Solid',streifen:'Stripes',karo:'Check',punkte:'Dots',blumen:'Floral',animal:'Animal print',grafik:'Graphic',denim:'Denim',strick:'Knit',andere:'Pattern'},
+ tur:{'üst':'Top','alt':'Trousers / skirt','elbise':'Dress','dış giyim':'Jacket / coat','ayakkabı':'Shoes','aksesuar':'Accessory','iç giyim':'Lingerie','mayo':'Swimwear'},
+ wardH:n=>`Your wardrobe · ${n} ${n===1?'piece':'pieces'}`,empty:'No pieces scanned yet.',
+ tasteH:'Your taste',few:n=>`${n} more ${n===1?'piece':'pieces'} for your taste profile.`,
+ tStyle:'Style in your wardrobe',tCol:'Colour world',neutral:p=>`${p}% neutral base`,inPal:p=>`${p}% in your colour palette`,
+ tPat:'Pattern',uniP:p=>`${p}% solid`,tFormal:'Formality',tFit:'Fit',tMat:'Fabrics',tGap:'What is missing',noGap:'Well set for everyday life.',
+ dnaSame:a=>`Your wardrobe confirms your style DNA: ${a}.`,dnaDiff:(a,b)=>`Wardrobe: ${a}. Style DNA: ${b}. I combine both.`,dnaOpen:'Style DNA still open. The test makes the profile sharper.',dnaTest:'Style DNA test',
+ joint:'Your outfits weigh everything together: body and measurements, colour type, style DNA, occasion, place, time and this taste.',
+ gaps:{'alt':'trousers or skirts','üst':'tops','dış giyim':'a jacket or coat','ayakkabı':'shoes',formal:'a piece for formal occasions',color:'a colour accent from your palette',casual:'comfortable everyday pieces'},
+ more:'Scan more pieces',dash:n=>`Wardrobe · ${n}`,own:'From your wardrobe',later:'You can also scan your wardrobe later.',
+ pCard:'Taste from your wardrobe',pNone:'No wardrobe scan yet.',scanN:n=>`Piece ${n}`,fixQ:'What type is this?'}};
+const wt=(k,...a)=>{const v=(WT[LANG]||WT.de)[k];return typeof v==='function'?v(...a):v};
+const WTUR=['üst','alt','elbise','dış giyim','ayakkabı','aksesuar','iç giyim','mayo'];
+const WSIL=['tee','shirt','knit','top','jacket','coat','trousers','jeans','shorts','skirt','dress','shoe','boot','bag','hat','scarf','belt','other'];
+const WSIL_DEF={'üst':'tee','alt':'trousers','elbise':'dress','dış giyim':'jacket','ayakkabı':'shoe','aksesuar':'bag','iç giyim':'top','mayo':'top'};
+const WPAT=['uni','streifen','karo','punkte','blumen','animal','grafik','denim','strick','andere'];
+const WFIT=['eng','regular','locker','oversize'];
+if(!Array.isArray(S.ward))S.ward=[];
+
+/* ---- garment twin: a drawn stand-in for the piece in its measured colour and pattern, never the scan image ---- */
+const WPATH={
+ tee:'M30 22L42 14Q50 21 58 14L70 22L86 36L76 47L70 41L70 106L30 106L30 41L24 47L14 36Z',
+ top:'M36 18L44 16Q50 24 56 16L64 18L66 40L70 106L30 106L34 40Z',
+ shirt:'M30 20L42 13L50 22L58 13L70 20L84 40L90 98L80 100L72 50L72 108L28 108L28 50L20 100L10 98L16 40Z',
+ knit:'M30 20L42 14Q50 20 58 14L70 20L84 40L90 100L80 102L72 52L72 106L28 106L28 52L20 102L10 100L16 40Z',
+ jacket:'M30 18L42 12L50 44L58 12L70 18L84 38L90 100L80 102L72 52L72 108L28 108L28 52L20 102L10 100L16 38Z',
+ coat:'M32 14L43 9L50 40L57 9L68 14L82 34L88 92L78 94L72 50L74 116L26 116L28 50L22 94L12 92L18 34Z',
+ trousers:'M30 10L70 10L74 114L56 114L50 42L44 114L26 114Z',
+ jeans:'M30 10L70 10L74 114L56 114L50 42L44 114L26 114Z',
+ shorts:'M28 26L72 26L78 76L55 78L50 50L45 78L22 76Z',
+ skirt:'M34 18L66 18L82 102L18 102Z',
+ dress:'M38 8L44 8Q50 17 56 8L62 8L64 30L59 48L82 114L18 114L41 48L36 30Z',
+ shoe:'M12 74L12 52Q14 45 24 47L42 54Q58 62 78 63Q92 65 90 78L12 78Z',
+ boot:'M30 16L52 16L54 60Q72 64 84 70Q92 75 89 86L28 86Z',
+ bag:'M22 46L78 46L84 104L16 104Z M36 46Q36 22 50 22Q64 22 64 46L60 46Q60 27 50 27Q40 27 40 46Z',
+ hat:'M14 78Q50 88 86 78Q80 72 70 70L66 44Q50 34 34 44L30 70Q20 72 14 78Z',
+ scarf:'M36 12L64 12L62 70L70 112L56 112L50 72L46 112L32 112L38 70Z',
+ belt:'M8 52L92 52L92 66L8 66Z M60 48L74 48L74 70L60 70Z',
+ other:'M50 18Q56 18 56 24Q56 29 50 32L50 38L88 72L12 72L50 38'};
+const WDET={shirt:'<path d="M50 22L50 106M43 13L50 22L57 13" fill="none"/>',jacket:'<path d="M50 44L50 108M42 12L50 44L58 12M36 22L46 40M64 22L54 40" fill="none"/>',coat:'<path d="M50 40L50 116M43 9L50 40L57 9" fill="none"/>',jeans:'<path d="M32 22Q40 24 44 16M68 22Q60 24 56 16M50 10L50 42" fill="none"/>',trousers:'<path d="M50 10L50 42" fill="none"/>',dress:'<path d="M41 48Q50 52 59 48" fill="none"/>',belt:'<rect x="63" y="52" width="8" height="14" fill="none"/>'};
+function wLum(h){const c=hex(h);const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return .3*r+.59*g+.11*b}
+function wTwin(it,sz=96){const id='wp'+(it.id||'x').replace(/[^a-z0-9]/gi,'')+Math.random().toString(36).slice(2,6);const c1=hex(it.renk_hex),c2=hex(it.renk2_hex||(wLum(c1)>140?'#2b2b30':'#f2efe8'));
+ const p=it.desen||'uni';let pat='';
+ if(p==='streifen')pat=`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${c1}"/><rect width="8" height="3" fill="${c2}"/></pattern>`;
+ else if(p==='karo')pat=`<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="${c1}"/><rect width="12" height="4" fill="${c2}" opacity=".55"/><rect width="4" height="12" fill="${c2}" opacity=".55"/></pattern>`;
+ else if(p==='punkte')pat=`<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${c1}"/><circle cx="4.5" cy="4.5" r="1.7" fill="${c2}"/></pattern>`;
+ else if(p==='blumen')pat=`<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${c1}"/><g fill="${c2}"><circle cx="5" cy="5" r="1.6"/><circle cx="8" cy="5" r="1.6"/><circle cx="6.5" cy="2.6" r="1.6"/><circle cx="6.5" cy="7.4" r="1.6"/><circle cx="13" cy="13" r="1.2"/></g></pattern>`;
+ else if(p==='animal')pat=`<pattern id="${id}" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="${c1}"/><g fill="${c2}" opacity=".8"><path d="M3 4q3-2 5 1t-2 4q-4 0-3-5z"/><path d="M12 11q3-1 4 2t-3 3q-3-1-1-5z"/><circle cx="14" cy="3" r="1.3"/></g></pattern>`;
+ else if(p==='grafik')pat=`<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${c1}"/><path d="M0 26L20 6L40 26L40 34L20 14L0 34Z" fill="${c2}" opacity=".7"/></pattern>`;
+ else if(p==='denim')pat=`<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="${c1}"/><path d="M0 4L4 0" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/></pattern>`;
+ else if(p==='strick')pat=`<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c1}"/><path d="M0 0L3 4L6 0" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1"/></pattern>`;
+ else if(p==='andere')pat=`<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${c1}"/><rect x="3" y="3" width="3" height="3" fill="${c2}" opacity=".6"/></pattern>`;
+ const sil=WPATH[it.sil]?it.sil:(WSIL_DEF[it.tur]||'other'),fill=pat?`url(#${id})`:c1,ln=wLum(c1)>150?'rgba(0,0,0,.35)':'rgba(255,255,255,.35)';
+ return `<svg viewBox="0 0 100 120" width="${sz}" height="${sz*1.2}" aria-hidden="true"><defs>${pat}<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs><g fill-rule="evenodd"><path d="${WPATH[sil]}" fill="${fill}"/><path d="${WPATH[sil]}" fill="url(#${id}g)"/><path d="${WPATH[sil]}" fill="none" stroke="${ln}" stroke-width="1.2" stroke-linejoin="round"/></g><g stroke="${ln}" stroke-width="1.1">${WDET[sil]||''}</g></svg>`}
+
+/* ---- colour helpers ---- */
+function wHsl(h){const c=hex(h);let r=parseInt(c.slice(1,3),16)/255,g=parseInt(c.slice(3,5),16)/255,b=parseInt(c.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let hh=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));hh=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hh*=60;if(hh<0)hh+=360}return[hh,s,l]}
+const WFAM={de:{black:'Schwarz',white:'Weiß / Creme',grey:'Grau',beige:'Beige / Camel',brown:'Braun',navy:'Marine',red:'Rot',orange:'Orange',yellow:'Gelb',green:'Grün',teal:'Petrol',blue:'Blau',purple:'Lila',pink:'Rosa'},en:{black:'Black',white:'White / cream',grey:'Grey',beige:'Beige / camel',brown:'Brown',navy:'Navy',red:'Red',orange:'Orange',yellow:'Yellow',green:'Green',teal:'Teal',blue:'Blue',purple:'Purple',pink:'Pink'}};
+const WNEU=['black','white','grey','beige','brown','navy'];
+function wFam(h){const[hh,s,l]=wHsl(h);if(l<.13)return'black';if(l>.9&&s<.5)return'white';if(s<.12)return l>.8?'white':'grey';
+ if(hh>=200&&hh<250&&l<.3)return'navy';if(hh>=18&&hh<50){if(l<.32)return'brown';if(s<.5&&l>.5)return'beige'}if(hh<15||hh>=345)return l>.7?'pink':'red';if(hh<40)return'orange';if(hh<65)return s<.45?'beige':'yellow';if(hh<160)return'green';if(hh<195)return'teal';if(hh<255)return'blue';if(hh<290)return'purple';return'pink'}
+const wFamName=f=>(WFAM[LANG]||WFAM.de)[f]||f;
+
+/* ---- scanner engine ---- */
+const W={on:false,stream:null,raf:0,t:0,busy:false,paused:false,prevL:null,avg:null,diff:0,okSince:0,needBreak:false,searchT:0,box:null,boxD:null,cols:[],colT:0,st:'boot',met:{light:0,sharp:0,still:0,frame:0},beam:0,lastStat:''};
+const WPW=96,WPH=128,WDW=240,WDH=320;
+let wOff=null,wOx=null,wImg=null;
+const wSm=new Float32Array(WPW*WPH*3),wL=new Float32Array(WPW*WPH),wScore=new Float32Array(WPW*WPH),wBin=new Uint8Array(WPW*WPH),wTmp=new Uint8Array(WPW*WPH),wLab=new Int32Array(WPW*WPH),wQ=new Int32Array(WPW*WPH),wDL=new Float32Array(WDW*WDH);
+function wCrop(v){const vw=v.videoWidth,vh=v.videoHeight,a=3/4;if(vw/vh>a){const sw=vh*a;return{sx:(vw-sw)/2,sy:0,sw,sh:vh}}const sh=vw/a;return{sx:0,sy:(vh-sh)/2,sw:vw,sh}}
+function wOpp(r,g,b){return[(r+g+b)/3,r-g,(r+g)/2-b]}
+function wBorderModel(){const P=[];const B=6;for(let y=0;y<WPH;y+=2)for(let x=0;x<WPW;x+=2){if(x<B||x>=WPW-B||y<B||y>=WPH-B){const i=(y*WPW+x)*3;P.push(wOpp(wSm[i],wSm[i+1],wSm[i+2]))}}
+ const K=3,C=[P[0],P[Math.floor(P.length/3)],P[Math.floor(2*P.length/3)]].map(p=>p.slice());const D=(p,c)=>Math.sqrt(.5*(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2);
+ const asg=new Int8Array(P.length);for(let it=0;it<6;it++){const sum=C.map(()=>[0,0,0,0]);for(let j=0;j<P.length;j++){let b=0,bd=1e9;for(let k=0;k<K;k++){const d=D(P[j],C[k]);if(d<bd){bd=d;b=k}}asg[j]=b;const s=sum[b];s[0]+=P[j][0];s[1]+=P[j][1];s[2]+=P[j][2];s[3]++}for(let k=0;k<K;k++)if(sum[k][3])C[k]=[sum[k][0]/sum[k][3],sum[k][1]/sum[k][3],sum[k][2]/sum[k][3]]}
+ const sd=[0,0,0],n=[0,0,0];for(let j=0;j<P.length;j++){sd[asg[j]]+=D(P[j],C[asg[j]]);n[asg[j]]++}
+ return C.map((c,k)=>({c,sd:n[k]?sd[k]/n[k]:20,w:n[k]/P.length})).filter(x=>x.w>.06)}
+function wMorph(src,dst,dil){for(let y=0;y<WPH;y++)for(let x=0;x<WPW;x++){let v=dil?0:1;for(let dy=-1;dy<=1&&(dil?!v:v);dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x+dx;const s=(yy<0||yy>=WPH||xx<0||xx>=WPW)?0:src[yy*WPW+xx];if(dil&&s){v=1;break}if(!dil&&!s){v=0;break}}dst[y*WPW+x]=v}}
+function wMask(){const M=wBorderModel(),N=WPW*WPH;
+ for(let i=0;i<N;i++){const p=wOpp(wSm[i*3],wSm[i*3+1],wSm[i*3+2]);let m=1e9;for(const b of M){const d=Math.sqrt(.5*(p[0]-b.c[0])**2+(p[1]-b.c[1])**2+(p[2]-b.c[2])**2)/(b.sd+9);if(d<m)m=d}wScore[i]=m;wBin[i]=m>2.4?1:0}
+ wMorph(wBin,wTmp,true);wMorph(wTmp,wBin,false);wMorph(wBin,wTmp,false);wMorph(wTmp,wBin,true);
+ wLab.fill(0);let best=0,bs=0,lab=0;const cx=WPW/2,cy=WPH/2,hd=Math.hypot(cx,cy);
+ for(let s=0;s<N;s++){if(!wBin[s]||wLab[s])continue;lab++;let h=0,t=0,sx=0,sy=0;wQ[t++]=s;wLab[s]=lab;while(h<t){const i=wQ[h++],x=i%WPW,y=(i/WPW)|0;sx+=x;sy+=y;if(x>0&&wBin[i-1]&&!wLab[i-1]){wLab[i-1]=lab;wQ[t++]=i-1}if(x<WPW-1&&wBin[i+1]&&!wLab[i+1]){wLab[i+1]=lab;wQ[t++]=i+1}if(y>0&&wBin[i-WPW]&&!wLab[i-WPW]){wLab[i-WPW]=lab;wQ[t++]=i-WPW}if(y<WPH-1&&wBin[i+WPW]&&!wLab[i+WPW]){wLab[i+WPW]=lab;wQ[t++]=i+WPW}}
+  if(t<N*.02)continue;const dc=Math.hypot(sx/t-cx,sy/t-cy)/hd,sc=t*(1-Math.min(.9,dc*1.4));if(sc>bs){bs=sc;best=lab}}
+ // the chosen piece, holes filled: everything not reachable from the frame edge outside the piece belongs to it
+ for(let i=0;i<N;i++)wTmp[i]=best&&wLab[i]===best?1:0;
+ if(best){wBin.fill(0);let h=0,t=0;const push=i=>{if(!wTmp[i]&&!wBin[i]){wBin[i]=1;wQ[t++]=i}};for(let x=0;x<WPW;x++){push(x);push((WPH-1)*WPW+x)}for(let y=0;y<WPH;y++){push(y*WPW);push(y*WPW+WPW-1)}
+  while(h<t){const i=wQ[h++],x=i%WPW,y=(i/WPW)|0;if(x>0)push(i-1);if(x<WPW-1)push(i+1);if(y>0)push(i-WPW);if(y<WPH-1)push(i+WPW)}for(let i=0;i<N;i++)if(!wBin[i])wTmp[i]=1}
+ if(!W.avg)W.avg=new Float32Array(N);for(let i=0;i<N;i++)W.avg[i]=W.avg[i]*.5+wTmp[i]*.5;
+ let n=0,x0=WPW,y0=WPH,x1=-1,y1=-1,sx=0,sy=0,sc=0;for(let y=0;y<WPH;y++)for(let x=0;x<WPW;x++){const i=y*WPW+x;if(W.avg[i]>.5){n++;sx+=x;sy+=y;sc+=Math.min(6,wScore[i]);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(!n)return null;let tch=0;const edge=(cnt,len)=>cnt>len*.2;let c=0;for(let x=0;x<WPW;x++)c+=W.avg[x]>.5;tch+=edge(c,WPW);c=0;for(let x=0;x<WPW;x++)c+=W.avg[(WPH-1)*WPW+x]>.5;tch+=edge(c,WPW);c=0;for(let y=0;y<WPH;y++)c+=W.avg[y*WPW]>.5;tch+=edge(c,WPH);c=0;for(let y=0;y<WPH;y++)c+=W.avg[y*WPW+WPW-1]>.5;tch+=edge(c,WPH);
+ return{area:n/N,x0:x0/WPW,y0:y0/WPH,x1:(x1+1)/WPW,y1:(y1+1)/WPH,cx:sx/n/WPW,cy:sy/n/WPH,touch:tch,contrast:sc/n}}
+// colours of the piece: k-means on the masked pixels, merged when close; gives hex and share
+function wColors(){const P=[];for(let i=0;i<WPW*WPH;i+=2)if(W.avg&&W.avg[i]>.6)P.push([wSm[i*3],wSm[i*3+1],wSm[i*3+2]]);if(P.length<30)return[];
+ let C=[0,.25,.5,.75].map(f=>P[Math.floor(f*P.length)].slice());const asg=new Int8Array(P.length);
+ for(let it=0;it<7;it++){const s=C.map(()=>[0,0,0,0]);for(let j=0;j<P.length;j++){let b=0,bd=1e9;for(let k=0;k<C.length;k++){const d=(P[j][0]-C[k][0])**2+(P[j][1]-C[k][1])**2+(P[j][2]-C[k][2])**2;if(d<bd){bd=d;b=k}}asg[j]=b;s[b][0]+=P[j][0];s[b][1]+=P[j][1];s[b][2]+=P[j][2];s[b][3]++}C=C.map((c,k)=>s[k][3]?[s[k][0]/s[k][3],s[k][1]/s[k][3],s[k][2]/s[k][3],s[k][3]]:[...c.slice(0,3),0])}
+ C.sort((a,b)=>b[3]-a[3]);const out=[];for(const c of C){if(!c[3])continue;const m=out.find(o=>Math.hypot(o[0]-c[0],o[1]-c[1],o[2]-c[2])<38);if(m)m[3]+=c[3];else out.push(c.slice())}
+ const h=c=>'#'+c.slice(0,3).map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+ return out.filter(c=>c[3]/P.length>.08).map(c=>({h:h(c),p:Math.round(c[3]/P.length*100)}))}
+
+function wRender(){const d=wImg.data,A=W.avg;const bx=W.box;
+ for(let y=0;y<WDH;y++){const fy=y/WDH*WPH-.5,y0=Math.max(0,Math.floor(fy)),y1=Math.min(WPH-1,y0+1),ty=Math.max(0,fy-y0);
+  for(let x=0;x<WDW;x++){const fx=x/WDW*WPW-.5,x0=Math.max(0,Math.floor(fx)),x1=Math.min(WPW-1,x0+1),tx=Math.max(0,fx-x0);
+   const m=A?(A[y0*WPW+x0]*(1-tx)+A[y0*WPW+x1]*tx)*(1-ty)+(A[y1*WPW+x0]*(1-tx)+A[y1*WPW+x1]*tx)*ty:0;
+   const i=(y*WDW+x)*4,r=d[i],g=d[i+1],b=d[i+2],l=.3*r+.59*g+.11*b;wDL[y*WDW+x]=l;
+   const br=l*.09,bg=l*.2,bb=l*.3+6;
+   const fr=.5*(l*.5+18)+.5*r,fg=.5*(l*.82+28)+.5*g,fb=.5*(l*.95+52)+.5*b;
+   const e=m>.25&&m<.75?1-Math.abs(m-.5)*4:0;
+   d[i]=br+(fr-br)*m+(159-br)*e*.9;d[i+1]=bg+(fg-bg)*m+(212-bg)*e*.9;d[i+2]=bb+(fb-bb)*m+(255-bb)*e*.9}}
+ wOx.putImageData(wImg,0,0);const cv=$('#wCv');if(cv){const c=cv.getContext('2d');c.drawImage(wOff,0,0)}}
+function wSharp(){const b=W.box;if(!b)return 0;let s=0,n=0;const X0=Math.max(1,Math.floor(b.x0*WDW)),X1=Math.min(WDW-2,Math.ceil(b.x1*WDW)),Y0=Math.max(1,Math.floor(b.y0*WDH)),Y1=Math.min(WDH-2,Math.ceil(b.y1*WDH));
+ for(let y=Y0;y<Y1;y+=2)for(let x=X0;x<X1;x+=2){const i=y*WDW+x;s+=Math.abs(4*wDL[i]-wDL[i-1]-wDL[i+1]-wDL[i-WDW]-wDL[i+WDW]);n++}return n?s/n:0}
+function wHud(now){const cv=$('#wHud');if(!cv)return;const dpr=Math.min(2,window.devicePixelRatio||1),W0=cv.clientWidth,H0=cv.clientHeight;if(!W0)return;if(cv.width!==Math.round(W0*dpr)){cv.width=Math.round(W0*dpr);cv.height=Math.round(H0*dpr)}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W0,H0);
+ c.strokeStyle='rgba(159,212,255,.07)';c.lineWidth=1;for(let x=0;x<W0;x+=24){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H0);c.stroke()}for(let y=0;y<H0;y+=24){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W0,y+.5);c.stroke()}
+ const br=(x0,y0,x1,y1,L,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0+L);c.lineTo(x0,y0);c.lineTo(x0+L,y0);c.moveTo(x1-L,y0);c.lineTo(x1,y0);c.lineTo(x1,y0+L);c.moveTo(x1,y1-L);c.lineTo(x1,y1);c.lineTo(x1-L,y1);c.moveTo(x0+L,y1);c.lineTo(x0,y1);c.lineTo(x0,y1-L);c.stroke()};
+ br(14,14,W0-14,H0-14,26,'rgba(255,255,255,.55)',2);
+ const b=W.box,ok=W.st==='hold'||W.st==='lock'||W.st==='ana';
+ if(b){const t=W.boxD=W.boxD?{x0:W.boxD.x0+(b.x0-W.boxD.x0)*.35,y0:W.boxD.y0+(b.y0-W.boxD.y0)*.35,x1:W.boxD.x1+(b.x1-W.boxD.x1)*.35,y1:W.boxD.y1+(b.y1-W.boxD.y1)*.35}:{...b};
+  const X0=t.x0*W0-6,Y0=t.y0*H0-6,X1=t.x1*W0+6,Y1=t.y1*H0+6,col=ok?'#3ddc84':'#9fd4ff';br(X0,Y0,X1,Y1,16,col,2.5);
+  if(W.st==='hold'&&W.okSince){const p=Math.min(1,(now-W.okSince)/1000);c.fillStyle='rgba(61,220,132,.9)';c.fillRect(X0,Y1+6,(X1-X0)*p,3)}
+  if(ok||W.st==='search'||W.st==='blur'||W.st==='still'){W.beam=(W.beam+(W.st==='ana'?.025:.012))%1;const by=Y0+(Y1-Y0)*W.beam;const g=c.createLinearGradient(0,by-18,0,by+2);g.addColorStop(0,'rgba(159,212,255,0)');g.addColorStop(1,ok?'rgba(61,220,132,.55)':'rgba(159,212,255,.45)');c.fillStyle=g;c.fillRect(X0,by-18,X1-X0,20);c.fillStyle=ok?'#3ddc84':'#9fd4ff';c.fillRect(X0,by,X1-X0,1.5)}}
+ else{W.beam=(W.beam+.01)%1;const by=14+(H0-28)*W.beam;c.fillStyle='rgba(159,212,255,.35)';c.fillRect(14,by,W0-28,1.5)}}
+function wSetStat(k){W.st=k;const el=$('#wState');if(!el)return;const txt=k==='paused'?wt('st').paused:(wt('st')[k]||'');if(W.lastStat!==k){W.lastStat=k;el.textContent=txt;el.className='wstate '+(k==='hold'||k==='lock'?'ok':k==='ana'?'run':['dark','far','near','center','still','blur','contrast','notG'].includes(k)?'warn':'')}}
+function wMeters(){const el=$('#wMet');if(!el)return;const m=W.met,M=wt('m');el.innerHTML=['light','sharp','still','frame'].map(k=>`<div><span>${M[k]}</span><i><b style="width:${Math.round(Math.max(0,Math.min(1,m[k]))*100)}%;background:${m[k]>=.6?'#3ddc84':m[k]>=.35?'#ffc83d':'#ff6b5a'}"></b></i></div>`).join('');
+ const cl=$('#wCols');if(cl)cl.innerHTML=(W.cols||[]).slice(0,4).map(x=>`<i style="background:${x.h}" title="${x.h}"><em>${x.p}%</em></i>`).join('')}
+function wFrame(now){if(!W.on)return;if(!$('#ward').classList.contains('on')||document.hidden){wStop();return}W.raf=requestAnimationFrame(wFrame);
+ wHud(now);if(now-W.t<55)return;W.t=now;if(W.busy||W.paused)return;const v=$('#wCam');if(!v||!v.videoWidth)return;
+ const cr=wCrop(v);wOx.drawImage(v,cr.sx,cr.sy,cr.sw,cr.sh,0,0,WDW,WDH);wImg=wOx.getImageData(0,0,WDW,WDH);const d=wImg.data;
+ // small frame: 2.5x box average
+ const fx=WDW/WPW,fy=WDH/WPH;let lsum=0,diff=0;for(let y=0;y<WPH;y++)for(let x=0;x<WPW;x++){let r=0,g=0,b=0,n=0;for(let yy=Math.floor(y*fy);yy<Math.floor((y+1)*fy);yy++)for(let xx=Math.floor(x*fx);xx<Math.floor((x+1)*fx);xx++){const i=(yy*WDW+xx)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}const j=y*WPW+x;wSm[j*3]=r/n;wSm[j*3+1]=g/n;wSm[j*3+2]=b/n;const l=(r+g+b)/3/n;lsum+=l;if(W.prevL)diff+=Math.abs(l-W.prevL[j]);wL[j]=l}
+ if(!W.prevL)W.prevL=new Float32Array(WPW*WPH);else W.diff=W.diff*.5+diff/(WPW*WPH)*.5;W.prevL.set(wL);
+ const light=lsum/(WPW*WPH),box=wMask();W.box=box&&box.area>.015?box:null;wRender();
+ if(now-W.colT>350){W.colT=now;W.cols=W.box?wColors():[]}
+ const sharp=W.box?wSharp():0,frameOK=W.box&&W.box.area>=.09&&W.box.area<=.8&&W.box.touch<3;
+ W.met={light:Math.min(1,(light-25)/70),sharp:Math.min(1,sharp/9),still:Math.max(0,1-W.diff/10),frame:!W.box?0:frameOK?1:W.box.area<.09?W.box.area/.09*.6:.3};
+ let st='hold';
+ if(light<45)st='dark';else if(!W.box){st=W.searchT&&now-W.searchT>4500?'contrast':'search';W.searchT=W.searchT||now}
+ else if(W.box.area<.09)st='far';else if(W.box.area>.8||W.box.touch>=3)st='near';else if(Math.abs(W.box.cx-.5)>.22||Math.abs(W.box.cy-.5)>.24)st='center';else if(W.diff>6.5)st='still';else if(sharp<3.2)st='blur';
+ if(W.box)W.searchT=0;
+ // after a lock the same piece is not scanned twice: the next lock waits until the piece left the view or a piece of another colour is in it
+ if(W.needBreak&&(!W.box||(W.cols.length&&W.lastCols&&!wSameCols(W.cols,W.lastCols)&&now-W.lockT>2500)))W.needBreak=false;
+ if(W.needBreak&&st!=='dark')st='next';
+ if(st!=='hold')W.okSince=0;
+ else{if(!W.okSince)W.okSince=now;if(now-W.okSince>1000){wLock(cr);st='lock'}}
+ wSetStat(st);wMeters()}
+function wSameCols(a,b){if(!a.length||!b.length)return false;const A=a[0].h,B=b[0].h,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=rgb(A),y=rgb(B);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<40}
+async function wStart(){if(W.on)return true;wSetStat('boot');
+ try{W.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}},audio:false})}catch(e){W.stream=null;const s=$('#wStat');s.className='stat bad';s.textContent=wt('camErr');return false}
+ const v=$('#wCam');v.playsInline=true;v.muted=true;v.srcObject=W.stream;try{await v.play()}catch(e){}
+ if(!wOff){wOff=document.createElement('canvas');wOff.width=WDW;wOff.height=WDH;wOx=wOff.getContext('2d',{willReadFrequently:true})}
+ const cv=$('#wCv');cv.width=WDW;cv.height=WDH;W.on=true;W.paused=false;W.busy=false;W.prevL=null;W.avg=null;W.okSince=0;W.boxD=null;$('#wScan').classList.add('live');$('#wStat').textContent='';
+ W.raf=requestAnimationFrame(wFrame);wBtns();try{TL.log('ward',{cam:1})}catch(e){}return true}
+function wStop(){W.on=false;cancelAnimationFrame(W.raf);if(W.stream){W.stream.getTracks().forEach(t=>t.stop());W.stream=null}const v=$('#wCam');if(v)v.srcObject=null;const sc=$('#wScan');if(sc)sc.classList.remove('live');wBtns()}
+function wBtns(){const b=$('#wGo');if(!b)return;b.textContent=W.on?(W.paused?wt('resume'):wt('pause')):(S.ward.length?wt('more'):wt('start'))}
+
+/* ---- lock: one crop of the piece goes to the AI; the image itself is not kept ---- */
+function wCropBlob(cr){const v=$('#wCam'),b=W.box;if(!v||!b)return Promise.resolve(null);const mx=(b.x1-b.x0)*.1,my=(b.y1-b.y0)*.1;
+ const x0=Math.max(0,b.x0-mx),y0=Math.max(0,b.y0-my),x1=Math.min(1,b.x1+mx),y1=Math.min(1,b.y1+my);
+ const sx=cr.sx+x0*cr.sw,sy=cr.sy+y0*cr.sh,sw=(x1-x0)*cr.sw,sh=(y1-y0)*cr.sh,r=Math.min(1,1024/Math.max(sw,sh));const c=document.createElement('canvas');c.width=Math.max(8,Math.round(sw*r));c.height=Math.max(8,Math.round(sh*r));c.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,c.width,c.height);return Promise.resolve(c.toDataURL('image/jpeg',.85))}
+function wPrompt(cols){return `You are a senior fashion buyer and personal stylist. The image is a scan crop of ONE clothing item, shoe, bag or accessory from a person's own wardrobe (held up, on a hanger or laid flat). On-device colour measurement of the item area (hex and share): ${JSON.stringify(cols)}. Lighting may shift colours; correct for it.
+Identify the item precisely. If the image does not show a clothing item, shoe, bag or fashion accessory, return {"ok":false,"grund":"short reason in ${langName()}"}.
+Otherwise return ONLY JSON: {"ok":true,"tur":"one of: üst, alt, elbise, dış giyim, ayakkabı, aksesuar, iç giyim, mayo","sil":"one of: ${WSIL.join(', ')}","isim":"precise item name, 2-4 words, e.g. Oversized Oxford shirt","renk_adi":"main colour name","renk_hex":"#rrggbb main colour","renk2_hex":"#rrggbb second colour or empty","desen":"one of: ${WPAT.join(', ')}","material":"likely fabric, 1-3 words","kesim":"cut and fit details, short phrase","passform":"one of: ${WFIT.join(', ')}","formal":1-5 (1 very casual, 2 casual, 3 smart casual, 4 business, 5 formal evening),"saison":["subset of: fruehling, sommer, herbst, winter"],"stil":{"nat":0-3,"cla":0-3,"ele":0-3,"rom":0-3,"sex":0-3,"cre":0-3,"dra":0-3},"marke":"brand only if a label or logo is clearly readable, else empty","anlass":["up to 3 occasions"],"notiz":"1 short sentence on what this piece says about the owner's taste"}.
+"stil" rates how strongly the item expresses each of Alyce Parsons' 7 style personalities (natural, classic, elegant, romantic, alluring, creative, dramatic). Write names, colours, fabric, cut, occasions and the note in ${langName()}; keep all enum values exactly as listed.`}
+function wClean(o,cols){const c0=(cols[0]||{}).h||'#888888';const st={};for(const k of ['nat','cla','ele','rom','sex','cre','dra'])st[k]=Math.max(0,Math.min(3,+((o.stil||{})[k])||0));
+ return{id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:new Date().toISOString(),tur:WTUR.includes(o.tur)?o.tur:'üst',sil:WSIL.includes(o.sil)?o.sil:'',isim:String(o.isim||'').slice(0,60),renk_adi:String(o.renk_adi||'').slice(0,30),renk_hex:/^#[0-9a-f]{6}$/i.test(o.renk_hex||'')?o.renk_hex:c0,renk2_hex:/^#[0-9a-f]{6}$/i.test(o.renk2_hex||'')?o.renk2_hex:((cols[1]||{}).h||''),cols,desen:WPAT.includes(o.desen)?o.desen:'uni',material:String(o.material||'').slice(0,40),kesim:String(o.kesim||'').slice(0,80),passform:WFIT.includes(o.passform)?o.passform:'regular',formal:Math.max(1,Math.min(5,Math.round(+o.formal||2))),saison:Array.isArray(o.saison)?o.saison.slice(0,4):[],stil:st,marke:String(o.marke||'').slice(0,40),anlass:Array.isArray(o.anlass)?o.anlass.slice(0,3).map(x=>String(x).slice(0,30)):[],notiz:String(o.notiz||'').slice(0,160),local:!!o.local}}
+async function wLock(cr){W.busy=true;W.lockT=performance.now();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+ const cols=W.cols.length?W.cols:wColors(),img=await wCropBlob(cr);W.lastCols=cols;wSetStat('ana');
+ const ov=$('#wOv');ov.hidden=false;const st=stepper($('#wSteps'),wt('steps'));
+ let item=null,err=null;
+ try{const s=await AI();if(!s||!img)throw new Error('no ai');const o=await s.json(wPrompt(cols),{images:[img],modelTier:'fast'});
+  if(!o||o.ok===false){err='notG'}else item=wClean(o,cols)}catch(e){err='ai';try{TL.log('ward',{err:String(e.message||e).slice(0,60)})}catch(_){}}
+ st.done();ov.hidden=true;
+ if(err==='notG'){wSetStat('notG');const s=$('#wStat');s.className='stat bad';s.textContent=wt('st').notG;await sleep(1400);W.busy=false;W.needBreak=true;return}
+ if(!item){item=wClean({local:true,renk_adi:'',isim:''},cols);item.needType=true;const s=$('#wStat');s.className='stat bad';s.textContent=wt('aiErr')}else{const s=$('#wStat');s.className='stat ok';s.textContent=`${wt('card')}: ${item.isim||wt('tur')[item.tur]}`}
+ S.ward.push(item);save();try{TL.log('ward',{n:S.ward.length,tur:item.tur,local:item.local?1:0})}catch(e){}
+ wList(item.id);wTaste();wSay();wSetStat('lock');await sleep(item.needType?600:1200);W.busy=false;W.needBreak=true;if(item.needType)wPause(true)}
+function wPause(p){W.paused=p;if(p){W.okSince=0;wSetStat('paused')}wBtns()}
+
+/* ---- list, cards ---- */
+function wItemLine(it){const T2=wt('tur'),F=wt('formal'),P=wt('pat');return [it.material,P[it.desen]&&it.desen!=='uni'&&P[it.desen].toLowerCase()!==String(it.material||'').toLowerCase()?P[it.desen]:'',wt('fit')[it.passform],F[it.formal-1]].filter(Boolean).join(' · ')}
+function wCard(it,open){const T2=wt('tur');return `<article class="witem${open?' new':''}" data-id="${esc(it.id)}"><div class="wtw">${wTwin(it,72)}</div><div class="wtx"><span class="note">${esc(T2[it.tur]||'')}${it.marke?' · '+esc(it.marke):''}</span><b>${esc(it.isim||T2[it.tur])}</b><span class="wcl"><i style="background:${hex(it.renk_hex)}"></i>${esc(it.renk_adi||'')}</span><small>${esc(wItemLine(it))}</small>${it.needType||open?`<div class="wfix" ${it.needType?'':'hidden'}><span class="note">${wt('fixQ')}</span><div class="chips">${WTUR.map(k=>`<button type="button" class="chip" data-wt="${k}" aria-pressed="${it.tur===k&&!it.needType}">${esc(T2[k])}</button>`).join('')}</div></div>`:''}<div class="wact"><button type="button" class="link" data-wa="fix">${wt('fix')}</button><button type="button" class="link" data-wa="del">${wt('del')}</button></div></div></article>`}
+function wList(newId){const g=$('#wGrid');if(!g)return;$('#wH').textContent=wt('wardH',S.ward.length);g.innerHTML=S.ward.length?S.ward.slice().reverse().map(it=>wCard(it,it.id===newId)).join(''):`<p class="note">${wt('empty')}</p>`}
+$('#wGrid')&&$('#wGrid').addEventListener('click',e=>{const a=e.target.closest('[data-wa],[data-wt]');if(!a)return;const card=a.closest('.witem'),id=card.dataset.id,it=S.ward.find(x=>x.id===id);if(!it)return;
+ if(a.dataset.wa==='del'){S.ward=S.ward.filter(x=>x.id!==id);save();wList();wTaste();wSay();wBtns();return}
+ if(a.dataset.wa==='fix'){let f=card.querySelector('.wfix');if(!f){card.outerHTML=wCard(it,true);f=$('#wGrid').querySelector(`[data-id="${CSS.escape(id)}"] .wfix`)}f.hidden=!f.hidden;return}
+ if(a.dataset.wt){it.tur=a.dataset.wt;it.sil=WSIL_DEF[it.tur];if(it.needType){delete it.needType}save();card.outerHTML=wCard(it,false);wTaste();if(W.on&&W.paused&&!S.ward.some(x=>x.needType))wPause(false)}});
+
+/* ---- taste profile: wardrobe + Style DNA + colour type ---- */
+function wardTaste(){const L=S.ward.filter(x=>!x.needType),n=L.length;if(n<3)return null;
+ const sty={};for(const d of DST)sty[d[0]]=0;let tot=0;L.forEach(it=>{for(const k in it.stil){sty[k]+=it.stil[k];tot+=it.stil[k]}});const sp={};for(const k in sty)sp[k]=tot?Math.round(sty[k]/tot*100):0;const stop=Object.keys(sp).sort((a,b)=>sp[b]-sp[a]);
+ const fam={};L.forEach(it=>{const f=wFam(it.renk_hex);fam[f]=(fam[f]||0)+1});const fams=Object.entries(fam).sort((a,b)=>b[1]-a[1]);const neu=Math.round(L.filter(it=>WNEU.includes(wFam(it.renk_hex))).length/n*100);
+ const pal=((S.an||{}).renk||{}).palet||[];const inPal=pal.length?Math.round(L.filter(it=>palNear(it.renk_hex)).length/n*100):null;
+ const pat={};L.forEach(it=>{pat[it.desen]=(pat[it.desen]||0)+1});const uni=Math.round((pat.uni||0)/n*100);const patTop=Object.entries(pat).filter(([k])=>k!=='uni').sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+ const formal=L.reduce((s,it)=>s+it.formal,0)/n;const fit={};L.forEach(it=>{fit[it.passform]=(fit[it.passform]||0)+1});const fitTop=Object.entries(fit).sort((a,b)=>b[1]-a[1])[0][0];
+ const mat={};L.forEach(it=>{const m=(it.material||'').trim();if(m)mat[m]=(mat[m]||0)+1});const mats=Object.entries(mat).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const brands=[...new Set(L.map(it=>it.marke).filter(Boolean))].slice(0,5);
+ const has=t=>L.some(it=>it.tur===t||(t==='alt'&&it.tur==='elbise'));const gaps=['üst','alt','dış giyim','ayakkabı'].filter(t=>!has(t));if(!L.some(it=>it.formal>=4))gaps.push('formal');if(!L.some(it=>it.formal<=2))gaps.push('casual');if(neu>=90&&n>=5)gaps.push('color');
+ return{n,sp,stop,fams,neu,inPal,uni,patTop,formal,fitTop,mats,brands,gaps}}
+function wDnaLine(t){const d=S.dna;if(!t)return'';const a=t.stop.slice(0,2).filter(k=>t.sp[k]>0).map(dName).join(' + ');if(!d||!d.top)return wt('dnaOpen');const b=d.top.slice(0,2).map(dName).join(' + ');const same=d.top.slice(0,2).includes(t.stop[0]);return same?wt('dnaSame',a):wt('dnaDiff',a,b)}
+function wTasteHTML(t,full){if(!t)return `<p class="note">${wt('few',Math.max(0,3-S.ward.filter(x=>!x.needType).length))}</p>`;const F=wt('formal'),P=wt('pat');
+ const bars=t.stop.slice(0,full?4:3).filter(k=>t.sp[k]>0).map(k=>{const x=DST.find(y=>y[0]===k);return `<div class="dbar"><div><b>${dName(k)}</b><span>${LANG==='de'?x[2]:x[4]}</span></div><i style="--w:${t.sp[k]}%"></i><em>${t.sp[k]}%</em></div>`}).join('');
+ const cols=`<div class="wfam">${t.fams.slice(0,6).map(([f,c])=>`<span><i style="background:${hex((S.ward.find(it=>wFam(it.renk_hex)===f)||{}).renk_hex)}"></i>${esc(wFamName(f))} <em>${Math.round(c/t.n*100)}%</em></span>`).join('')}</div>`;
+ const facts=[[LANG==='de'?'Basis':'Base',[wt('neutral',t.neu),t.inPal!=null?wt('inPal',t.inPal):''].filter(Boolean).join(' · ')],[wt('tPat'),wt('uniP',t.uni)+(t.patTop.length?' · '+t.patTop.slice(0,2).map(k=>P[k]).join(', '):'')],[wt('tFormal'),F[Math.round(t.formal)-1]],[wt('tFit'),wt('fit')[t.fitTop]]];if(t.mats.length)facts.push([wt('tMat'),t.mats.join(', ')]);
+ const gp=t.gaps.length?t.gaps.map(g=>wt('gaps')[g]).join(', '):wt('noGap');
+ return `<p class="wdna">${esc(wDnaLine(t))}</p><h4>${wt('tStyle')}</h4>${bars}<h4>${wt('tCol')}</h4>${cols}<dl class="wfacts">${facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="note" style="margin-top:12px"><b>${wt('tGap')}:</b> ${esc(gp)}</p>${full?`<p class="note">${wt('joint')}</p>`:''}`}
+function wTaste(){const el=$('#wTaste');if(!el)return;el.innerHTML=`<h3 style="margin-top:28px">${wt('tasteH')}</h3>${wTasteHTML(wardTaste(),true)}${!S.dna||!S.dna.top?`<button class="btn line" type="button" id="wDna" style="margin-top:10px">${wt('dnaTest')}</button>`:''}`;const b=$('#wDna');if(b)b.onclick=()=>{S.dnaT={v:{},i:0,ph:'img'};S.dnaRet='ward';go('dna')}}
+function wSay(){const tg=$('#wTag');if(tg)tg.textContent=(LANG==='de'?'SCHRANK-SCAN':'WARDROBE SCAN')+' · '+S.ward.length;$('#wSay').textContent=S.ward.length?wt('sayN',S.ward.length):wt('say0');if(cur==='ward')$('#footNote').textContent=S.ward.length?'':wt('later')}
+
+/* text for the stylist prompt: the wardrobe taste is one input next to body, colour type, Style DNA, occasion, place and time */
+function wardText(){const L=S.ward.filter(x=>!x.needType);if(!L.length)return'';const t=wardTaste(),F=['very casual','casual','smart casual','business','formal'];
+ const inv=L.slice(-40).map(it=>`${it.id}: ${it.isim||it.tur} (${it.tur}, ${it.renk_adi||''} ${it.renk_hex}, ${it.desen}, ${it.material||'-'}, ${it.passform}, formality ${it.formal})`).join('; ');
+ return `\nWardrobe scan (${L.length} pieces the person owns): ${inv}.`+(t?`\nTaste read from the wardrobe: style ${t.stop.filter(k=>t.sp[k]>0).slice(0,3).map(k=>dName(k)+' '+t.sp[k]+'%').join(', ')}; colours ${t.fams.slice(0,5).map(([f,c])=>f+' '+Math.round(c/t.n*100)+'%').join(', ')} (${t.neu}% neutrals${t.inPal!=null?', '+t.inPal+'% inside the colour palette':''}); ${t.uni}% solid${t.patTop.length?', patterns: '+t.patTop.join(', '):''}; average formality ${F[Math.round(t.formal)-1]}; usual fit ${t.fitTop}${t.mats.length?'; fabrics '+t.mats.join(', '):''}${t.brands.length?'; brands owned '+t.brands.join(', '):''}. Gaps: ${t.gaps.join(', ')||'none'}.`:'')+
+ `\nWardrobe rules: the wardrobe taste is ONE input, not the only one. Body shape and measurements, colour type, Style DNA, occasion, place, time, weather and purpose keep their priority; where the person's habits conflict with what flatters them, keep the flattering choice in the spirit of their taste. Use the taste to fine-tune colours, fits, fabrics and formality the person is comfortable with. Where an owned piece fits the outfit, use it (at most 2 per outfit) and add "schrank_id":"<id>" to that piece with its real colour; suggest new pieces that combine with what they own and close the gaps listed.`}
+const wOwn=p=>p&&p.schrank_id&&S.ward.some(x=>x.id===p.schrank_id);
+const wOwnRow=p=>{const it=S.ward.find(x=>x.id===p.schrank_id);return `<div class="wown">${wTwin(it,30)}<span>${esc(wt('own'))}</span></div>`};
+
+/* ---- screen ---- */
+R.ward=()=>{const fromDash=!!S.wardRet;$('#wIdleT').textContent=wt('idle');wSay();wList();wTaste();wBtns();$('#wStat').textContent='';$('#wStat').className='stat';
+ show('ward',{prog:.77,next:()=>{wStop();save();const r=S.wardRet;S.wardRet=null;if(r)go(r);else go('colors')},label:fromDash?T('next'):T('next'),note:S.ward.length?'':wt('later')});
+ if(fromDash)$('#stage').hidden=true;
+ const cv=$('#wCv');if(cv&&!W.on){const c=cv.getContext('2d');cv.width=WDW;cv.height=WDH;c.fillStyle='#06080c';c.fillRect(0,0,WDW,WDH)}wSetStat(W.on?W.st:'boot');W.lastStat='';const el=$('#wState');if(el&&!W.on){el.textContent='';el.className='wstate'}};
+$('#wGo').addEventListener('click',async()=>{if(!W.on){await wStart();return}wPause(!W.paused)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&W.on)wStop()});
+
+/* ---- links into the rest of the app ---- */
+{const _dash=R.dash;R.dash=()=>{_dash();if(cur!=='dash')return;const box=$('#dProfile')&&$('#dProfile').parentElement;if(box&&!$('#dWard')){const b=document.createElement('button');b.className='btn line';b.id='dWard';b.type='button';b.onclick=()=>{S.wardRet='dash';go('ward')};box.insertBefore(b,$('#dReset'))}const b=$('#dWard');if(b)b.textContent='👗 '+wt('dash',S.ward.length);
+ const t=wardTaste(),mini=$('#dMini');if(mini&&t){mini.insertAdjacentHTML('beforeend',`<p class="note wmini">${esc(wt('pCard'))}: ${esc(t.stop.slice(0,2).filter(k=>t.sp[k]>0).map(dName).join(' + '))} · ${esc(wt('neutral',t.neu))}${t.gaps.length?' · '+esc(wt('tGap'))+': '+esc(t.gaps.slice(0,2).map(g=>wt('gaps')[g]).join(', ')):''}</p>`)}}}
+{const _prof=R.profile;R.profile=()=>{_prof();const pp=$('#passport');if(!pp)return;const t=wardTaste();pp.insertAdjacentHTML('beforeend',`<div class="wpcard"><h3>${esc(wt('pCard'))} · ${S.ward.length}</h3>${S.ward.length?wTasteHTML(t,false):`<p class="note">${esc(wt('pNone'))}</p>`}<button class="btn line" type="button" id="pWard" style="margin-top:10px">${esc(S.ward.length?wt('more'):wt('start'))}</button></div>`);$('#pWard').onclick=()=>{S.wardRet='profile';go('ward')}}}
+// the first screen was drawn before these links were added: draw it again
+if(cur==='dash'){cur=null;R.dash()}
 
 }
 
