@@ -541,6 +541,7 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
  <h3 style="margin-top:22px" data-t="scanH"></h3>
  <p id="scanInfo"></p>
  <div id="recSet" class="recset"></div>
+ <div id="tapeSet" class="recset"></div>
  <div class="cta"><button class="btn line" id="rescan" data-t="rescan"></button></div>
  <div class="cta"><button class="btn line" id="upBtn" type="button" onclick="upCheck(true).then(n=>{if(!n)setTimeout(upGo,600)})">↻ App aktualisieren</button></div>
  <h3 style="margin-top:30px" id="bodyH"></h3>
@@ -5311,7 +5312,7 @@ async function localCheck(k,blobs,opt){
  if(k==='arka'&&faceVis&&n.v>.8)return{d,ok:false,problem:'angle',info:info+' · front?'};
  return{d,ok:true,info}}
 
-function uwHint(rr){if(S.warn&&S.warn.yellow){S.warn=null;redraw()}return;const u=rr&&rr.d&&rr.d.uw;if(rr&&rr.problem==='clothed')return;if(u){const had=S.warn&&S.warn.yellow;S.warn={y:u.y,label:T('uwShort'),plain:true,yellow:true};redraw();const st=$('#shotStat');st.className='stat warn';st.textContent=T('uwSay');if(!had&&!S.uwSaid){S.uwSaid=true;speak(T('uwSay'))}}else if(S.warn&&S.warn.yellow){S.warn=null;redraw()}}
+function uwHint(rr){if(braHint(rr))return;if(S.warn&&S.warn.yellow){S.warn=null;redraw()}return;const u=rr&&rr.d&&rr.d.uw;if(rr&&rr.problem==='clothed')return;if(u){const had=S.warn&&S.warn.yellow;S.warn={y:u.y,label:T('uwShort'),plain:true,yellow:true};redraw();const st=$('#shotStat');st.className='stat warn';st.textContent=T('uwSay');if(!had&&!S.uwSaid){S.uwSaid=true;speak(T('uwSay'))}}else if(S.warn&&S.warn.yellow){S.warn=null;redraw()}}
 function probMsg(r){if(r.problem==='frame'&&r.part)return T({head:'badHead',feet:'badFeet',both:'badFrame'}[r.part]);return T({angle:'badAngle',frame:'badFrame',light:'badLight',noperson:'badNoPerson'}[r.problem]||'badOther')}
 function renderAna(){const el=$('#anaBox');if(!el)return;const A=S.ana;if(!A||cur!=='shot'){el.hidden=true;return}el.hidden=false;const d=A.d||{},de=LANG==='de',ck=v=>v==null?'–':v?'<span class="ok">✓</span>':'<span class="no">✗</span>';
  const zn=T('zone'),vw={wide:de?'frontal':'front/back',side:de?'seitlich':'side',mid:de?'schräg':'angled'};
@@ -5327,7 +5328,7 @@ async function checkShot(k,blobs){
  const body=['on','yan','yan2','arka','video'].includes(k);
  const prompt=`You check a body-scan capture for a tailoring app. Expected view: ${SHOT_EN[k]}. Required capture: thin underwear only.
 Decide if the image is usable. Problems: "clothed" if the person wears anything beyond thin underwear or bikini-style swimwear; tight clothing (leggings, tights, shapewear, bodysuits, compression or sports tops, cycling shorts) counts as clothing because it changes the measurements (${body?'relevant here':'ignore for this view'}), "angle" if the view or orientation does not match the expected view, "frame" if body parts needed for this view are cut off, "light" if too dark or blurry.
-Return ONLY JSON: {"ok":true|false,"problem":"none|clothed|angle|frame|light|other","item":"if clothed: the garment(s) to take off, 1-3 words in ${langName()}, else empty"}`;
+Return ONLY JSON: {"ok":true|false,"problem":"none|clothed|angle|frame|light|other","item":"if clothed: the garment(s) to take off, 1-3 words in ${langName()}, else empty","padded_bra":true if the person wears a padded, push-up or thick moulded bra, else false}`;
  try{const r=await s.json(prompt,{images:blobs,modelTier:'fast'});return r&&typeof r.ok==='boolean'?r:{ok:true}}catch(e){return{ok:true}}
 }
 async function onScan(f,isVid){
@@ -5401,7 +5402,7 @@ async function waitVis(tok){if(!watchOn)return true;let lastK='',lastT=0;const t
 async function camStart(f){if(camS&&camF===f)return true;camStop();try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1280},height:{ideal:1280}},audio:false});camF=f;const v=$('#cam');v.playsInline=true;v.setAttribute('webkit-playsinline','');v.addEventListener('webkitbeginfullscreen',()=>{try{v.webkitExitFullscreen()}catch(x){}});v.srcObject=camS;await v.play();await sleep(400);$('#camDot').hidden=false;recStart();return true}catch(e){camS=null;return false}}
 function grab(){const v=$('#cam');if(!v.videoWidth)return Promise.resolve(null);const r=Math.min(1,1024/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return new Promise(res=>c.toBlob(res,'image/jpeg',.85))}
 async function countdown(n,tok){const el=$('#shotCd');await speakQ;for(let i=n;i>0;i--){if(tok!==liveTok){el.textContent='';return false}el.textContent=i;sayNum(i);await sleep(1000)}el.textContent='';return tok===liveTok}
-async function liveLoop(){S.gateLong=false;if((REC.ok==null||(REC.ok==='1'&&recCloud()))&&!await recAsk())return;const tok=++liveTok;S.liveOn=true;let first=true;
+async function liveLoop(){S.gateLong=false;S.braSaid2=false;if((REC.ok==null||(REC.ok==='1'&&recCloud()))&&!await recAsk())return;const tok=++liveTok;S.liveOn=true;let first=true;
  while(tok===liveTok&&cur==='shot'){
   const i=S.shotI,k=SHOTK[i];if(S.ok[k]){if(i<SHOTK.length-1){S.shotI++;redraw();continue}break}
   if(!await camStart('user')){S.noCam=true;S.liveOn=false;redraw();const st=$('#shotStat');st.className='stat bad';st.textContent=T('camErr');return}
@@ -6016,7 +6017,7 @@ function tlReport(){const n=navigator,sc=screen,o=(S.an&&S.an.olculer)||{};
   input:{height:S.height,weight:S.weight,bmi:S.height?Math.round(S.weight/((S.height/100)**2)*10)/10:null,cut:S.cut,mode:S.mode},
   shots:{ok:Object.keys(S.ok||{}).filter(k=>S.ok[k]),fails:S.fails||{},need:S.need||[],done:!!S.scanDone},
   result:S.an?{demo:!!S.demo,measures:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,[v&&v.cm,v&&v.guven]])),body:S.an.vucut_tipi||null,colour:S.an.renk?S.an.renk.sezon:null,asked:S.ask||[]}:null,
-  final:S.meas||{},events:TL.ev}}
+  final:S.meas||{},tape:(()=>{try{return TCHK.list().filter(x=>x.tester===TL.id).slice(-10)}catch(e){return[]}})(),events:TL.ev}}
 async function tlSend(why){if(!SUPA.url||!SUPA.key)return false;try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/'+SUPA.table,{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:TL.id,run:TL.run,why,report:tlReport()})});TL.sent=r.ok?new Date().toISOString():'HTTP '+r.status;TL.log('upload',{ok:r.ok,status:r.status});return r.ok}catch(e){TL.sent='error';TL.log('upload',{ok:false,msg:String(e.message||e)});return false}}
 {const L={de:{btn:'Testbericht',title:'Testbericht',note:'Notiz (Handy, Licht, Kleidung …)',share:'Teilen',dl:'Herunterladen',copy:'Kopieren',send:'An Server senden',copied:'Kopiert',sent:'Gesendet',nosrv:'Kein Server eingerichtet',fail:'Senden fehlgeschlagen',info:'Ohne Fotos und Videos: Gerät, Kamera, Schritte, Maße, Fehler.',close:'Schließen'},
  en:{btn:'Test report',title:'Test report',note:'Note (phone, light, clothing …)',share:'Share',dl:'Download',copy:'Copy',send:'Send to server',copied:'Copied',sent:'Sent',nosrv:'No server set up',fail:'Sending failed',info:'No photos or videos: device, camera, steps, measurements, errors.',close:'Close'}};
@@ -6036,6 +6037,65 @@ async function tlSend(why){if(!SUPA.url||!SUPA.key)return false;try{const r=awai
   if(a==='send'){if(!SUPA.url){m.textContent=t('nosrv');return}m.textContent='…';m.textContent=(await tlSend('button'))?t('sent'):t('fail')+' ('+TL.sent+')'}
   function a2(){const u=URL.createObjectURL(new Blob([f.txt],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
  draw();TL.log('start',{host:location.host})}
+
+// Thick or padded bra: polite, non-blocking hint (women's cut). On the device this is a heuristic: bra fabric covering a large share
+// of the upper body; the AI check reports it directly as padded_bra.
+const BRAT={de:{say:'Für genaue Maße bitte einen dünnen, ungepolsterten BH tragen.',short:'Bitte dünnen BH tragen'},en:{say:'For accurate measurements, please wear a thin, unpadded bra.',short:'Please wear a thin bra'}};
+function braHint(rr){if(S.cut!=='kadın'||!rr||rr.problem==='clothed')return false;const z=((rr.d&&rr.d.zones)||[]).find(x=>x.z==='upper');
+ const thick=rr.padded_bra===true||(z&&z.cr>=.3&&z.cr<=.45);if(!thick)return false;const B=BRAT[LANG==='de'?'de':'en'];
+ S.warn={y:.3,label:B.short,plain:true,yellow:true};redraw();const st=$('#shotStat');if(st){st.className='stat warn';st.textContent=B.say}
+ if(!S.braSaid2){S.braSaid2=true;speak(B.say)}try{TL.log('braHint',{cr:z&&z.cr,ai:rr.padded_bra===true})}catch(e){}return true}
+
+// ---- Tape check: tester enters tape-measured values after a scan; each comparison goes into the test report and the cloud test archive ----
+// The analysis pools all comparisons (this phone + archive) and suggests per-measure correction factors (saved as moda-corr, not applied yet).
+const TCHK=(()=>{const K=['boy','omuz','boyun','gogus','gogus_alti','bel','gobek','kalca','kol_boyu','pazi','ic_bacak','uyluk'];
+ const X={de:{h:'Maßband-Abgleich',enter:'Maßband-Werte eingeben',ana:'Analyse',sub:'Nach dem Scan mit dem Maßband messen und eintragen.',scan:'Scan',tape:'Maßband',save:'Speichern',close:'Schließen',saved:'Gespeichert',cloud:'· Cloud ✓',noScan:'Erst einen Scan machen.',none:'Noch keine Abgleiche.',
+  mean:'Ø Abweichung',bias:'Tendenz (Scan−Band)',n:'Tests',worst:'Größte Abweichungen',dev:'Nach Handy',time:'Verlauf',corr:'Korrekturfaktoren',corrSave:'Als Korrekturfaktoren speichern',corrSaved:'Gespeichert, noch nicht angewendet',boy:'Körpergröße',load:'Lade …'},
+ en:{h:'Tape check',enter:'Enter tape values',ana:'Analysis',sub:'After the scan, measure with a tape and enter the values.',scan:'Scan',tape:'Tape',save:'Save',close:'Close',saved:'Saved',cloud:'· cloud ✓',noScan:'Do a scan first.',none:'No comparisons yet.',
+  mean:'Mean deviation',bias:'Bias (scan−tape)',n:'Tests',worst:'Largest deviations',dev:'By phone',time:'Over time',corr:'Correction factors',corrSave:'Save as correction factors',corrSaved:'Saved, not applied yet',boy:'Height',load:'Loading …'}};
+ const t=k=>X[LANG==='de'?'de':'en'][k];
+ const name=k=>{if(k==='boy')return t('boy');const m=MEAS.find(x=>x.k===k||x.pair===k);return m?L2(m.t)[0]:k};
+ const r1=v=>Math.round(v*10)/10;
+ const scanV=k=>{if(k==='boy')return S.height||null;const o=(S.an&&S.an.olculer)||{};const g=kk=>{const v=o[kk];const e=v&&(typeof v.raw==='number'?v.raw:v.cm);return typeof e==='number'?e:(typeof S.meas[kk]==='number'?S.meas[kk]:null)};
+  if(o[k]||S.meas[k]!=null)return g(k);const a=g(k+'_sol'),b=g(k+'_sag');return a!=null&&b!=null?r1((a+b)/2):a??b};
+ const model=()=>{const u=navigator.userAgent;const m=/iPhone|iPad|Android[^;)]*;[^;)]*/.exec(u);return (m?m[0].replace('Android ','A').trim():navigator.platform||'web')+' '+screen.width+'x'+screen.height+'@'+devicePixelRatio};
+ const devName=()=>typeof ARCH!=='undefined'?ARCH.dev:model();
+ const list=()=>{try{return JSON.parse(localStorage.getItem('moda-tape')||'[]')}catch(e){return[]}};
+ const store=l=>{try{localStorage.setItem('moda-tape',JSON.stringify(l.slice(-200)))}catch(e){}};
+ const css=document.createElement('style');css.textContent='.tp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:12px}.tp>div{width:min(460px,100%);max-height:92vh;overflow:auto;background:#16161b;border:1px solid #333;border-radius:16px;padding:18px;color:#eee}.tp h3{margin:0 0 4px;font-size:18px}.tp .sub{margin:0 0 12px;font-size:13px;color:#999}.tp table{width:100%;border-collapse:collapse;font-size:14px}.tp td,.tp th{padding:6px 4px;border-bottom:1px solid #2a2a31;text-align:right}.tp td:first-child,.tp th:first-child{text-align:left}.tp th{font-weight:600;color:#999;font-size:12px}.tp input{width:72px;padding:6px;border-radius:8px;border:1px solid #444;background:#0d0d10;color:#fff;font-size:15px;text-align:right}.tp .bad{color:#ff6b5a}.tp .ok{color:#34e678}.tp .row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.tp h4{margin:16px 0 6px;font-size:14px;color:#ccc}.tp .tpbar{display:inline-block;height:8px;background:#ff6a3d;border-radius:4px;vertical-align:middle}.tp .msg{font-size:13px;color:#999;margin-top:8px}';document.head.appendChild(css);
+ const modal=html=>{const o=document.createElement('div');o.className='tp';o.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove()});document.body.appendChild(o);return o};
+ function form(){if(!S.an&&!Object.keys(S.meas||{}).length){alert(t('noScan'));return}
+  const rows=K.map(k=>{const s=scanV(k);return `<tr><td>${esc(name(k))}</td><td>${s!=null?s:'–'}</td><td><input type="number" inputmode="decimal" step="0.1" min="1" max="250" data-k="${k}" aria-label="${esc(name(k))}"></td></tr>`}).join('');
+  const o=modal(`<h3>${t('h')}</h3><p class="sub">${t('sub')}</p><table><tr><th></th><th>${t('scan')} cm</th><th>${t('tape')} cm</th></tr>${rows}</table><div class="row"><button class="btn acc" data-a="save">${t('save')}</button><button class="btn line" data-x>${t('close')}</button></div><div class="msg"></div>`);
+  o.querySelector('[data-a="save"]').onclick=()=>{const items={};o.querySelectorAll('input[data-k]').forEach(i=>{const v=parseFloat(String(i.value).replace(',','.'));const k=i.dataset.k,s=scanV(k);if(v>0&&s>0)items[k]={scan:r1(s),tape:r1(v),d:r1(s-v),pct:r1((s-v)/v*100)}});
+   if(!Object.keys(items).length){o.remove();return}
+   const rec={v:1,id:Date.now().toString(36),date:new Date().toISOString(),tester:TL.id,run:TL.run,dev:devName(),model:model(),lang:LANG,cut:S.cut,height:S.height,weight:S.weight,mode:S.mode,items};
+   const l=list();l.push(rec);store(l);TL.log('tape',{n:Object.keys(items).length,items});
+   let up=false;try{if(typeof ARCH!=='undefined'&&ARCH.ok()){ARCH.up(new Blob([JSON.stringify(rec)],{type:'application/json'}),'tape-'+rec.id);up=true}}catch(e){}
+   o.querySelector('.msg').textContent=t('saved')+(up?' '+t('cloud'):'');setTimeout(()=>o.remove(),900)}}
+ async function all(){const l=list(),seen=new Set(l.map(x=>x.id));try{if(typeof ARCH!=='undefined'&&ARCH.ok()){const r=await ARCH.call('list');if(r.ok){const d=await r.json();const its=(d.items||[]).filter(x=>/tape-[a-z0-9]+\.json$/.test(x.name));
+   await Promise.all(its.map(async x=>{try{const b=await ARCH.blob(x.name);const j=JSON.parse(await b.text());if(j&&j.items&&!seen.has(j.id)){seen.add(j.id);l.push(j)}}catch(e){}}))}}}catch(e){}return l.sort((a,b)=>a.date<b.date?-1:1)}
+ function stats(l){const per={};for(const r of l)for(const[k,v]of Object.entries(r.items||{})){const p=per[k]||(per[k]={n:0,ad:0,ap:0,sd:0,rt:0});p.n++;p.ad+=Math.abs(v.d);p.ap+=Math.abs(v.pct);p.sd+=v.d;p.rt+=v.tape/v.scan}
+  const out={};for(const[k,p]of Object.entries(per))out[k]={n:p.n,mae:r1(p.ad/p.n),mape:r1(p.ap/p.n),bias:r1(p.sd/p.n),f:Math.round(p.rt/p.n*1000)/1000};return out}
+ const mapeOf=r=>{const v=Object.values(r.items||{});return v.length?r1(v.reduce((a,x)=>a+Math.abs(x.pct),0)/v.length):0};
+ async function analysis(){const o=modal(`<h3>${t('ana')}</h3><p class="sub">${t('load')}</p>`);const l=await all();const box=o.firstChild;
+  if(!l.length){box.innerHTML=`<h3>${t('ana')}</h3><p class="sub">${t('none')}</p><div class="row"><button class="btn line" data-x>${t('close')}</button></div>`;return}
+  const st=stats(l),ks=Object.keys(st).sort((a,b)=>st[b].mape-st[a].mape),mx=Math.max(...ks.map(k=>st[k].mape),1);
+  const sg=v=>(v>0?'+':'')+v;
+  const perK=`<table><tr><th></th><th>n</th><th>${t('mean')}</th><th>${t('bias')}</th><th>%</th></tr>`+ks.map(k=>`<tr><td>${esc(name(k))}</td><td>${st[k].n}</td><td>${st[k].mae} cm</td><td>${sg(st[k].bias)} cm</td><td class="${st[k].mape>5?'bad':st[k].mape<=2?'ok':''}">${st[k].mape}</td></tr>`).join('')+'</table>';
+  const worst=ks.slice(0,3).map(k=>`<div>${esc(name(k))} <span class="tpbar" style="width:${Math.round(st[k].mape/mx*140)}px"></span> ${st[k].mape} %</div>`).join('');
+  const byDev={};l.forEach(r=>{const d=r.dev||r.model||'?';(byDev[d]||(byDev[d]=[])).push(mapeOf(r))});
+  const dev=`<table><tr><th></th><th>${t('n')}</th><th>%</th></tr>`+Object.entries(byDev).map(([d,a])=>`<tr><td>${esc(d)}</td><td>${a.length}</td><td>${r1(a.reduce((x,y)=>x+y,0)/a.length)}</td></tr>`).join('')+'</table>';
+  const tm=`<table><tr><th></th><th></th><th>%</th></tr>`+l.slice(-12).map(r=>{const m=mapeOf(r);return `<tr><td>${new Date(r.date).toLocaleDateString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'short'})} ${new Date(r.date).toLocaleTimeString(LANG==='de'?'de-DE':'en-GB',{hour:'2-digit',minute:'2-digit'})}</td><td style="text-align:left"><span class="tpbar" style="width:${Math.round(m/mx*120)}px"></span></td><td>${m}</td></tr>`}).join('')+'</table>';
+  const cf=`<table><tr><th></th><th>n</th><th>×</th></tr>`+ks.filter(k=>k!=='boy').map(k=>`<tr><td>${esc(name(k))}</td><td>${st[k].n}</td><td>${st[k].f.toFixed(3)}</td></tr>`).join('')+'</table>';
+  box.innerHTML=`<h3>${t('ana')}</h3><p class="sub">${l.length} ${t('n')}</p>${perK}<h4>${t('worst')}</h4>${worst}<h4>${t('dev')}</h4>${dev}<h4>${t('time')}</h4>${tm}<h4>${t('corr')}</h4>${cf}<div class="row"><button class="btn acc" data-a="corr">${t('corrSave')}</button><button class="btn line" data-x>${t('close')}</button></div><div class="msg"></div>`;
+  box.querySelector('[data-a="corr"]').onclick=()=>{const c={date:new Date().toISOString(),tests:l.length,f:Object.fromEntries(ks.filter(k=>k!=='boy'&&st[k].n>=3).map(k=>[k,{f:st[k].f,n:st[k].n}]))};try{localStorage.setItem('moda-corr',JSON.stringify(c))}catch(e){}TL.log('corr',{n:Object.keys(c.f).length});box.querySelector('.msg').textContent=t('corrSaved')}}
+ function ui(){const el=$('#tapeSet');if(!el)return;el.innerHTML=`<span class="note">${t('h')}</span><button class="btn line" type="button" data-tp="enter">${t('enter')}</button><button class="btn line" type="button" data-tp="ana">${t('ana')}</button>`}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;if(b.dataset.tp==='enter')form();else analysis()});
+ // prepared for later: global correction factor for a measure (needs at least 3 tests); not applied anywhere yet
+ const corr=k=>{try{const c=JSON.parse(localStorage.getItem('moda-corr')||'null');const x=c&&c.f&&(c.f[k]||c.f[k.replace(/_(sol|sag)$/,'')]);return x?Math.min(1.25,Math.max(.8,x.f)):1}catch(e){return 1}};
+ return{ui,form,analysis,list,stats,corr}})();
+{const f=R.settings;R.settings=function(...a){const r=f.apply(this,a);try{TCHK.ui()}catch(e){}return r}}
 
 // ---- Scan rules: underwear level only, voice order (missing body parts -> clothing -> scan), recording only with consent ----
 const RXT={de:{back:'Bitte geh ein Stück zurück, bis die Kamera dich von Kopf bis Fuß sieht.',
@@ -6071,11 +6131,11 @@ async function clothGate(tok,k){const V=await LV().catch(()=>null);const st=$('#
   if(r.problem==='clothed'){good=0;const it=r.item||'',now=performance.now();const z=r.zone||{y:.33};const V0=RX('vis')(it||T('clothHere'));S.warn={y:z.y,label:V0,plain:true};redraw();
    const first=!S.gateLong;const msg=(S.clothStop?RX('stopped')+' ':'')+(first?RX('gate')(it||T('clothHere'))+bra+' '+RX('gateEnd'):V0+'. '+RX('undr'));st.className='stat bad';st.textContent=msg;
    if(it!==lastI||now-lastT>20000){lastI=it;lastT=now;said=true;S.clothStop=false;S.gateLong=true;await speak(msg)}}
-  else if(r.ok||r.problem==='angle'){if(++good>=2)break}
+  else if(r.ok||r.problem==='angle'){if(++good>=2){S.gateR=r;break}}
   else good=0;
   await sleep(450)}
  if(tok!==liveTok)return false;S.clothStop=false;if(S.warn&&!S.warn.vis){S.warn=null;redraw()}
- st.className='stat run';st.textContent=RX('gateShort')+' ✓';
+ st.className='stat run';st.textContent=RX('gateShort')+' ✓';try{if(braHint(S.gateR))await speakQ}catch(e){}
  if(!said&&!S.braSaid&&bra){S.braSaid=true;await speak(RX('bra'))}
  await speak(said?RX('gateOk'):RX('gateOk0'));return tok===liveTok}
 const REC={get ok(){try{return localStorage.getItem('moda-rec')}catch(e){return null}},set ok(v){try{v==null?localStorage.removeItem('moda-rec'):localStorage.setItem('moda-rec',v)}catch(e){}},n:0,cnt:0};
