@@ -5271,7 +5271,7 @@ function LV(){if(LVP)return LVP;const V='0.10.14';LVP=(async()=>{const m=await i
  const pose=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'IMAGE',numPoses:1});
  const seg=await m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false});
  return{pose,seg}})().catch(e=>{console.warn('vision',e);LVP=null;return null});return LVP}
-async function localCheck(k,blobs){
+async function localCheck(k,blobs,opt){
  const body=['on','yan','yan2','arka','video'].includes(k);if(!body)return{ok:true};
  const d={};const V=await LV();if(!V)return{ok:true,info:LANG==='de'?'lokale Prüfung nicht geladen':'local check not loaded'};
  const de=LANG==='de';
@@ -5280,7 +5280,7 @@ async function localCheck(k,blobs){
  const vis=i=>!!(L&&L[i]&&(L[i].visibility??1)>.5&&L[i].y>0&&L[i].y<1&&L[i].x>0&&L[i].x<1);
  d.person=!!(L&&(vis(11)||vis(12))&&(vis(23)||vis(24)));d.lm=L?L.filter(q=>(q.visibility??1)>.5&&q.y>0&&q.y<1).length:0;if(!L||!(vis(11)||vis(12))||!(vis(23)||vis(24)))return{d,ok:false,problem:'noperson',info:de?'keine Person erkannt':'no person detected'};
  const headIn=vis(0)||vis(7)||vis(8),feetIn=vis(27)||vis(28)||vis(29)||vis(30)||vis(31)||vis(32);
- d.head=headIn;d.feet=feetIn;d.part=!headIn&&!feetIn?'both':!headIn?'head':!feetIn?'feet':null;if(!headIn||!feetIn)return{d,ok:false,problem:'frame',part:!headIn&&!feetIn?'both':!headIn?'head':'feet',info:de?(!headIn?'Kopf nicht im Bild':'Füße nicht im Bild'):(!headIn?'head not in frame':'feet not in frame')};
+ d.head=headIn;d.feet=feetIn;d.part=!headIn&&!feetIn?'both':!headIn?'head':!feetIn?'feet':null;if((!headIn||!feetIn)&&!(opt&&opt.cloth))return{d,ok:false,problem:'frame',part:!headIn&&!feetIn?'both':!headIn?'head':'feet',info:de?(!headIn?'Kopf nicht im Bild':'Füße nicht im Bild'):(!headIn?'head not in frame':'feet not in frame')};
  const av=(i,j)=>(L[i].y+L[j].y)/2,shY=av(11,12),hipY=av(23,24),knY=av(25,26),anY=av(27,28),topY=Math.max(0,L[0].y-(hipY-shY)*.55);
  let xs=[];for(const i of[0,11,12,13,14,15,16,23,24,25,26,27,28])if(vis(i))xs.push(L[i].x);
  const bx0=Math.max(0,Math.min(...xs)-.06),bx1=Math.min(1,Math.max(...xs)+.06);
@@ -5393,11 +5393,14 @@ function visMsg(){const k=SHOTK[S.shotI];if(!watchOn||!BODYK.includes(k)||S.wait
  if(need){const z=T('zone'),nm=S.miss.map(p=>p==='torso'?z.upper:z[p]);const lab=T('notVis',nm.slice(0,2).join(', '));S.warn={y:PART_Y[S.miss[S.miss.length-1]],label:lab,plain:true,vis:true};redraw();const st=$('#shotStat');st.className='stat bad';st.textContent=S.scanning?T('scanHeld',lab):T('makeGreen');if(S.scanning&&(visMsg.last!==lab||performance.now()-(visMsg.t||0)>10000)){visMsg.last=lab;visMsg.t=performance.now();speak(lab)}}
  else if(S.warn&&S.warn.vis){S.warn=null;redraw();if(S.scanning){const st=$('#shotStat');st.className='stat run';st.textContent=T('scanning')}}}
 async function sleepA(ms,tok,c){let t=0,l=performance.now();while(t<ms&&tok===liveTok){await sleep(Math.min(100,ms-t));const n=performance.now(),d=n-l;l=n;if(!S.scanPaused){t+=d;if(c)c.t+=d}}}
-async function waitVis(tok){if(!watchOn)return true;let lastK='',lastT=0;const t0=performance.now();
+async function waitVis(tok){if(!watchOn)return true;let lastK='',lastT=0,probeT=0,clI=null,clT=0;const t0=performance.now();const k=SHOTK[S.shotI];
  while(tok===liveTok){const now=performance.now();if(S.allVis&&S.visSince&&now-S.visSince>1500)break;
   if(now-t0>600&&!S.allVis&&S.vis&&S.miss&&S.miss.length){const key=S.miss.join(',');if((key!==lastK&&now-lastT>3000)||now-lastT>10000){lastK=key;lastT=now;const m=visSay(S.miss),st=$('#shotStat');st.className='stat bad';st.textContent=m;await speak(m);continue}}
+  if(!S.allVis&&now-probeT>2000&&now-lastT>2500){probeT=now;const b=await grab();if(b&&tok===liveTok){let r=null;try{r=await localCheck(k,[b],{cloth:1})}catch(e){}
+    try{TL.log('clothProbe',{p:r&&r.problem,z:r&&r.d&&r.d.zones})}catch(e){}
+    if(r&&r.problem==='clothed'&&tok===liveTok&&(r.item!==clI||performance.now()-clT>20000)){clI=r.item;clT=performance.now();const bra=S.cut==='kadın'?' '+RX('bra'):'';const m=RX('gate')(r.item||T('clothHere'))+bra,st=$('#shotStat');st.className='stat bad';st.textContent=m;await speak(m);lastT=performance.now()}}continue}
   await sleep(150)}
- if(tok!==liveTok)return false;await speak(T('allGreen'));return tok===liveTok}
+ if(tok!==liveTok)return false;if(!clI)await speak(T('allGreen'));return tok===liveTok}
 async function camStart(f){if(camS&&camF===f)return true;camStop();try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:f,width:{ideal:1280},height:{ideal:1280}},audio:false});camF=f;const v=$('#cam');v.playsInline=true;v.setAttribute('webkit-playsinline','');v.addEventListener('webkitbeginfullscreen',()=>{try{v.webkitExitFullscreen()}catch(x){}});v.srcObject=camS;await v.play();await sleep(400);$('#camDot').hidden=false;recStart();return true}catch(e){camS=null;return false}}
 function grab(){const v=$('#cam');if(!v.videoWidth)return Promise.resolve(null);const r=Math.min(1,1024/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return new Promise(res=>c.toBlob(res,'image/jpeg',.85))}
 async function countdown(n,tok){const el=$('#shotCd');await speakQ;for(let i=n;i>0;i--){if(tok!==liveTok){el.textContent='';return false}el.textContent=i;sayNum(i);await sleep(1000)}el.textContent='';return tok===liveTok}
@@ -6066,6 +6069,8 @@ async function clothGate(tok,k){const V=await LV().catch(()=>null);const st=$('#
   const b=await grab();if(!b){await sleep(400);continue}
   let r;try{r=await localCheck(k,[b])}catch(e){r={ok:false,problem:'other'}}if(tok!==liveTok)return false;
   if(r.d){S.ana={n:0,of:3,d:r.d};renderAna()}
+  try{TL.log('clothGate',{p:r.problem||'ok',z:r.d&&r.d.zones})}catch(e){}
+  if(r.problem==='frame'||r.problem==='noperson'){const now=performance.now();if(!clothGate.t||now-clothGate.t>8000){clothGate.t=now;const m=probMsg(r);st.className='stat bad';st.textContent=m;await speak(m)}}
   if(r.problem==='clothed'){good=0;const it=r.item||'',now=performance.now();const z=r.zone||{y:.33};S.warn={y:z.y,label:it?T('offShort',it):RX('gateShort'),plain:true};redraw();
    const msg=(S.clothStop?RX('stopped')+' ':'')+RX('gate')(it||T('clothHere'))+bra+' '+RX('gateEnd');st.className='stat bad';st.textContent=msg;
    if(it!==lastI||now-lastT>20000){lastI=it;lastT=now;said=true;S.clothStop=false;await speak(msg)}}
