@@ -1,7 +1,7 @@
 // Mode-Assistent AI proxy (Cloudflare Worker).
 // The page posts {prompt, images:[dataURL...], tier}; this Worker adds the secret API key and asks Claude.
 // Secrets/vars to set in Cloudflare: ANTHROPIC_API_KEY (secret), ALLOWED_ORIGINS (comma list, e.g. https://aiidrak.github.io)
-// Body {mode:'find', pieces:[{isim,renk,kesim,tur,size}], cut} -> {items:[{i,shop,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
+// Body {mode:'find', pieces:[{isim,renk,kesim,tur,size,brandSizes:{Brand:size}}], cut} -> {items:[{i,shop,brand,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
 // Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name= with header X-Test-Code.
 // Binding for try-on: Workers AI, variable name AI. Body {mode:'tryon', person:dataURL, garment?:dataURL, prompt, seed?} -> {image:dataURL}
 // Photos sent here go only to Cloudflare Workers AI, which does not store inputs or train on them.
@@ -109,14 +109,16 @@ async function callClaude(env, payload) {
 async function findProducts(body, env, h) {
   const pieces = (Array.isArray(body.pieces) ? body.pieces : []).slice(0, 6).map((p, i) => ({
     i, type: String(p.tur || '').slice(0, 40), name: String(p.isim || '').slice(0, 120), colour: String(p.renk || '').slice(0, 60),
-    cut: String(p.kesim || '').slice(0, 60), size: String(p.size || '').slice(0, 30) }));
+    cut: String(p.kesim || '').slice(0, 60), size: String(p.size || '').slice(0, 30),
+    brandSizes: Object.fromEntries(Object.entries(p.brandSizes && typeof p.brandSizes === 'object' ? p.brandSizes : {}).slice(0, 80).map(([k, v]) => [String(k).slice(0, 40), String(v).slice(0, 16)])) }));
   if (!pieces.length) return json({ error: 'no pieces' }, 400, h);
   const gender = /erkek|herren|men/i.test(String(body.cut || '')) ? 'men' : 'women';
   const prompt = `Find real products to buy for this outfit (${gender}'s fashion, German shops).\n` +
     `Pieces (JSON): ${JSON.stringify(pieces)}\n` +
     `For each piece, search only these shops: ${SHOP_DOMAINS.join(', ')}. Pick one product that is listed right now and matches the type, colour and cut as closely as possible. ` +
+    `"size" is the general EU size; "brandSizes" maps a brand to the person's size from that brand's own size chart. When the product's brand is in brandSizes, use that size instead of "size". ` +
     `The url must be the product detail page of that single product (not a search, category or brand page). Open the page with web_fetch to confirm it exists and to check whether the given size is in stock. ` +
-    `Answer with JSON only, no other text: {"items":[{"i":0,"shop":"Zalando","url":"https://...","title":"...","price":"49,95 €","image":"https://... product image url or empty","size":"M","inStock":true|false|null}]}. ` +
+    `Answer with JSON only, no other text: {"items":[{"i":0,"shop":"Zalando","brand":"Mango","url":"https://...","title":"...","price":"49,95 €","image":"https://... product image url or empty","size":"M","inStock":true|false|null}]}. ` +
     `Use null for inStock when the page does not show stock per size. Leave out a piece only if nothing fitting exists.`;
   const tools = [
     { type: 'web_search_20260318', name: 'web_search', max_uses: 8, allowed_domains: SHOP_DOMAINS },
@@ -140,7 +142,7 @@ async function findProducts(body, env, h) {
   let items = [];
   try { items = JSON.parse(m).items || []; } catch { return json({ error: 'no json', text: text.slice(0, 300) }, 502, h); }
   const okUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' && SHOP_DOMAINS.some(d => x.hostname === d || x.hostname.endsWith('.' + d)); } catch { return false; } };
-  items = items.filter(x => x && okUrl(x.url)).map(x => ({ i: x.i | 0, shop: String(x.shop || ''), url: x.url, title: String(x.title || ''), price: String(x.price || ''),
+  items = items.filter(x => x && okUrl(x.url)).map(x => ({ i: x.i | 0, shop: String(x.shop || ''), brand: String(x.brand || '').slice(0, 40), url: x.url, title: String(x.title || ''), price: String(x.price || ''),
     image: okUrl(x.image) || /^https:\/\//.test(x.image || '') ? String(x.image) : '', size: String(x.size || ''), inStock: x.inStock === true ? true : x.inStock === false ? false : null }));
   return json({ items }, 200, h);
 }
