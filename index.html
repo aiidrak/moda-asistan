@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" translate="no">
 <head><meta name="robots" content="noindex,nofollow">
-<style>html.gated body>*:not(#teamGate){display:none!important}#teamGate{display:none}html.gated #teamGate{display:grid;position:fixed;inset:0;z-index:999;place-items:center;background:#0b0b0d;color:#f4f1ec;font:16px/1.4 system-ui,sans-serif;padding:24px}#teamGate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}#teamGate b{font:600 22px/1.2 Georgia,serif;letter-spacing:.02em}#teamGate input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#17171a;color:inherit;text-align:center;letter-spacing:.2em}#teamGate button{font:inherit;padding:12px;border-radius:10px;border:0;background:#f4f1ec;color:#0b0b0d;font-weight:600}#teamGate p{margin:0;color:#b9b4ac;font-size:14px;min-height:1.4em}</style>
+<style>html.gated body>*:not(#teamGate){display:none!important}#teamGate{display:none}html.gated #teamGate{display:grid;position:fixed;inset:0;z-index:999;place-items:center;background:#0b0b0d;color:#f4f1ec;font:16px/1.4 system-ui,sans-serif;padding:24px}#teamGate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}#teamGate b{font:600 22px/1.2 Georgia,serif;letter-spacing:.02em}#teamGate input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#17171a;color:inherit;text-align:center;letter-spacing:.2em}#teamGate button{font:inherit;padding:12px;border-radius:10px;border:0;background:#f4f1ec;color:#0b0b0d;font-weight:600}#teamGate p{margin:0;color:#b9b4ac;font-size:14px;min-height:1.4em}#teamGate form[hidden]{display:none}#teamGate input[type=text]{letter-spacing:normal}#teamGate .link{background:none;color:#b9b4ac;text-decoration:underline;font-weight:400;padding:4px}</style>
 <script>/* team gate: the web app opens only with a code (one per device, or the admin code); the Worker checks it (5 wrong tries lock that IP for 15 minutes) */
 (function(){if(/claude\.(ai|site)/.test(location.hostname)||location.protocol==='file:')return;var ok=false;try{ok=localStorage.getItem('moda-team-ok')==='1'&&!!localStorage.getItem('moda-arch-code')}catch(e){}if(!ok)document.documentElement.classList.add('gated')})();</script>
 <script>// avatar hair: reshape the stock bob into the model's chin-length, full bob with a straight fringe; translucent hologram blue, drawn after the body
@@ -419,23 +419,37 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 </style>
 </head>
 <body>
-<div id="teamGate"><form id="teamGateF" autocomplete="off"><b>Mode-Assistent</b><p id="teamGateT"></p><input id="teamGateC" type="password" inputmode="numeric" maxlength="24" aria-label="Code"><button type="submit" id="teamGateB"></button><p id="teamGateM" role="status"></p></form></div>
-<script>(function(){var W='https://moda-ai.gavssen.workers.dev/archive/ping',de=true;try{de=(localStorage.getItem('moda-lang')||(navigator.language||'de').slice(0,2))!=='en'}catch(e){}
- var X=de?{t:'Nur für das Team. Bitte gib den Code dieses Geräts ein.',go:'Öffnen',bad:function(n){return 'Falscher Code.'+(n!=null?' Noch '+n+' Versuche.':'')},many:'Zu viele Versuche. Bitte warte 15 Minuten.',net:'Keine Verbindung. Bitte später erneut versuchen.'}:{t:'Team only. Please enter this device\'s code.',go:'Open',bad:function(n){return 'Wrong code.'+(n!=null?' '+n+' tries left.':'')},many:'Too many tries. Please wait 15 minutes.',net:'No connection. Please try again later.'};
+<div id="teamGate"><form id="teamGateF" autocomplete="off"><b>Mode-Assistent</b><p id="teamGateT"></p><input id="teamGateC" type="password" inputmode="numeric" maxlength="24" aria-label="Code"><button type="submit" id="teamGateB"></button><p id="teamGateM" role="status"></p></form>
+<form id="teamNewF" autocomplete="off" hidden><b>Mode-Assistent</b><p id="teamNewT"></p><input id="teamNewN" type="text" maxlength="40" autocapitalize="words"><input id="teamNewC" type="password" inputmode="numeric" maxlength="12"><input id="teamNewC2" type="password" inputmode="numeric" maxlength="12"><button type="submit" id="teamNewB"></button><button type="button" id="teamNewA" class="link"></button><p id="teamNewM" role="status"></p></form></div>
+<script>(function(){var B='https://moda-ai.gavssen.workers.dev/archive/',de=true;try{de=(localStorage.getItem('moda-lang')||(navigator.language||'de').slice(0,2))!=='en'}catch(e){}
+ var X=de?{t:'Nur für das Team. Bitte gib den Code dieses Geräts ein. Neues Gerät: Admin-Code eingeben.',go:'Öffnen',bad:function(n){return 'Falscher Code.'+(n!=null?' Noch '+n+' Versuche.':'')},many:'Zu viele Versuche. Bitte warte 15 Minuten.',net:'Keine Verbindung. Bitte später erneut versuchen.',
+  nt:'Neues Gerät einrichten: Gib ihm einen Namen und einen eigenen Code (4 bis 12 Ziffern). Damit öffnet es künftig die App, und seine Aufnahmen sind unter diesem Namen zu sehen.',nn:'Name des Geräts, z. B. iPhone Gavs',nc:'Eigener Code',nc2:'Code wiederholen',nb:'Gerät anlegen',na:'Ohne eigenen Code als Admin weiter',short:'Bitte 4 bis 12 Ziffern',diff:'Die Codes stimmen nicht überein.',noname:'Bitte einen Namen eingeben.',taken:'Dieser Name ist schon vergeben.',ctaken:'Dieser Code ist schon vergeben. Bitte einen anderen wählen.'}
+ :{t:'Team only. Please enter this device\'s code. New device: enter the admin code.',go:'Open',bad:function(n){return 'Wrong code.'+(n!=null?' '+n+' tries left.':'')},many:'Too many tries. Please wait 15 minutes.',net:'No connection. Please try again later.',
+  nt:'Set up a new device: give it a name and its own code (4 to 12 digits). It opens the app with that code from now on, and its captures show under that name.',nn:'Device name, e.g. iPhone Gavs',nc:'Its own code',nc2:'Repeat the code',nb:'Set up device',na:'Continue as admin without an own code',short:'Please use 4 to 12 digits',diff:'The codes do not match.',noname:'Please enter a name.',taken:'This name is already in use.',ctaken:'This code is already in use. Please choose another.'};
  var $=function(i){return document.getElementById(i)},set=function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
- $('teamGateT').textContent=X.t;$('teamGateB').textContent=X.go;
+ $('teamGateT').textContent=X.t;$('teamGateB').textContent=X.go;$('teamNewT').textContent=X.nt;$('teamNewN').placeholder=X.nn;$('teamNewC').placeholder=X.nc;$('teamNewC2').placeholder=X.nc2;$('teamNewB').textContent=X.nb;$('teamNewA').textContent=X.na;
+ var post=function(p,code,body){return fetch(B+p,{method:'POST',headers:body?{'X-Test-Code':code,'Content-Type':'application/json'}:{'X-Test-Code':code},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {st:r.status,d:d}})})};
  // 200 = new Worker, 404 = older Worker without /ping (the code was still checked first); 401/429 = refused
- var check=function(code){return fetch(W,{method:'POST',headers:{'X-Test-Code':code}}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {st:r.status,d:d}})})};
+ var check=function(code){return post('ping',code)};
  var gated=function(){return document.documentElement.classList.contains('gated')};
  if(gated()){setTimeout(function(){$('teamGateC').focus()},50)}
  else if(!/claude\.(ai|site)/.test(location.hostname)&&location.protocol!=='file:'){var c='';try{c=localStorage.getItem('moda-arch-code')||''}catch(e){}
-  // the code may have been changed in the Worker: check it again quietly and lock the app if it is refused
+  // the code may have been removed in the Worker: check it again quietly and lock the app if it is refused
   check(c).then(function(x){if(x.st===401){set('moda-team-ok',null);set('moda-arch-code',null);set('moda-team-who',null);location.reload()}else if(x.st===200&&x.d&&x.d.who)set('moda-team-who',String(x.d.who).slice(0,40))}).catch(function(){})}
+ // signed in: this device's code opens the app, uploads its captures and is asked by the start lock (one code, no second one)
+ var enter=function(c,who){set('moda-arch-code',c);set('moda-team-ok','1');set('moda-team-who',who?String(who).slice(0,40):null);try{if(localStorage.getItem('moda-arch-on')==null)set('moda-arch-on','1')}catch(e){}
+  if(who&&who!=='Admin')set('moda-arch-dev',String(who).replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,40));
+  var salt=crypto.getRandomValues(new Uint32Array(4)).join('-');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+c)).then(function(b){set('moda-lock-salt',salt);set('moda-lock-hash',Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,'0')}).join(''));try{sessionStorage.setItem('moda-lock-ok','1')}catch(e){}location.reload()})};
+ var admin='';
  $('teamGateF').onsubmit=function(e){e.preventDefault();var c=$('teamGateC').value.trim(),m=$('teamGateM');if(!c)return;m.textContent='…';
-  check(c).then(function(x){if(x.st===200||x.st===404){set('moda-arch-code',c);set('moda-team-ok','1');set('moda-team-who',x.d&&x.d.who?String(x.d.who).slice(0,40):null);try{if(localStorage.getItem('moda-arch-on')==null)set('moda-arch-on','1')}catch(e){}
-    // one code for everything: the app lock (asked on every start) takes the team code too, so no second, self-chosen code
-    var salt=crypto.getRandomValues(new Uint32Array(4)).join('-');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+c)).then(function(b){set('moda-lock-salt',salt);set('moda-lock-hash',Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,'0')}).join(''));try{sessionStorage.setItem('moda-lock-ok','1')}catch(e){}location.reload()})}
+  check(c).then(function(x){if(x.st===200&&x.d&&x.d.admin){admin=c;m.textContent='';$('teamGateF').hidden=true;$('teamNewF').hidden=false;setTimeout(function(){$('teamNewN').focus()},50);return}
+   if(x.st===200||x.st===404)return enter(c,x.d&&x.d.who);
    m.textContent=x.st===429?X.many:x.st===401?X.bad(x.d.left):X.net;$('teamGateC').select()}).catch(function(){m.textContent=X.net})};
+ $('teamNewA').onclick=function(){if(admin)enter(admin,'Admin')};
+ $('teamNewF').onsubmit=function(e){e.preventDefault();var n=$('teamNewN').value.trim(),c=$('teamNewC').value.trim(),m=$('teamNewM');
+  if(!n){m.textContent=X.noname;return}if(!/^[0-9]{4,12}$/.test(c)){m.textContent=X.short;return}if(c!==$('teamNewC2').value.trim()){m.textContent=X.diff;return}m.textContent='…';
+  post('addcode',admin,{who:n,code:c}).then(function(x){if(x.st===200)return enter(c,x.d.who||n);
+   m.textContent=x.d&&x.d.error==='name taken'?X.taken:x.d&&x.d.error==='code taken'?X.ctaken:x.d&&x.d.error==='bad code'?X.short:x.st===429?X.many:X.net}).catch(function(){m.textContent=X.net})};
 })();</script>
 <div class="top"><div class="bar">
  <button class="back" id="back" hidden>←</button>
@@ -6084,8 +6098,9 @@ R.settings=()=>{try{bodyEd()}catch(e){}$('#medH').hidden=false;
 };
 $('#gearBtn').addEventListener('click',()=>{MEDIA.open=null;go('settings')});
 const MEDIA={e:[],names:{},open:null,urls:[]};
-/* The media folder opens with the code, on every phone; the Worker checks it (5 wrong tries lock it for 15 minutes). The team code entered at the app's gate opens it too. */
-const medOpen=()=>{try{return sessionStorage.getItem('moda-med-ok')==='1'||(localStorage.getItem('moda-team-ok')==='1'&&!!localStorage.getItem('moda-arch-code'))}catch(e){return false}};
+/* The media folder opens only with the media code (the admin code), on every phone; the Worker checks it (5 wrong tries lock it for 15 minutes).
+   A device that entered the app with the admin code opens it directly. A device code only opens the app and uploads; it does not open the folder. */
+const medOpen=()=>{try{return sessionStorage.getItem('moda-med-ok')==='1'||(localStorage.getItem('moda-team-ok')==='1'&&localStorage.getItem('moda-team-who')==='Admin')}catch(e){return false}};
 const mTx=k=>({de:{t:'Der Medien-Ordner ist geschützt. Bitte gib den Code ein.',go:'Öffnen',bad:n=>`Falscher Code.${n!=null?` Noch ${n} Versuche.`:''}`,many:'Zu viele Versuche. Bitte warte 15 Minuten.',off:'Der Medien-Ordner öffnet nur in der Web-App (aiidrak.github.io).',nosrv:'Der Cloud-Ordner ist im Worker noch nicht eingerichtet.',net:'Keine Verbindung. Bitte später erneut versuchen.',lock:'Sperren'},
  en:{t:'The media folder is protected. Please enter the code.',go:'Open',bad:n=>`Wrong code.${n!=null?` ${n} tries left.`:''}`,many:'Too many tries. Please wait 15 minutes.',off:'The media folder opens only in the web app (aiidrak.github.io).',nosrv:'The cloud folder is not set up in the Worker yet.',net:'No connection. Please try again later.',lock:'Lock'}}[LANG==='de'?'de':'en'][k]);
 const LOADH=()=>`<span class="load"><i class="spin"></i>${LANG==='de'?'Wird geladen …':'Loading …'}</span>`;
@@ -6095,7 +6110,9 @@ function medLock(){const el=$('#mediaL');$('#delAll').hidden=true;$('#cloudBtn')
  $('#medFold').onclick=ev=>{ev.stopPropagation();el.className='media';el.innerHTML=`<form id="medF" class="medlock sm"><span>🔑</span><input id="medPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><button class="btn acc" type="submit">${esc(mTx('go'))}</button><p class="note" id="medMsg"></p></form>`;$('#medPin').focus();
  $('#medF').onsubmit=async e=>{e.preventDefault();const pin=$('#medPin').value.trim(),m=$('#medMsg');if(!pin)return;m.innerHTML=LOADH();
   let r;try{r=await fetch(ARCH.base()+'list',{method:'POST',headers:{'X-Test-Code':pin}})}catch(x){m.textContent=mTx('net');return}
-  if(r.ok){try{sessionStorage.setItem('moda-med-ok','1')}catch(x){}ARCH.code=pin;try{if(localStorage.getItem('moda-arch-on')==null)ARCH.on=true}catch(x){}try{ARCH.sync()}catch(x){}R.settings();return}
+  if(r.ok){try{sessionStorage.setItem('moda-med-ok','1')}catch(x){}
+   // with a device code from the gate, that code stays for uploads; the media code is kept for this session only, to view the folder
+   let dev=false;try{dev=localStorage.getItem('moda-team-ok')==='1'&&!!ARCH.code}catch(x){}if(dev){try{sessionStorage.setItem('moda-med-code',pin)}catch(x){}}else ARCH.code=pin;try{if(localStorage.getItem('moda-arch-on')==null)ARCH.on=true}catch(x){}try{ARCH.sync()}catch(x){}R.settings();return}
   const d=await r.json().catch(()=>({}));m.textContent=r.status===429?mTx('many'):r.status===501?mTx('nosrv'):r.status===401?mTx('bad')(d.left):mTx('net');$('#medPin').value=''}}}
 async function mediaFill(day){const need=MEDIA.e.filter(([k,v])=>v.cloud&&!v.blob&&dayKey(v.date)===day);const el=$('#mediaL');if(need.length&&el)el.innerHTML=`<p class="note">${LOADH()}</p>`;
  await Promise.all(need.map(async([k,v])=>{try{v.blob=await ARCH.blob(v.cloud)}catch(e){}}));MEDIA.e=MEDIA.e.filter(([k,v])=>v.blob)}
@@ -6472,7 +6489,8 @@ const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){ret
  A.rm=async n=>{if(!A.base()||!A.code)return;for(const[k,v]of Object.entries(A.map))if(v===n)delete A.map[k];A.saveMap();try{await A.call('del?name='+encodeURIComponent(n))}catch(e){}};
  A.list=async()=>{if(!A.ok())return [];try{const r=await A.call('list');if(!r.ok)return [];const d=await r.json();return (d.items||[]).filter(x=>!/\.json$/.test(x.name))}catch(e){return []}};
  A.blob=async n=>{const r=await A.call('get?name='+encodeURIComponent(n));if(!r.ok)throw new Error('http '+r.status);return r.blob()};
- A.call=(p,opt={})=>fetch(A.base()+p,{method:'POST',...opt,headers:{'X-Test-Code':A.code,...(opt.headers||{})}});
+ A.view=()=>{try{return sessionStorage.getItem('moda-med-code')||A.code}catch(e){return A.code}};
+ A.call=(p,opt={})=>fetch(A.base()+p,{method:'POST',...opt,headers:{'X-Test-Code':/^put/.test(p)?A.code:A.view(),...(opt.headers||{})}});
  const slug=x=>String(x||'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
  A.up=(blob,kind)=>{if(!A.ok()||!blob)return;A.q.push([blob,kind]);A.pump()};
  A.pump=async()=>{if(A.busy)return;A.busy=true;while(A.q.length){while((S.scanning||(typeof TRY!=='undefined'&&TRY.busy))&&A.q.length)await new Promise(r=>setTimeout(r,2000));const[b,kind]=A.q.shift();const ext=/video/.test(b.type)?((b.type||'').includes('mp4')?'mp4':'webm'):/json/.test(b.type)?'json':'jpg';
