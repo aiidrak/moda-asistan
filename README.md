@@ -4,4 +4,4 @@ Prototype of a personal AI stylist (German/English UI). `index.html` is the whol
 
 Open it over HTTPS (GitHub Pages) so the phone camera works. The camera frames are processed on the device.
 
-Team only: the web app opens only after the team code is entered once per device. The code is the Worker's `TEST_CODE`; the Worker checks it (5 wrong tries lock that IP for 15 minutes) and, from `worker/worker.js` on, also requires it for AI, try-on and shop search.
+Team only: the web app opens only after a code is entered on the device. Each device gets its own code (Worker variable `TEAM_CODES`, `name=code` pairs, comma separated); the Worker's `TEST_CODE` is the admin code. The Worker checks every request (5 wrong tries lock that IP for 15 minutes), stores the code's name with each upload, and lets a device code see only its own records while the admin code sees all.
