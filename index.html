@@ -432,7 +432,9 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
   // the code may have been changed in the Worker: check it again quietly and lock the app if it is refused
   check(c).then(function(x){if(x.st===401){set('moda-team-ok',null);set('moda-arch-code',null);location.reload()}}).catch(function(){})}
  $('teamGateF').onsubmit=function(e){e.preventDefault();var c=$('teamGateC').value.trim(),m=$('teamGateM');if(!c)return;m.textContent='…';
-  check(c).then(function(x){if(x.st===200||x.st===404){set('moda-arch-code',c);set('moda-team-ok','1');location.reload();return}
+  check(c).then(function(x){if(x.st===200||x.st===404){set('moda-arch-code',c);set('moda-team-ok','1');try{if(localStorage.getItem('moda-arch-on')==null)set('moda-arch-on','1')}catch(e){}
+    // one code for everything: the app lock (asked on every start) takes the team code too, so no second, self-chosen code
+    var salt=crypto.getRandomValues(new Uint32Array(4)).join('-');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+c)).then(function(b){set('moda-lock-salt',salt);set('moda-lock-hash',Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,'0')}).join(''));try{sessionStorage.setItem('moda-lock-ok','1')}catch(e){}location.reload()})}
    m.textContent=x.st===429?X.many:x.st===401?X.bad(x.d.left):X.net;$('teamGateC').select()}).catch(function(){m.textContent=X.net})};
 })();</script>
 <div class="top"><div class="bar">
@@ -6082,8 +6084,8 @@ R.settings=()=>{try{bodyEd()}catch(e){}$('#medH').hidden=false;
 };
 $('#gearBtn').addEventListener('click',()=>{MEDIA.open=null;go('settings')});
 const MEDIA={e:[],names:{},open:null,urls:[]};
-/* The media folder opens only with the PIN, on every phone; the Worker checks it (5 wrong tries lock it for 15 minutes). */
-const medOpen=()=>{try{return sessionStorage.getItem('moda-med-ok')==='1'}catch(e){return false}};
+/* The media folder opens with the code, on every phone; the Worker checks it (5 wrong tries lock it for 15 minutes). The team code entered at the app's gate opens it too. */
+const medOpen=()=>{try{return sessionStorage.getItem('moda-med-ok')==='1'||(localStorage.getItem('moda-team-ok')==='1'&&!!localStorage.getItem('moda-arch-code'))}catch(e){return false}};
 const mTx=k=>({de:{t:'Der Medien-Ordner ist geschützt. Bitte gib den Code ein.',go:'Öffnen',bad:n=>`Falscher Code.${n!=null?` Noch ${n} Versuche.`:''}`,many:'Zu viele Versuche. Bitte warte 15 Minuten.',off:'Der Medien-Ordner öffnet nur in der Web-App (aiidrak.github.io).',nosrv:'Der Cloud-Ordner ist im Worker noch nicht eingerichtet.',net:'Keine Verbindung. Bitte später erneut versuchen.',lock:'Sperren'},
  en:{t:'The media folder is protected. Please enter the code.',go:'Open',bad:n=>`Wrong code.${n!=null?` ${n} tries left.`:''}`,many:'Too many tries. Please wait 15 minutes.',off:'The media folder opens only in the web app (aiidrak.github.io).',nosrv:'The cloud folder is not set up in the Worker yet.',net:'No connection. Please try again later.',lock:'Lock'}}[LANG==='de'?'de':'en'][k]);
 const LOADH=()=>`<span class="load"><i class="spin"></i>${LANG==='de'?'Wird geladen …':'Loading …'}</span>`;
@@ -6522,7 +6524,7 @@ if(ready())R.dash();else R.welcome();
  bar.querySelector('#scStop').onclick=stopScan;bar.querySelector('#scNew').onclick=()=>{if(!S.liveOn&&!Object.keys(S.ok||{}).length){liveLoop();return}if(Object.keys(S.ok||{}).length&&!confirm(LANG==='de'?'Alle Aufnahmen neu machen?':'Redo all captures?'))return;fresh()};
  setInterval(()=>{const on=cur==='shot'&&(S.liveOn||Object.keys(S.ok||{}).length>0);bar.hidden=!on;if(on){const[a,b]=lbl();bar.querySelector('#scStop').textContent=a;bar.querySelector('#scStop').hidden=!S.liveOn;bar.querySelector('#scNew').textContent=b}},400)})();
 
-// ---- app lock: every phone sets its own code on first start; it is asked on every start and after 5 minutes in the background ----
+// ---- app lock: asked on every start and after 5 minutes in the background. On the web app it is the team code (set by the team gate); elsewhere every phone sets its own code on first start ----
 // The code is kept only on this phone, as a salted SHA-256 hash. Forgetting it means resetting this phone's data.
 (()=>{const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const L={de:{set:'Leg einen Code für dieses Handy fest',set2:'Bitte den Code noch einmal eingeben',setN:'4 bis 8 Ziffern. Er gilt nur auf diesem Handy und schützt deine Daten hier.',ask:'Bitte gib deinen Code ein',ok:'Weiter',bad:'Falscher Code',diff:'Die Codes stimmen nicht überein. Bitte noch einmal.',short:'Bitte 4 bis 8 Ziffern',forgot:'Code vergessen?',reset:'Ohne Code geht es nur mit Zurücksetzen: Alle Daten dieses Handys (Profil, Looks, Aufnahmen auf dem Handy) werden gelöscht. Fortfahren?',wait:s=>`Zu viele Versuche. Bitte ${s} Sek. warten.`},
@@ -6532,7 +6534,7 @@ if(ready())R.dash();else R.welcome();
  const st=document.createElement('style');st.textContent=`#alk{position:fixed;inset:0;z-index:200;background:var(--bg,#0b0f14);color:var(--ink,#eee);display:grid;place-items:center;padding:24px}#alk[hidden]{display:none}#alk form{display:grid;gap:14px;width:min(320px,100%);text-align:center}#alk h2{font-size:22px;margin:0}#alk input{font-size:28px;letter-spacing:10px;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line,#333);background:transparent;color:inherit}#alk .note{min-height:18px}#alk .link{background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;font:inherit}`;document.head.appendChild(st);
  const box=document.createElement('div');box.id='alk';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.appendChild(box);
  let fails=0,until=0,first=null;
- const draw=mode=>{box.innerHTML=`<form autocomplete="off"><div class="mark" style="font-family:'Bodoni Moda',serif;font-size:28px">${esc(T('brand'))}<span style="color:var(--acc,#ff6a3d)">.</span></div><h2>${esc(mode==='set'?t('set'):mode==='set2'?t('set2'):t('ask'))}</h2>${mode==='set'?`<p class="note">${esc(t('setN'))}</p>`:''}<input id="alkPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autofocus><button class="btn acc" type="submit">${esc(t('ok'))}</button><p class="note" id="alkMsg"></p>${mode==='ask'?`<button type="button" class="link" id="alkForgot">${esc(t('forgot'))}</button>`:''}</form>`;
+ const draw=mode=>{box.innerHTML=`<form autocomplete="off"><div class="mark" style="font-family:'Bodoni Moda',serif;font-size:28px">${esc(T('brand'))}<span style="color:var(--acc,#ff6a3d)">.</span></div><h2>${esc(mode==='set'?t('set'):mode==='set2'?t('set2'):t('ask'))}</h2>${mode==='set'?`<p class="note">${esc(t('setN'))}</p>`:''}<input id="alkPin" type="password" inputmode="numeric" maxlength="24" aria-label="PIN" autofocus><button class="btn acc" type="submit">${esc(t('ok'))}</button><p class="note" id="alkMsg"></p>${mode==='ask'?`<button type="button" class="link" id="alkForgot">${esc(t('forgot'))}</button>`:''}</form>`;
   const f=box.querySelector('form'),inp=$('#alkPin'),msg=$('#alkMsg');setTimeout(()=>inp.focus(),50);
   f.onsubmit=async e=>{e.preventDefault();const pin=inp.value.trim();inp.value='';
    if(mode!=='ask'&&!/^\d{4,8}$/.test(pin)){msg.textContent=t('short');return}
