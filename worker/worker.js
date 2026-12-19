@@ -4,7 +4,7 @@
 // Body {mode:'find', pieces:[{isim,renk,kesim,tur,size,brandSizes:{Brand:size}}], cut} -> {items:[{i,shop,brand,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
 // Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name=, /archive/ping with header X-Test-Code.
 // Codes: TEST_CODE is the one admin code (sees every device's records). Each device gets its own code when it is first
-// opened: the app sends the admin code to POST /archive/addcode {who, code}, and the Worker keeps it in R2 under _codes/.
+// opened: the app sends POST /archive/addcode {who, code} (no code needed, the link is team only), and the Worker keeps it in R2 under _codes/.
 // A device code sees only its own records. Optional TEAM_CODES (name=code, comma separated) adds codes by hand.
 // Every request (AI, try-on, shop search, archive) needs one of these codes in X-Test-Code.
 // The name of the code used is stored with every upload and shown in the media folder and test report.
@@ -197,28 +197,35 @@ async function codeCheck(req, env, h) {
   if (lk) await env.ARCHIVE.delete(lockKey);
   return null;
 }
+// a new device sets up its own name and code when it is first opened (the link is used by the team only)
+async function addCode(req, env, h) {
+  const ip = (req.headers.get('CF-Connecting-IP') || 'x').replace(/[^0-9a-fA-F:.]/g, ''), lockKey = '_lock/' + ip, now = Date.now();
+  let lk = null; try { const o = await env.ARCHIVE.get(lockKey); lk = o ? await o.json() : null; } catch {}
+  if (lk && lk.n >= 5 && now - lk.t < 15 * 60 * 1000) return json({ error: 'too many attempts' }, 429, h);
+  let b = {}; try { b = await req.json(); } catch {}
+  const nw = String(b.who || '').trim().replace(/[^A-Za-z0-9 ._-]/g, '').slice(0, 40), code = String(b.code || '').trim();
+  if (!nw || nw === 'Admin') return json({ error: 'bad name' }, 400, h);
+  if (!/^[0-9]{4,12}$/.test(code)) return json({ error: 'bad code' }, 400, h);
+  const all = await teamCodes(env);
+  if (all.some(x => x.who.toLowerCase() === nw.toLowerCase())) return json({ error: 'name taken' }, 409, h);
+  if (all.some(x => x.code === code)) {
+    // a taken code counts as a wrong try, so this cannot be used to guess codes (5 per IP, then 15 minutes)
+    await env.ARCHIVE.put(lockKey, JSON.stringify({ n: lk && now - lk.t < 15 * 60 * 1000 ? lk.n + 1 : 1, t: now }));
+    return json({ error: 'code taken' }, 409, h);
+  }
+  await env.ARCHIVE.put('_codes/' + nw.replace(/ /g, '_'), '', { customMetadata: { who: nw, code } });
+  codeCache = null;
+  return json({ ok: true, who: nw }, 200, h);
+}
 async function archive(req, env, h, path) {
   if (!env.ARCHIVE || !(await teamCodes(env)).length) return json({ error: 'archive not set up' }, 501, h);
+  if (path === '/archive/addcode') return addCode(req, env, h);
   const denied = await codeCheck(req, env, h);
   if (denied) return denied;
   const who = await whoOf(req, env), admin = who === 'Admin';
   // a device code reaches only the records made with it; the admin code reaches all
   const mine = o => admin || ((o && o.customMetadata) || {}).who === who;
   if (path === '/archive/ping') return json({ ok: true, who, admin }, 200, h);
-  // a new device: the admin code creates its own code (name and code chosen on the device)
-  if (path === '/archive/addcode') {
-    if (!admin) return json({ error: 'admin only' }, 403, h);
-    let b = {}; try { b = await req.json(); } catch {}
-    const nw = String(b.who || '').trim().replace(/[^A-Za-z0-9 ._-]/g, '').slice(0, 40), code = String(b.code || '').trim();
-    if (!nw || nw === 'Admin') return json({ error: 'bad name' }, 400, h);
-    if (!/^[0-9]{4,12}$/.test(code)) return json({ error: 'bad code' }, 400, h);
-    const all = await teamCodes(env);
-    if (all.some(x => x.who.toLowerCase() === nw.toLowerCase())) return json({ error: 'name taken' }, 409, h);
-    if (all.some(x => x.code === code)) return json({ error: 'code taken' }, 409, h);
-    await env.ARCHIVE.put('_codes/' + nw.replace(/ /g, '_'), '', { customMetadata: { who: nw, code } });
-    codeCache = null;
-    return json({ ok: true, who: nw }, 200, h);
-  }
   const u = new URL(req.url), name = (u.searchParams.get('name') || '').replace(/[^A-Za-z0-9._\/-]/g, '').replace(/\.\.+/g, '.').slice(0, 200);
   if (path === '/archive/put') {
     if (!/^[A-Za-z0-9_-]{2,40}\/[A-Za-z0-9._-]{3,150}$/.test(name) || name.startsWith('_')) return json({ error: 'bad name' }, 400, h);
