@@ -2,6 +2,168 @@
  "updated": "2026-12",
  "brands": [
   {
+   "id": "otherstories",
+   "brand": "& Other Stories",
+   "origin": "SE",
+   "shops": [
+    "stories.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "32",
+       "chest": [
+        76,
+        76
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        84,
+        84
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "M",
+       "eu": "40",
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "L",
+       "eu": "44",
+       "chest": [
+        100,
+        100
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        108,
+        108
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      }
+     ],
+     "source": "https://www.stories.com/de-de/customer-service/size-guide/",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
    "id": "abercrombiefitch",
    "brand": "Abercrombie & Fitch",
    "origin": "US",
@@ -526,6 +688,625 @@
       }
      ],
      "source": "https://www.adidas.co.uk/help/size_charts/men-pants_shorts",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "americaneagle",
+   "brand": "American Eagle",
+   "origin": "US",
+   "shops": [
+    "ae.com",
+    "aeo.co.uk"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81.5,
+        84
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86.5,
+        89
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91.5,
+        95
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        99,
+        103
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        106.5,
+        106.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.sizecharter.com/brands/americeagle-outfitters/womens",
+     "confidence": "medium"
+    },
+    {
+     "gender": "women",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        62,
+        65
+       ],
+       "hip": [
+        86.5,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        67.5,
+        70
+       ],
+       "hip": [
+        91.5,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        72.5,
+        76
+       ],
+       "hip": [
+        96.5,
+        100.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        80,
+        84
+       ],
+       "hip": [
+        104,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        87.5,
+        87.5
+       ],
+       "hip": [
+        112,
+        112
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.sizecharter.com/brands/americeagle-outfitters/womens",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        94,
+        99
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        101.5,
+        106.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        109,
+        114.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        117,
+        122
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        124.5,
+        129.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://size-charts.com/brands/american-eagle-size-chart-for-men-women-kids-clothes/",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "annafield",
+   "brand": "Anna Field",
+   "origin": "DE",
+   "shops": [
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "32",
+       "chest": [
+        78,
+        78
+       ],
+       "waist": null,
+       "hip": [
+        89,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XS/S",
+       "eu": "34",
+       "chest": [
+        82,
+        82
+       ],
+       "waist": null,
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": [
+        86,
+        86
+       ],
+       "waist": null,
+       "hip": [
+        95,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "38",
+       "chest": [
+        90,
+        90
+       ],
+       "waist": null,
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M/L",
+       "eu": "40",
+       "chest": [
+        95,
+        95
+       ],
+       "waist": null,
+       "hip": [
+        102,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "42",
+       "chest": [
+        100,
+        100
+       ],
+       "waist": null,
+       "hip": [
+        106,
+        106
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "44",
+       "chest": [
+        105,
+        105
+       ],
+       "waist": null,
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL/XXL",
+       "eu": "46",
+       "chest": [
+        110,
+        110
+       ],
+       "waist": null,
+       "hip": [
+        115,
+        115
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "48",
+       "chest": [
+        115,
+        115
+       ],
+       "waist": null,
+       "hip": [
+        120,
+        120
+       ],
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "50",
+       "chest": [
+        120,
+        120
+       ],
+       "waist": null,
+       "hip": [
+        125,
+        125
+       ],
+       "inseam": null
+      },
+      {
+       "label": "3XL/4XL",
+       "eu": "52",
+       "chest": [
+        125,
+        125
+       ],
+       "waist": null,
+       "hip": [
+        130,
+        130
+       ],
+       "inseam": null
+      },
+      {
+       "label": "4XL",
+       "eu": "54",
+       "chest": [
+        130,
+        130
+       ],
+       "waist": null,
+       "hip": [
+        135,
+        135
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.zalando.de/anna-field-bluse-white-an621e0cc-a11.html",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "32",
+       "chest": null,
+       "waist": [
+        61,
+        61
+       ],
+       "hip": [
+        89,
+        89
+       ],
+       "inseam": [
+        75,
+        75
+       ]
+      },
+      {
+       "label": "XS/S",
+       "eu": "34",
+       "chest": null,
+       "waist": [
+        65,
+        65
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": [
+        76,
+        76
+       ]
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": null,
+       "waist": [
+        69,
+        69
+       ],
+       "hip": [
+        95,
+        95
+       ],
+       "inseam": [
+        76,
+        76
+       ]
+      },
+      {
+       "label": "M",
+       "eu": "38",
+       "chest": null,
+       "waist": [
+        73,
+        73
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": [
+        76,
+        76
+       ]
+      },
+      {
+       "label": "M/L",
+       "eu": "40",
+       "chest": null,
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        102,
+        102
+       ],
+       "inseam": [
+        76,
+        76
+       ]
+      },
+      {
+       "label": "L",
+       "eu": "42",
+       "chest": null,
+       "waist": [
+        83,
+        83
+       ],
+       "hip": [
+        106,
+        106
+       ],
+       "inseam": [
+        77,
+        77
+       ]
+      },
+      {
+       "label": "XL",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        88,
+        88
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": [
+        77,
+        77
+       ]
+      },
+      {
+       "label": "XL/XXL",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        94,
+        94
+       ],
+       "hip": [
+        115,
+        115
+       ],
+       "inseam": [
+        77,
+        77
+       ]
+      },
+      {
+       "label": "XXL",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        100,
+        100
+       ],
+       "hip": [
+        120,
+        120
+       ],
+       "inseam": [
+        78,
+        78
+       ]
+      },
+      {
+       "label": "3XL",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        106,
+        106
+       ],
+       "hip": [
+        125,
+        125
+       ],
+       "inseam": [
+        78,
+        78
+       ]
+      },
+      {
+       "label": "3XL/4XL",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        112,
+        112
+       ],
+       "hip": [
+        130,
+        130
+       ],
+       "inseam": [
+        78,
+        78
+       ]
+      },
+      {
+       "label": "4XL",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        118,
+        118
+       ],
+       "hip": [
+        135,
+        135
+       ],
+       "inseam": [
+        78,
+        78
+       ]
+      }
+     ],
+     "source": "https://www.zalando.de/anna-field-flared-leg-business-trousers-stoffhose-black-an621a055-q11.html",
      "confidence": "high"
     }
    ]
@@ -1135,6 +1916,363 @@
    ]
   },
   {
+   "id": "bananarepublic",
+   "brand": "Banana Republic",
+   "origin": "US",
+   "shops": [
+    "bananarepublic.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        78.5,
+        84
+       ],
+       "waist": [
+        61,
+        66
+       ],
+       "hip": [
+        86.5,
+        91.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86.5,
+        89
+       ],
+       "waist": [
+        68.5,
+        71
+       ],
+       "hip": [
+        94,
+        96.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91.5,
+        94
+       ],
+       "waist": [
+        73.5,
+        76
+       ],
+       "hip": [
+        99,
+        101.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        98,
+        101.5
+       ],
+       "waist": [
+        80,
+        84
+       ],
+       "hip": [
+        105.5,
+        109
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        105.5,
+        105.5
+       ],
+       "waist": [
+        87.5,
+        87.5
+       ],
+       "hip": [
+        113,
+        113
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://tryshop.app/size-guide/banana-republic",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86.5,
+        89
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        94
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        101.5
+       ],
+       "waist": [
+        81.5,
+        84
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        104,
+        112
+       ],
+       "waist": [
+        86.5,
+        89
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        114.5,
+        122
+       ],
+       "waist": [
+        91.5,
+        94
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        124.5,
+        132
+       ],
+       "waist": [
+        96.5,
+        99
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://clothessizehub.com/men/banana-republic",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "barbour",
+   "brand": "Barbour",
+   "origin": "GB",
+   "shops": [
+    "barbour.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "8",
+       "eu": null,
+       "chest": [
+        83,
+        88
+       ],
+       "waist": [
+        67,
+        72
+       ],
+       "hip": [
+        92,
+        97
+       ],
+       "inseam": null
+      },
+      {
+       "label": "10",
+       "eu": null,
+       "chest": [
+        88,
+        93
+       ],
+       "waist": [
+        72,
+        77
+       ],
+       "hip": [
+        97,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "12",
+       "eu": null,
+       "chest": [
+        93,
+        98
+       ],
+       "waist": [
+        77,
+        82
+       ],
+       "hip": [
+        102,
+        107
+       ],
+       "inseam": null
+      },
+      {
+       "label": "14",
+       "eu": null,
+       "chest": [
+        98,
+        103
+       ],
+       "waist": [
+        82,
+        87
+       ],
+       "hip": [
+        107,
+        112
+       ],
+       "inseam": null
+      },
+      {
+       "label": "16",
+       "eu": null,
+       "chest": [
+        103,
+        108
+       ],
+       "waist": [
+        87,
+        92
+       ],
+       "hip": [
+        112,
+        117
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.evo.com/pages/womens-barbour-clothing-size-chart",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86,
+        91
+       ],
+       "waist": [
+        71,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91,
+        96
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96,
+        102
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        112,
+        117
+       ],
+       "waist": [
+        96,
+        101
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.barbour.com/row/size-guide-menswear.html",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "bershka",
    "brand": "Bershka",
    "origin": "ES",
@@ -1280,6 +2418,352 @@
      ],
      "source": "https://www.theiconic.com.au/index/sizeguidemain?sku=BE448AA37FQ&brand=Bershka&for=AA&gender=male",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "bettybarclay",
+   "brand": "Betty Barclay",
+   "origin": "DE",
+   "shops": [
+    "bettybarclay.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        85,
+        88
+       ],
+       "waist": [
+        67,
+        70
+       ],
+       "hip": [
+        93,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        89,
+        92
+       ],
+       "waist": [
+        71,
+        74
+       ],
+       "hip": [
+        97,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        101,
+        105
+       ],
+       "waist": [
+        83,
+        87
+       ],
+       "hip": [
+        109,
+        113
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://shop.calliste.lu/de/page/372-groessentabelle-betty-barclay-co",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "boohoo",
+   "brand": "Boohoo",
+   "origin": "GB",
+   "shops": [
+    "boohoo.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "UK 4",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 6",
+       "eu": null,
+       "chest": [
+        82.5,
+        82.5
+       ],
+       "waist": [
+        64.5,
+        64.5
+       ],
+       "hip": [
+        90.5,
+        90.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 10",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 16",
+       "eu": null,
+       "chest": [
+        105,
+        105
+       ],
+       "waist": [
+        87,
+        87
+       ],
+       "hip": [
+        113,
+        113
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://us.boohoo.com/pages/informational/size-guide",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86.5,
+        86.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        91.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        96.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        102.5,
+        102.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        108.5,
+        108.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.boohooman.com/us/pages/informational/size-guide",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "brax",
+   "brand": "Brax",
+   "origin": "DE",
+   "shops": [
+    "brax.com",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        80,
+        83
+       ],
+       "waist": null,
+       "hip": [
+        89,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        84,
+        87
+       ],
+       "waist": null,
+       "hip": [
+        93,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        88,
+        92
+       ],
+       "waist": null,
+       "hip": [
+        97,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        93,
+        97
+       ],
+       "waist": null,
+       "hip": [
+        101,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        98,
+        102
+       ],
+       "waist": null,
+       "hip": [
+        105,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        113,
+        117
+       ],
+       "waist": null,
+       "hip": [
+        117,
+        121
+       ],
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        118,
+        122
+       ],
+       "waist": null,
+       "hip": [
+        122,
+        126
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://corporate.brax.com/api/sizefinder?artikel=knitwear&label=braxfeelgood&language=de_AT&mode=from_service&sex=w",
+     "confidence": "high"
     }
    ]
   },
@@ -1522,6 +3006,219 @@
    ]
   },
   {
+   "id": "camelactive",
+   "brand": "camel active",
+   "origin": "DE",
+   "shops": [
+    "camelactive.de",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        90,
+        94
+       ],
+       "waist": [
+        77,
+        83
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        94,
+        98
+       ],
+       "waist": [
+        81,
+        87
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        98,
+        102
+       ],
+       "waist": [
+        85,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": [
+        102,
+        106
+       ],
+       "waist": [
+        89,
+        95
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": [
+        106,
+        110
+       ],
+       "waist": [
+        94,
+        100
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": [
+        110,
+        114
+       ],
+       "waist": [
+        98,
+        104
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": [
+        114,
+        118
+       ],
+       "waist": [
+        103,
+        109
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.outdoor-renner.de/camel-groessentabelle/",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "carharttwip",
+   "brand": "Carhartt WIP",
+   "origin": "DE",
+   "shops": [
+    "carhartt-wip.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86,
+        91
+       ],
+       "waist": [
+        71,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91,
+        97
+       ],
+       "waist": [
+        76,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        97,
+        102
+       ],
+       "waist": [
+        81,
+        86
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        102,
+        107
+       ],
+       "waist": [
+        86,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        107,
+        112
+       ],
+       "waist": [
+        91,
+        97
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://sizechart.uk/brand/carhartt-wip",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
    "id": "cecil",
    "brand": "Cecil",
    "origin": "DE",
@@ -1663,6 +3360,421 @@
    ]
   },
   {
+   "id": "champion",
+   "brand": "Champion",
+   "origin": "US",
+   "shops": [
+    "championstore.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        87,
+        91
+       ],
+       "waist": [
+        72,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        92,
+        96
+       ],
+       "waist": [
+        77,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        97,
+        101
+       ],
+       "waist": [
+        82,
+        86
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        102,
+        107
+       ],
+       "waist": [
+        87,
+        92
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        108,
+        113
+       ],
+       "waist": [
+        93,
+        98
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        114,
+        119
+       ],
+       "waist": [
+        99,
+        104
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.championstore.com/en_emea/size-guide-men",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "claudiepierlot",
+   "brand": "Claudie Pierlot",
+   "origin": "FR",
+   "shops": [
+    "claudiepierlot.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "34",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        61,
+        61
+       ],
+       "hip": [
+        89,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        65,
+        65
+       ],
+       "hip": [
+        93,
+        93
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        69,
+        69
+       ],
+       "hip": [
+        97,
+        97
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        73,
+        73
+       ],
+       "hip": [
+        101,
+        101
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        77,
+        77
+       ],
+       "hip": [
+        105,
+        105
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://int.claudiepierlot.com/en/size-guide/sizeguide.html",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "columbia",
+   "brand": "Columbia",
+   "origin": "US",
+   "shops": [
+    "columbiasportswear.de",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        89,
+        89
+       ],
+       "waist": [
+        73.5,
+        73.5
+       ],
+       "hip": [
+        86.5,
+        86.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        94
+       ],
+       "waist": [
+        76,
+        78.5
+       ],
+       "hip": [
+        89,
+        91.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        99,
+        104
+       ],
+       "waist": [
+        84,
+        89
+       ],
+       "hip": [
+        96.5,
+        101.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        108,
+        112
+       ],
+       "waist": [
+        91.5,
+        96.5
+       ],
+       "hip": [
+        105.5,
+        109
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        118,
+        122
+       ],
+       "waist": [
+        101.5,
+        106.5
+       ],
+       "hip": [
+        113,
+        119.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        128.5,
+        132
+       ],
+       "waist": [
+        112,
+        117
+       ],
+       "hip": [
+        125.5,
+        129.5
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.columbia.com/sizefit",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81.5,
+        84
+       ],
+       "waist": [
+        65,
+        67.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86.5,
+        89
+       ],
+       "waist": [
+        70,
+        72.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91.5,
+        95
+       ],
+       "waist": [
+        75,
+        77.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        99,
+        103
+       ],
+       "waist": [
+        81.5,
+        85
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        106.5,
+        113
+       ],
+       "waist": [
+        90,
+        95
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.absolute-snow.com/size-charts/columbia-mens-womens-kids-size-charts-guides",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "comma",
    "brand": "Comma",
    "origin": "DE",
@@ -1797,6 +3909,98 @@
      ],
      "source": "https://shop.calliste.lu/de/page/484-groessentabelle-comma-ci",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "converse",
+   "brand": "Converse",
+   "origin": "US",
+   "shops": [
+    "converse.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        84,
+        89
+       ],
+       "waist": [
+        63.5,
+        68.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        96.5
+       ],
+       "waist": [
+        71,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        99,
+        104
+       ],
+       "waist": [
+        78.5,
+        84
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        106.5,
+        112
+       ],
+       "waist": [
+        86.5,
+        91.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        114.5,
+        122
+       ],
+       "waist": [
+        94,
+        101.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.converse.com/size-chart-guide?id=men-tops&modal=false",
+     "confidence": "high"
     }
    ]
   },
@@ -2830,6 +5034,572 @@
    ]
   },
   {
+   "id": "dkny",
+   "brand": "DKNY",
+   "origin": "US",
+   "shops": [
+    "dkny.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        82.5,
+        82.5
+       ],
+       "waist": [
+        63.5,
+        63.5
+       ],
+       "hip": [
+        89,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        85,
+        87.5
+       ],
+       "waist": [
+        66,
+        68.5
+       ],
+       "hip": [
+        91.5,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        90,
+        92.5
+       ],
+       "waist": [
+        71,
+        73.5
+       ],
+       "hip": [
+        96.5,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        95.5,
+        98
+       ],
+       "waist": [
+        76,
+        78.5
+       ],
+       "hip": [
+        101.5,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        101.5,
+        105.5
+       ],
+       "waist": [
+        82.5,
+        86.5
+       ],
+       "hip": [
+        108,
+        112
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        109,
+        113
+       ],
+       "waist": [
+        90,
+        94
+       ],
+       "hip": [
+        115.5,
+        119.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        118,
+        118
+       ],
+       "waist": [
+        99,
+        99
+       ],
+       "hip": [
+        124.5,
+        124.5
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.dkny.com/pages/size-chart-sweaters-and-tops",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "drykorn",
+   "brand": "Drykorn",
+   "origin": "DE",
+   "shops": [
+    "drykorn.com",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        92,
+        92
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        98.5,
+        98.5
+       ],
+       "waist": [
+        90.5,
+        90.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        101.5,
+        101.5
+       ],
+       "waist": [
+        94,
+        94
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        105.5,
+        105.5
+       ],
+       "waist": [
+        98,
+        98
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": [
+        109.5,
+        109.5
+       ],
+       "waist": [
+        102.5,
+        102.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": [
+        114,
+        114
+       ],
+       "waist": [
+        107,
+        107
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": [
+        118,
+        118
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://drykorn.com/de-de/service/groessentabelle/",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "32",
+       "eu": "32",
+       "chest": [
+        78,
+        78
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        108,
+        108
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://drykorn.com/de-de/service/groessentabelle/",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "ellesse",
+   "brand": "Ellesse",
+   "origin": "IT",
+   "shops": [
+    "ellesse.com",
+    "zalando.de",
+    "aboutyou.de",
+    "footshop.eu"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86.5,
+        91.5
+       ],
+       "waist": [
+        71,
+        71
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        96.5
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        102
+       ],
+       "waist": [
+        81,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        102,
+        107
+       ],
+       "waist": [
+        86,
+        86
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        107,
+        112
+       ],
+       "waist": [
+        91.5,
+        91.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        112,
+        117
+       ],
+       "waist": [
+        96.5,
+        96.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.ellesse.com/size-guide.list",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        76,
+        76
+       ],
+       "waist": [
+        61,
+        61
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81,
+        81
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        71,
+        71
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91.5,
+        91.5
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        96.5,
+        96.5
+       ],
+       "waist": [
+        81.5,
+        81.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        101.5,
+        101.5
+       ],
+       "waist": [
+        86.5,
+        86.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.ellesse.com/size-guide.list",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "esprit",
    "brand": "Esprit",
    "origin": "DE",
@@ -2978,6 +5748,289 @@
      ],
      "source": "https://www.intersport.de/esprit-groessentabelle/",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "fredperry",
+   "brand": "Fred Perry",
+   "origin": "GB",
+   "shops": [
+    "fredperry.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81,
+        86
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        89,
+        94
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        97,
+        102
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        104,
+        109
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        112,
+        117
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        119,
+        124
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXXL",
+       "eu": null,
+       "chest": [
+        127,
+        132
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.queens.global/en/size-charts/fred-perry",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        71,
+        71
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        81,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        86,
+        86
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        91,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        96,
+        96
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.queens.global/en/size-charts/fred-perry",
+     "confidence": "medium"
+    },
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "6",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        86,
+        86
+       ],
+       "inseam": null
+      },
+      {
+       "label": "8",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "10",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "12",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        74,
+        74
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "14",
+       "eu": null,
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "16",
+       "eu": null,
+       "chest": [
+        104,
+        104
+       ],
+       "waist": [
+        86,
+        86
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.fredperry.com/us/size-guides/womens",
+     "confidence": "high"
     }
    ]
   },
@@ -4432,6 +7485,84 @@
    ]
   },
   {
+   "id": "hackett",
+   "brand": "Hackett",
+   "origin": "GB",
+   "shops": [
+    "hackett.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        91,
+        94
+       ],
+       "waist": [
+        76,
+        79
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        95,
+        98
+       ],
+       "waist": [
+        80,
+        83
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        99,
+        102
+       ],
+       "waist": [
+        84,
+        87
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": [
+        103,
+        106
+       ],
+       "waist": [
+        88,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.tellar.co.uk/hackett-sizing-guide-how-to-find-your-perfect-fit-and-whats-worth-buying",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
    "id": "hollister",
    "brand": "Hollister",
    "origin": "US",
@@ -4842,6 +7973,125 @@
    ]
   },
   {
+   "id": "jcrew",
+   "brand": "J.Crew",
+   "origin": "US",
+   "shops": [
+    "jcrew.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81.5,
+        86.5
+       ],
+       "waist": [
+        66,
+        71
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        89,
+        94
+       ],
+       "waist": [
+        73.5,
+        78.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        101.5
+       ],
+       "waist": [
+        81.5,
+        86.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        104,
+        109
+       ],
+       "waist": [
+        89,
+        94
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        112,
+        117
+       ],
+       "waist": [
+        96.5,
+        101.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        119.5,
+        124.5
+       ],
+       "waist": [
+        104,
+        109
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXXL",
+       "eu": null,
+       "chest": [
+        127,
+        132
+       ],
+       "waist": [
+        112,
+        114.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.jcrew.com/r/size-charts?N=0%2C0",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
    "id": "jackjones",
    "brand": "Jack & Jones",
    "origin": "DK",
@@ -4925,6 +8175,876 @@
       }
      ],
      "source": "https://www.jackjones.com/de-de/inhalt/grossenfinder",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "jdy",
+   "brand": "JDY",
+   "origin": "DK",
+   "shops": [
+    "aboutyou.de",
+    "zalando.de",
+    "amazon.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        87,
+        87
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        97,
+        97
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        82,
+        82
+       ],
+       "hip": [
+        109,
+        109
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.amazon.de/Jacqueline-Yong-Female-Hemd-JDYTHEIS/dp/B0BS4Q3P4R",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "joop",
+   "brand": "JOOP!",
+   "origin": "DE",
+   "shops": [
+    "joop.com",
+    "zalando.de",
+    "breuninger.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": "32",
+       "chest": [
+        78,
+        81
+       ],
+       "waist": [
+        59,
+        62
+       ],
+       "hip": [
+        85,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": "34",
+       "chest": [
+        82,
+        85
+       ],
+       "waist": [
+        63,
+        66
+       ],
+       "hip": [
+        89,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": [
+        86,
+        89
+       ],
+       "waist": [
+        67,
+        70
+       ],
+       "hip": [
+        93,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "38",
+       "chest": [
+        90,
+        93
+       ],
+       "waist": [
+        71,
+        74
+       ],
+       "hip": [
+        97,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "40",
+       "chest": [
+        94,
+        97
+       ],
+       "waist": [
+        75,
+        78
+       ],
+       "hip": [
+        101,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "42",
+       "chest": [
+        98,
+        101
+       ],
+       "waist": [
+        79,
+        83
+       ],
+       "hip": [
+        105,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "44",
+       "chest": [
+        102,
+        105
+       ],
+       "waist": [
+        84,
+        88
+       ],
+       "hip": [
+        109,
+        112
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://joop.com/de/de/sizetablesummary",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W25 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        73.5,
+        76
+       ],
+       "hip": [
+        87.5,
+        90
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W26 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        76.5,
+        78.5
+       ],
+       "hip": [
+        90.5,
+        92.5
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W27 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        79,
+        81
+       ],
+       "hip": [
+        93,
+        95
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W28 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        81.5,
+        83.5
+       ],
+       "hip": [
+        95.5,
+        97.5
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W29 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        84,
+        86
+       ],
+       "hip": [
+        98,
+        100
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W30 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        87,
+        88.5
+       ],
+       "hip": [
+        100.5,
+        102.5
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W31 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        89,
+        91
+       ],
+       "hip": [
+        103,
+        105
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W32 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        91.5,
+        94
+       ],
+       "hip": [
+        105.5,
+        108
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W33 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        94.5,
+        96
+       ],
+       "hip": [
+        108.5,
+        110
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W34 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        96.5,
+        98.5
+       ],
+       "hip": [
+        110.5,
+        112.5
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W35 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        99,
+        101.5
+       ],
+       "hip": [
+        113,
+        115
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      },
+      {
+       "label": "W36 L32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        102,
+        104
+       ],
+       "hip": [
+        116,
+        118
+       ],
+       "inseam": [
+        76,
+        80
+       ]
+      }
+     ],
+     "source": "https://joop.com/de/de/sizetablesummary",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "44",
+       "chest": [
+        91,
+        94
+       ],
+       "waist": [
+        77,
+        80
+       ],
+       "hip": [
+        91,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "46",
+       "chest": [
+        94,
+        97
+       ],
+       "waist": [
+        80,
+        83
+       ],
+       "hip": [
+        94,
+        97
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "48",
+       "chest": [
+        97,
+        100
+       ],
+       "waist": [
+        83,
+        86
+       ],
+       "hip": [
+        97,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "50",
+       "chest": [
+        100,
+        104
+       ],
+       "waist": [
+        86,
+        90
+       ],
+       "hip": [
+        100,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "52",
+       "chest": [
+        104,
+        108
+       ],
+       "waist": [
+        90,
+        94
+       ],
+       "hip": [
+        104,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "54",
+       "chest": [
+        108,
+        113
+       ],
+       "waist": [
+        94,
+        99
+       ],
+       "hip": [
+        108,
+        113
+       ],
+       "inseam": null
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": [
+        113,
+        118
+       ],
+       "waist": [
+        99,
+        104
+       ],
+       "hip": [
+        113,
+        118
+       ],
+       "inseam": null
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": [
+        118,
+        123
+       ],
+       "waist": [
+        104,
+        109
+       ],
+       "hip": [
+        118,
+        123
+       ],
+       "inseam": null
+      },
+      {
+       "label": "60",
+       "eu": "60",
+       "chest": [
+        123,
+        128
+       ],
+       "waist": [
+        109,
+        114
+       ],
+       "hip": [
+        123,
+        128
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://joop.com/de/de/sizetablesummary",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        77,
+        80
+       ],
+       "hip": [
+        91,
+        94
+       ],
+       "inseam": [
+        80,
+        80
+       ]
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        80,
+        83
+       ],
+       "hip": [
+        94,
+        97
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        83,
+        86
+       ],
+       "hip": [
+        97,
+        100
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        86,
+        90
+       ],
+       "hip": [
+        100,
+        104
+       ],
+       "inseam": [
+        83,
+        83
+       ]
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        90,
+        94
+       ],
+       "hip": [
+        104,
+        108
+       ],
+       "inseam": [
+        84,
+        84
+       ]
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        94,
+        99
+       ],
+       "hip": [
+        108,
+        113
+       ],
+       "inseam": [
+        85,
+        85
+       ]
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        99,
+        104
+       ],
+       "hip": [
+        113,
+        118
+       ],
+       "inseam": [
+        86,
+        86
+       ]
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        104,
+        109
+       ],
+       "hip": [
+        118,
+        123
+       ],
+       "inseam": [
+        87,
+        87
+       ]
+      },
+      {
+       "label": "60",
+       "eu": "60",
+       "chest": null,
+       "waist": [
+        109,
+        114
+       ],
+       "hip": [
+        123,
+        128
+       ],
+       "inseam": [
+        88,
+        88
+       ]
+      }
+     ],
+     "source": "https://joop.com/de/de/sizetablesummary",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W30 L30",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        79.5,
+        79.5
+       ],
+       "hip": null,
+       "inseam": [
+        76.5,
+        76.5
+       ]
+      },
+      {
+       "label": "W32 L32",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        86.5,
+        86.5
+       ],
+       "hip": null,
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "W33 L32",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        89,
+        89
+       ],
+       "hip": null,
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "W34 L32",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        91.5,
+        91.5
+       ],
+       "hip": null,
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "W36 L34",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        96.5,
+        96.5
+       ],
+       "hip": null,
+       "inseam": [
+        86.5,
+        86.5
+       ]
+      },
+      {
+       "label": "W38 L34",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        102.5,
+        102.5
+       ],
+       "hip": null,
+       "inseam": [
+        86.5,
+        86.5
+       ]
+      },
+      {
+       "label": "W40 L34",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        112.5,
+        112.5
+       ],
+       "hip": null,
+       "inseam": [
+        86.5,
+        86.5
+       ]
+      },
+      {
+       "label": "W42 L36",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        117.5,
+        117.5
+       ],
+       "hip": null,
+       "inseam": [
+        91.5,
+        91.5
+       ]
+      }
+     ],
+     "source": "https://joop.com/de/de/sizetablesummary",
      "confidence": "high"
     }
    ]
@@ -6466,6 +10586,724 @@
    ]
   },
   {
+   "id": "liujo",
+   "brand": "Liu Jo",
+   "origin": "IT",
+   "shops": [
+    "liujo.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "dresses",
+     "rows": [
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        86,
+        86
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.liujo.com/int/size-guide?aid=size-guide__woman__dresses",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.liujo.com/int/size-guide?aid=size-guide__woman__t-shirt-and-tops",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "38",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        84,
+        84
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        62.5,
+        65
+       ],
+       "hip": [
+        86.5,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        67.5,
+        70
+       ],
+       "hip": [
+        91.5,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        72.5,
+        75
+       ],
+       "hip": [
+        96.5,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        77.5,
+        80
+       ],
+       "hip": [
+        101.5,
+        104
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.liujo.com/int/size-guide?aid=size-guide__woman__trousers",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "lululemon",
+   "brand": "Lululemon",
+   "origin": "CA",
+   "shops": [
+    "eu.lululemon.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "2",
+       "eu": null,
+       "chest": [
+        76,
+        76
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": null,
+       "chest": [
+        81,
+        81
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "6",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "8",
+       "eu": null,
+       "chest": [
+        91,
+        91
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "10",
+       "eu": null,
+       "chest": [
+        96,
+        96
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.eu.lululemon.com/en-pl/content/global-size-guide/footer-size-guide.html",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "2",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        57,
+        57
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        62,
+        62
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "6",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        67,
+        67
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "8",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        72,
+        72
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "10",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        77,
+        77
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.eu.lululemon.com/en-pl/content/global-size-guide/footer-size-guide.html",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        89,
+        89
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        99,
+        99
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        104,
+        107
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        109,
+        114
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        117,
+        122
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.lululemon.me/en-sa/size-guide-men",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        71,
+        71
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        81,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        89,
+        89
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        96.5,
+        96.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        104,
+        104
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.lululemon.me/en-sa/size-guide-men",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "machka",
+   "brand": "Machka",
+   "origin": "TR",
+   "shops": [
+    "machka.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        74,
+        74
+       ],
+       "hip": [
+        102,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        106,
+        106
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        82,
+        82
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.machka.com.tr/beden-kilavuzu",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "maje",
+   "brand": "Maje",
+   "origin": "FR",
+   "shops": [
+    "maje.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "0",
+       "eu": "34",
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "1",
+       "eu": "36",
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "2",
+       "eu": "38",
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "3",
+       "eu": "40",
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": "42",
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        82,
+        82
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://global.maje.com/en/size-guide-for-clothes/sizeGuide_Clothes.html",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
    "id": "mango",
    "brand": "Mango",
    "origin": "ES",
@@ -6682,6 +11520,114 @@
    ]
   },
   {
+   "id": "marccain",
+   "brand": "Marc Cain",
+   "origin": "DE",
+   "shops": [
+    "marc-cain.com",
+    "zalando.de",
+    "mode-shop.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "N1",
+       "eu": "34",
+       "chest": [
+        80,
+        83
+       ],
+       "waist": [
+        62,
+        65
+       ],
+       "hip": [
+        86,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "N2",
+       "eu": "36",
+       "chest": [
+        84,
+        87
+       ],
+       "waist": [
+        66,
+        69
+       ],
+       "hip": [
+        90,
+        93
+       ],
+       "inseam": null
+      },
+      {
+       "label": "N3",
+       "eu": "38",
+       "chest": [
+        88,
+        91
+       ],
+       "waist": [
+        70,
+        73
+       ],
+       "hip": [
+        94,
+        97
+       ],
+       "inseam": null
+      },
+      {
+       "label": "N4",
+       "eu": "40",
+       "chest": [
+        92,
+        95
+       ],
+       "waist": [
+        74,
+        77
+       ],
+       "hip": [
+        98,
+        101
+       ],
+       "inseam": null
+      },
+      {
+       "label": "N5",
+       "eu": "42",
+       "chest": [
+        96,
+        99
+       ],
+       "waist": [
+        78,
+        81
+       ],
+       "hip": [
+        102,
+        105
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mode-shop.de/marc-cain-langarmbluse-sports-bananarama-premium-damenmode-aus-viskosecrepe/",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "marcopolo",
    "brand": "Marc O'Polo",
    "origin": "SE",
@@ -6823,6 +11769,328 @@
       }
      ],
      "source": "https://www.marc-o-polo.com/de-ch/faq",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "marella",
+   "brand": "Marella",
+   "origin": "IT",
+   "shops": [
+    "marella.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        63,
+        65
+       ],
+       "hip": [
+        88,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        66,
+        67
+       ],
+       "hip": [
+        91,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S-M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        68,
+        69
+       ],
+       "hip": [
+        93,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        70,
+        73
+       ],
+       "hip": [
+        95,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M-L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        74,
+        76
+       ],
+       "hip": [
+        99,
+        101
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        77,
+        80
+       ],
+       "hip": [
+        102,
+        105
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L-XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        81,
+        83
+       ],
+       "hip": [
+        106,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        84,
+        87
+       ],
+       "hip": [
+        109,
+        112
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        88,
+        92
+       ],
+       "hip": [
+        113,
+        117
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://cn.marella.com/info/need-help/size-guide",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "marksspencer",
+   "brand": "Marks & Spencer",
+   "origin": "GB",
+   "shops": [
+    "marksandspencer.com",
+    "marksandspencer.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "8",
+       "eu": null,
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        65,
+        65
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "10",
+       "eu": null,
+       "chest": [
+        87,
+        87
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        95,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "12",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        75,
+        75
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "14",
+       "eu": null,
+       "chest": [
+        97,
+        97
+       ],
+       "waist": [
+        80.5,
+        80.5
+       ],
+       "hip": [
+        105,
+        105
+       ],
+       "inseam": null
+      },
+      {
+       "label": "16",
+       "eu": null,
+       "chest": [
+        102.5,
+        102.5
+       ],
+       "waist": [
+        86,
+        86
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      },
+      {
+       "label": "18",
+       "eu": null,
+       "chest": [
+        108,
+        108
+       ],
+       "waist": [
+        92,
+        92
+       ],
+       "hip": [
+        115,
+        115
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.davidjones.com/?catid=970941",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        91
+       ],
+       "waist": [
+        76,
+        82
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96,
+        102
+       ],
+       "waist": [
+        84,
+        89
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        107,
+        112
+       ],
+       "waist": [
+        92,
+        97
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.marksandspencer.com/us/sizeguides/sizeguidemens/sizeguidemens-general.html",
      "confidence": "medium"
     }
    ]
@@ -7177,6 +12445,520 @@
      ],
      "source": "https://www.scheels.com/size-chart/mavi-mens-jeans-size-chart/",
      "confidence": "medium"
+    },
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        76,
+        76
+       ],
+       "waist": [
+        58,
+        58
+       ],
+       "hip": [
+        84,
+        84
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        108,
+        108
+       ],
+       "waist": [
+        90,
+        90
+       ],
+       "hip": [
+        116,
+        116
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mavi.com/beden-tablosu",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        76,
+        76
+       ],
+       "waist": [
+        58,
+        58
+       ],
+       "hip": [
+        84,
+        84
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        108,
+        108
+       ],
+       "waist": [
+        90,
+        90
+       ],
+       "hip": [
+        116,
+        116
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mavi.com/beden-tablosu",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W22",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        52,
+        54
+       ],
+       "hip": [
+        81,
+        83
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W23",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        54,
+        56
+       ],
+       "hip": [
+        83,
+        85
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W24",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        57,
+        59
+       ],
+       "hip": [
+        85,
+        87
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W25",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        60,
+        62
+       ],
+       "hip": [
+        88,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W26",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        62,
+        64
+       ],
+       "hip": [
+        90,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W27",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        65,
+        67
+       ],
+       "hip": [
+        92,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W28",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        67,
+        69
+       ],
+       "hip": [
+        96,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W29",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        70,
+        72
+       ],
+       "hip": [
+        98,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W30",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        72,
+        74
+       ],
+       "hip": [
+        101,
+        103
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W31",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        75,
+        77
+       ],
+       "hip": [
+        103,
+        105
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        77,
+        79
+       ],
+       "hip": [
+        106,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W33",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        80,
+        82
+       ],
+       "hip": [
+        108,
+        110
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W34",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        83,
+        85
+       ],
+       "hip": [
+        111,
+        113
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W35",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        86,
+        88
+       ],
+       "hip": [
+        113,
+        115
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W36",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        88,
+        88
+       ],
+       "hip": [
+        117,
+        117
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W38",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        93,
+        93
+       ],
+       "hip": [
+        122,
+        122
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W40",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        97,
+        97
+       ],
+       "hip": [
+        127,
+        127
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W42",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        102,
+        102
+       ],
+       "hip": [
+        132,
+        132
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mavi.com/beden-tablosu",
+     "confidence": "high"
     }
    ]
   },
@@ -7351,6 +13133,160 @@
    ]
   },
   {
+   "id": "moncler",
+   "brand": "Moncler",
+   "origin": "IT",
+   "shops": [
+    "moncler.com",
+    "mytheresa.com"
+   ],
+   "runs": "small",
+   "fit_de": "Fällt laut Quellen eher klein aus.",
+   "fit_en": "Sources say it runs small.",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "0",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        67,
+        67
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "1",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        71,
+        71
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "2",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        75,
+        75
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "3",
+       "eu": null,
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        79,
+        79
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.moncler.com/en-gb/women/outerwear/short-down-jackets/moncler-maya-hooded-short-down-jacket-black-L20931A0016254A81999.html",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "1",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "2",
+       "eu": null,
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3",
+       "eu": null,
+       "chest": [
+        100,
+        100
+       ],
+       "waist": [
+        88,
+        88
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": null,
+       "chest": [
+        106,
+        106
+       ],
+       "waist": [
+        94,
+        94
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://mayfeyr.com/en-us/pages/moncler-size-charts",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "monki",
    "brand": "Monki",
    "origin": "SE",
@@ -7454,6 +13390,525 @@
      ],
      "source": "https://www.looksize.com/brand-size-chart/monki",
      "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "moreandmore",
+   "brand": "More & More",
+   "origin": "DE",
+   "shops": [
+    "more-and-more.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        80,
+        83
+       ],
+       "waist": [
+        66,
+        68
+       ],
+       "hip": [
+        90,
+        93
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        84,
+        87
+       ],
+       "waist": [
+        69,
+        71
+       ],
+       "hip": [
+        94,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        88,
+        91
+       ],
+       "waist": [
+        72,
+        75
+       ],
+       "hip": [
+        97,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        92,
+        95
+       ],
+       "waist": [
+        76,
+        79
+       ],
+       "hip": [
+        100,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        96,
+        99
+       ],
+       "waist": [
+        80,
+        83
+       ],
+       "hip": [
+        103,
+        106
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        100,
+        103
+       ],
+       "waist": [
+        84,
+        88
+       ],
+       "hip": [
+        107,
+        110
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://shop.calliste.lu/de/page/501-groessentabelle-more-more",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "mustang",
+   "brand": "Mustang",
+   "origin": "DE",
+   "shops": [
+    "mustang.de",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W28",
+       "eu": null,
+       "chest": null,
+       "waist": null,
+       "hip": [
+        87,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W30",
+       "eu": null,
+       "chest": null,
+       "waist": null,
+       "hip": [
+        93,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W32",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        81,
+        83
+       ],
+       "hip": [
+        98,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W34",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        87,
+        88
+       ],
+       "hip": [
+        104,
+        105
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mustang.de/groessentabelle",
+     "confidence": "high"
+    },
+    {
+     "gender": "women",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W28",
+       "eu": null,
+       "chest": null,
+       "waist": null,
+       "hip": [
+        94,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W30",
+       "eu": null,
+       "chest": null,
+       "waist": null,
+       "hip": [
+        100,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W32",
+       "eu": null,
+       "chest": null,
+       "waist": null,
+       "hip": [
+        106,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W40",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        99,
+        103
+       ],
+       "hip": [
+        120,
+        124
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.mustang.de/groessentabelle",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "network",
+   "brand": "Network",
+   "origin": "TR",
+   "shops": [
+    "network.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "34",
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "38",
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "40",
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "42",
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "44",
+       "chest": [
+        106,
+        106
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        108,
+        108
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.network.com.tr/antrasit-melanj-pileli-pantolon-p-223480",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        102,
+        102
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        88,
+        88
+       ],
+       "hip": [
+        108,
+        108
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        92,
+        92
+       ],
+       "hip": [
+        112,
+        112
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        96,
+        96
+       ],
+       "hip": [
+        116,
+        116
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        100,
+        100
+       ],
+       "hip": [
+        120,
+        120
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        104,
+        104
+       ],
+       "hip": [
+        124,
+        124
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        108,
+        108
+       ],
+       "hip": [
+        128,
+        128
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      }
+     ],
+     "source": "https://www.network.com.tr/siyah-diyagonal-pantolon-p-217710",
+     "confidence": "high"
     }
    ]
   },
@@ -7690,6 +14145,95 @@
      ],
      "source": "https://www.newbalance.de/de/sizechart-apparel.html",
      "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "brand": "Next",
+   "origin": "GB",
+   "shops": [
+    "next.de",
+    "next.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        96.5
+       ],
+       "waist": [
+        76,
+        81.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        99,
+        104
+       ],
+       "waist": [
+        84,
+        89
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        106.5,
+        112
+       ],
+       "waist": [
+        91.5,
+        96.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        114.5,
+        119.5
+       ],
+       "waist": [
+        99,
+        104
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        122,
+        127
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.next.us/en/sizeguides",
+     "confidence": "medium"
     }
    ]
   },
@@ -8023,6 +14567,115 @@
    ]
   },
   {
+   "id": "noisymay",
+   "brand": "Noisy May",
+   "origin": "DK",
+   "shops": [
+    "noisymay.com",
+    "zalando.de",
+    "aboutyou.de",
+    "trendyol.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        105,
+        105
+       ],
+       "waist": [
+        85,
+        85
+       ],
+       "hip": [
+        111,
+        111
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.noisymay.com/de-de/nmkettie-wide-fit-jeans-27034351_MediumBlueDenim.html",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
    "id": "object",
    "brand": "Object",
    "origin": "DK",
@@ -8127,6 +14780,266 @@
      ],
      "source": "https://www.mcelhinneys.com/pages/object-sizing-guide",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "oldnavy",
+   "brand": "Old Navy",
+   "origin": "US",
+   "shops": [
+    "oldnavy.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        78.5,
+        84
+       ],
+       "waist": [
+        58.5,
+        63.5
+       ],
+       "hip": [
+        86.5,
+        91.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86.5,
+        89
+       ],
+       "waist": [
+        66,
+        68.5
+       ],
+       "hip": [
+        94,
+        96.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91.5,
+        94
+       ],
+       "waist": [
+        71,
+        73.5
+       ],
+       "hip": [
+        99,
+        101.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        98,
+        103
+       ],
+       "waist": [
+        77.5,
+        82.5
+       ],
+       "hip": [
+        105.5,
+        110.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        108,
+        114.5
+       ],
+       "waist": [
+        87.5,
+        94
+       ],
+       "hip": [
+        115.5,
+        122
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        120.5,
+        120.5
+       ],
+       "waist": [
+        100.5,
+        100.5
+       ],
+       "hip": [
+        128.5,
+        128.5
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://tryshop.app/size-guide/old-navy",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        91.5,
+        94
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        96.5,
+        99
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        101.5,
+        106.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        112,
+        117
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        122,
+        127
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        129.5,
+        134.5
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://clothessizehub.com/brand/old-navy",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        76,
+        78.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        81.5,
+        86.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        91.5,
+        96.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        101.5,
+        106.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        112,
+        117
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://sizechart.net/what-is-the-size-chart-at-old-navy/",
+     "confidence": "low"
     }
    ]
   },
@@ -8423,6 +15336,350 @@
       }
      ],
      "source": "https://www.amazon.de/ORSAY-Hellvioletter-Damen-Pullover-Damen-Oberteile-Oberbekleidung/dp/B0CLGTNPRT",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "patagonia",
+   "brand": "Patagonia",
+   "origin": "US",
+   "shops": [
+    "eu.patagonia.com",
+    "bergfreunde.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": [
+        81,
+        81
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        99,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        112,
+        112
+       ],
+       "waist": [
+        91,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        119,
+        119
+       ],
+       "waist": [
+        99,
+        99
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        127,
+        127
+       ],
+       "waist": [
+        107,
+        107
+       ],
+       "hip": [
+        124,
+        124
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXXL",
+       "eu": null,
+       "chest": [
+        142,
+        142
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://eu.patagonia.com/be/en/guides/size-fit/mens/",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "patriziapepe",
+   "brand": "Patrizia Pepe",
+   "origin": "IT",
+   "shops": [
+    "patriziapepe.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        74,
+        74
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        84,
+        84
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        78,
+        78
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.patriziapepe.com/ee/en/size-guide.html",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "paulsmith",
+   "brand": "Paul Smith",
+   "origin": "GB",
+   "shops": [
+    "paulsmith.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86,
+        91
+       ],
+       "waist": [
+        71,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91,
+        96
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96,
+        101
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        101,
+        106
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        106,
+        111
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        111,
+        116
+       ],
+       "waist": [
+        96,
+        101
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://instinct-premium.com/en/blogs/instinct-premium/%F0%9F%93%8F-guide-des-tailles-paul-smith-homme-et-femme",
      "confidence": "low"
     }
    ]
@@ -8874,6 +16131,305 @@
      ],
      "source": "https://www.mcelhinneys.com/pages/pieces-sizing-guide",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "pierrecardintr",
+   "brand": "Pierre Cardin Türkiye",
+   "origin": "TR",
+   "shops": [
+    "pierrecardin.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "2XS",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        62,
+        62
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        83,
+        83
+       ],
+       "waist": [
+        65,
+        65
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        74,
+        74
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        99,
+        99
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "2XL",
+       "eu": null,
+       "chest": [
+        104,
+        104
+       ],
+       "waist": [
+        83,
+        83
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "5XL",
+       "eu": null,
+       "chest": [
+        119,
+        119
+       ],
+       "waist": [
+        98,
+        98
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.pierrecardin.com.tr/beden-olcum-tablosu/",
+     "confidence": "medium"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        81,
+        81
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        85,
+        85
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": [
+        81.5,
+        81.5
+       ]
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        89,
+        89
+       ],
+       "hip": [
+        102,
+        102
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        93,
+        93
+       ],
+       "hip": [
+        106,
+        106
+       ],
+       "inseam": [
+        82.5,
+        82.5
+       ]
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        98,
+        98
+       ],
+       "hip": [
+        111,
+        111
+       ],
+       "inseam": [
+        83,
+        83
+       ]
+      }
+     ],
+     "source": "https://www.pierrecardin.com.tr/50218715-vr046/",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "pinko",
+   "brand": "Pinko",
+   "origin": "IT",
+   "shops": [
+    "pinko.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        84,
+        88
+       ],
+       "waist": [
+        66,
+        70
+       ],
+       "hip": [
+        92,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        88,
+        92
+       ],
+       "waist": [
+        70,
+        74
+       ],
+       "hip": [
+        96,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": null,
+       "chest": [
+        92,
+        96
+       ],
+       "waist": [
+        74,
+        78
+       ],
+       "hip": [
+        100,
+        104
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.pinko.com/en-us/wide-leg-jeans-with-front-crease-104600A2DYPJU.html",
+     "confidence": "high"
     }
    ]
   },
@@ -9816,6 +17372,154 @@
    ]
   },
   {
+   "id": "replay",
+   "brand": "Replay",
+   "origin": "IT",
+   "shops": [
+    "replayjeans.com",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "W28",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        75.5,
+        75.5
+       ],
+       "hip": [
+        90.5,
+        90.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W29",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        78,
+        78
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "W30",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        80.5,
+        80.5
+       ],
+       "hip": [
+        95.5,
+        95.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W31",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        83,
+        83
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "W32",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        85.5,
+        85.5
+       ],
+       "hip": [
+        100.5,
+        100.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W33",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        88,
+        88
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "W34",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        90.5,
+        90.5
+       ],
+       "hip": [
+        105.5,
+        105.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "W36",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        95.5,
+        95.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "W38",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        100.5,
+        100.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "W40",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        105.5,
+        105.5
+       ],
+       "hip": [
+        120.5,
+        120.5
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.hurleys.co.uk/replay-size-guide",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "reserved",
    "brand": "Reserved",
    "origin": "PL",
@@ -10090,6 +17794,232 @@
       }
      ],
      "source": "https://www.reserved.com/lu/en/size-guide",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "riverisland",
+   "brand": "River Island",
+   "origin": "GB",
+   "shops": [
+    "riverisland.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        80,
+        85
+       ],
+       "waist": [
+        61,
+        66
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        91
+       ],
+       "waist": [
+        67,
+        72
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        92,
+        97
+       ],
+       "waist": [
+        73,
+        78
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        98,
+        105
+       ],
+       "waist": [
+        79,
+        86
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        106,
+        113
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.riverisland.com/how-can-we-help/size-guides/womens",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        73,
+        79
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81,
+        87
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        89,
+        94
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96,
+        102
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        104,
+        109
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        113,
+        117
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.riverisland.com/how-can-we-help/size-guides/mens",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        69,
+        74
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        76,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        84,
+        89
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        91,
+        96
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": null,
+       "waist": [
+        99,
+        104
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.riverisland.com/how-can-we-help/size-guides/mens",
      "confidence": "medium"
     }
    ]
@@ -10386,6 +18316,154 @@
    ]
   },
   {
+   "id": "sandro",
+   "brand": "Sandro",
+   "origin": "FR",
+   "shops": [
+    "sandro-paris.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "34",
+       "eu": null,
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        92,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        96,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://global.sandro-paris.com/en/size-guide/size-guide.html",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        92,
+        96
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        96,
+        100
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        100,
+        104
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://global.sandro-paris.com/en/size-guide/size-guide.html",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
    "id": "scotchsoda",
    "brand": "Scotch & Soda",
    "origin": "NL",
@@ -10567,6 +18645,85 @@
      ],
      "source": "https://www.scotchandsoda.com/pages/size-chart-men",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "seidensticker",
+   "brand": "Seidensticker",
+   "origin": "DE",
+   "shops": [
+    "seidensticker.com",
+    "zalando.de",
+    "hemden.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "37/38",
+       "eu": null,
+       "chest": [
+        92,
+        96
+       ],
+       "waist": [
+        80,
+        84
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "39/40",
+       "eu": null,
+       "chest": [
+        98,
+        102
+       ],
+       "waist": [
+        86,
+        90
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "41/42",
+       "eu": null,
+       "chest": [
+        104,
+        108
+       ],
+       "waist": [
+        92,
+        96
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "43/44",
+       "eu": null,
+       "chest": [
+        110,
+        114
+       ],
+       "waist": [
+        98,
+        102
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.fashion-stoff.de/seidensticker-businesshemd-shaped-shaped-kurzarm-kentkragen-druck/",
+     "confidence": "low"
     }
    ]
   },
@@ -10754,6 +18911,236 @@
       }
      ],
      "source": "https://www.mcelhinneys.com/pages/selected-homme-size-guide",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "setre",
+   "brand": "Setre",
+   "origin": "TR",
+   "shops": [
+    "setre.com"
+   ],
+   "runs": "true",
+   "fit_de": "Zwischen zwei Größen laut Marke die größere wählen.",
+   "fit_en": "Between two sizes, the brand advises taking the larger one.",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        84,
+        86
+       ],
+       "waist": [
+        66,
+        68
+       ],
+       "hip": [
+        90,
+        92
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        88,
+        90
+       ],
+       "waist": [
+        70,
+        72
+       ],
+       "hip": [
+        94,
+        96
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        92,
+        94
+       ],
+       "waist": [
+        74,
+        76
+       ],
+       "hip": [
+        98,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        96,
+        98
+       ],
+       "waist": [
+        78,
+        80
+       ],
+       "hip": [
+        102,
+        104
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        100,
+        102
+       ],
+       "waist": [
+        82,
+        84
+       ],
+       "hip": [
+        106,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        104,
+        106
+       ],
+       "waist": [
+        86,
+        88
+       ],
+       "hip": [
+        110,
+        112
+       ],
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        108,
+        110
+       ],
+       "waist": [
+        90,
+        92
+       ],
+       "hip": [
+        114,
+        116
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.setre.com/blog/icerik/abiye-bedeni-nasil-olculur",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "shein",
+   "brand": "Shein",
+   "origin": "CN",
+   "shops": [
+    "shein.com",
+    "tr.shein.com"
+   ],
+   "runs": "small",
+   "fit_de": "Fällt oft klein aus; im Zweifel eine Größe größer.",
+   "fit_en": "Often runs small; size up when in doubt.",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        82,
+        86
+       ],
+       "waist": [
+        62,
+        66
+       ],
+       "hip": [
+        87,
+        91
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        90
+       ],
+       "waist": [
+        66,
+        70
+       ],
+       "hip": [
+        91,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        94
+       ],
+       "waist": [
+        70,
+        74
+       ],
+       "hip": [
+        95,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        100,
+        106
+       ],
+       "waist": [
+        80,
+        86
+       ],
+       "hip": [
+        105,
+        111
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.quicksize.fr/en/marques/shein/",
      "confidence": "low"
     }
    ]
@@ -11400,6 +19787,194 @@
    ]
   },
   {
+   "id": "tedbaker",
+   "brand": "Ted Baker",
+   "origin": "GB",
+   "shops": [
+    "tedbaker.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "0",
+       "eu": null,
+       "chest": [
+        79,
+        79
+       ],
+       "waist": [
+        63.5,
+        63.5
+       ],
+       "hip": [
+        88,
+        88
+       ],
+       "inseam": null
+      },
+      {
+       "label": "1",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        66,
+        66
+       ],
+       "hip": [
+        93,
+        93
+       ],
+       "inseam": null
+      },
+      {
+       "label": "2",
+       "eu": null,
+       "chest": [
+        89,
+        89
+       ],
+       "waist": [
+        71,
+        71
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "3",
+       "eu": null,
+       "chest": [
+        94,
+        94
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": [
+        103,
+        103
+       ],
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": null,
+       "chest": [
+        99,
+        99
+       ],
+       "waist": [
+        81.5,
+        81.5
+       ],
+       "hip": [
+        108,
+        108
+       ],
+       "inseam": null
+      },
+      {
+       "label": "5",
+       "eu": null,
+       "chest": [
+        104,
+        104
+       ],
+       "waist": [
+        86.5,
+        86.5
+       ],
+       "hip": [
+        113,
+        113
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.tedbaker.com/row/info/size-and-fit-guide",
+     "confidence": "high"
+    },
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "2",
+       "eu": null,
+       "chest": [
+        91.5,
+        91.5
+       ],
+       "waist": [
+        76,
+        76
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3",
+       "eu": null,
+       "chest": [
+        96.5,
+        96.5
+       ],
+       "waist": [
+        81,
+        81
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4",
+       "eu": null,
+       "chest": [
+        101.5,
+        101.5
+       ],
+       "waist": [
+        86.5,
+        86.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "5",
+       "eu": null,
+       "chest": [
+        106.5,
+        106.5
+       ],
+       "waist": [
+        91.5,
+        91.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.tedbaker.com/ca/m-clothing-sizeguide",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
    "id": "thenorthface",
    "brand": "The North Face",
    "origin": "US",
@@ -11969,6 +20544,203 @@
      ],
      "source": "https://de.tommy.com/groessen-guide-damen",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "topshop",
+   "brand": "Topshop",
+   "origin": "GB",
+   "shops": [
+    "topshop.com",
+    "asos.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "UK 6",
+       "eu": null,
+       "chest": [
+        80.5,
+        80.5
+       ],
+       "waist": [
+        62.5,
+        62.5
+       ],
+       "hip": [
+        87.5,
+        87.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 8",
+       "eu": null,
+       "chest": [
+        83,
+        83
+       ],
+       "waist": [
+        65,
+        65
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 10",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        70,
+        70
+       ],
+       "hip": [
+        95,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 12",
+       "eu": null,
+       "chest": [
+        93,
+        93
+       ],
+       "waist": [
+        75,
+        75
+       ],
+       "hip": [
+        100,
+        100
+       ],
+       "inseam": null
+      },
+      {
+       "label": "UK 14",
+       "eu": null,
+       "chest": [
+        98,
+        98
+       ],
+       "waist": [
+        80,
+        80
+       ],
+       "hip": [
+        105,
+        105
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://eu.topshop.com/products/topshop-v-neck-structured-waist-top-in-plum",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "twinset",
+   "brand": "Twinset",
+   "origin": "IT",
+   "shops": [
+    "twinset.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "Im Zweifel eine Größe größer wählen.",
+   "fit_en": "If in doubt, choose a larger size.",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "38",
+       "eu": null,
+       "chest": [
+        80,
+        80
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        87,
+        87
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": null,
+       "chest": [
+        84,
+        84
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        91,
+        91
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": null,
+       "chest": [
+        88,
+        88
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        95,
+        95
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": null,
+       "chest": [
+        92,
+        92
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        99,
+        99
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.vittoriocitro.it/products/twinset-giacca-donna-con-cotone-e-pelliccia-sintetica",
+     "confidence": "low"
     }
    ]
   },
@@ -13012,6 +21784,204 @@
    ]
   },
   {
+   "id": "urbanoutfitters",
+   "brand": "Urban Outfitters",
+   "origin": "US",
+   "shops": [
+    "urbanoutfitters.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        81,
+        81
+       ],
+       "waist": [
+        61,
+        64
+       ],
+       "hip": [
+        86,
+        89
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        66,
+        69
+       ],
+       "hip": [
+        91,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        91,
+        91
+       ],
+       "waist": [
+        71,
+        74
+       ],
+       "hip": [
+        97,
+        99
+       ],
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        97,
+        102
+       ],
+       "waist": [
+        76,
+        84
+       ],
+       "hip": [
+        102,
+        109
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        107,
+        107
+       ],
+       "waist": [
+        86,
+        86
+       ],
+       "hip": [
+        112,
+        112
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.sizedepo.com/sc/sizechart/urban-outfitters-women-287",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        86.5,
+        91.5
+       ],
+       "waist": [
+        70,
+        75
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91.5,
+        96.5
+       ],
+       "waist": [
+        75,
+        80
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        101.5
+       ],
+       "waist": [
+        80,
+        85
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        101.5,
+        109
+       ],
+       "waist": [
+        85,
+        92.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        109,
+        117
+       ],
+       "waist": [
+        92.5,
+        100.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        117,
+        124.5
+       ],
+       "waist": [
+        100.5,
+        108
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.magicofclothes.com/urban-outfitters-run-small/",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
    "id": "vakko",
    "brand": "Vakko",
    "origin": "TR",
@@ -13152,6 +22122,101 @@
    ]
   },
   {
+   "id": "vans",
+   "brand": "Vans",
+   "origin": "US",
+   "shops": [
+    "vans.de",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86.5,
+        91.5
+       ],
+       "waist": [
+        71,
+        73.5
+       ],
+       "hip": [
+        91.5,
+        92.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        96.5,
+        101.5
+       ],
+       "waist": [
+        76,
+        81.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        106.5,
+        112
+       ],
+       "waist": [
+        86.5,
+        91.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": null,
+       "chest": [
+        117,
+        122
+       ],
+       "waist": [
+        96.5,
+        101.5
+       ],
+       "hip": [
+        114.5,
+        119.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": null,
+       "chest": [
+        127,
+        127
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.hibbett.com/size-charts/VANS-TOPS.html",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
    "id": "veromoda",
    "brand": "Vero Moda",
    "origin": "DK",
@@ -13254,6 +22319,170 @@
       }
      ],
      "source": "https://veromoda.com.au/pages/sizeguide",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "vila",
+   "brand": "VILA",
+   "origin": "DK",
+   "shops": [
+    "vila.com",
+    "zalando.de",
+    "aboutyou.de",
+    "trendyol.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "XXS",
+       "eu": null,
+       "chest": [
+        78,
+        78
+       ],
+       "waist": [
+        60,
+        60
+       ],
+       "hip": [
+        86,
+        86
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "XS",
+       "eu": null,
+       "chest": [
+        82,
+        82
+       ],
+       "waist": [
+        64,
+        64
+       ],
+       "hip": [
+        90,
+        90
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        86,
+        86
+       ],
+       "waist": [
+        68,
+        68
+       ],
+       "hip": [
+        94,
+        94
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        90,
+        90
+       ],
+       "waist": [
+        72,
+        72
+       ],
+       "hip": [
+        98,
+        98
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "L",
+       "eu": "40",
+       "chest": [
+        96,
+        96
+       ],
+       "waist": [
+        78,
+        78
+       ],
+       "hip": [
+        104,
+        104
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "XL",
+       "eu": "42",
+       "chest": [
+        102,
+        102
+       ],
+       "waist": [
+        84,
+        84
+       ],
+       "hip": [
+        110,
+        110
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      },
+      {
+       "label": "XXL",
+       "eu": "44",
+       "chest": [
+        108,
+        108
+       ],
+       "waist": [
+        90,
+        90
+       ],
+       "hip": [
+        116,
+        116
+       ],
+       "inseam": [
+        79,
+        79
+       ]
+      }
+     ],
+     "source": "https://www.mollyandmy.de/pages/vila-grossentabelle",
      "confidence": "medium"
     }
    ]
@@ -13867,6 +23096,129 @@
    ]
   },
   {
+   "id": "zadigvoltaire",
+   "brand": "Zadig & Voltaire",
+   "origin": "FR",
+   "shops": [
+    "zadig-et-voltaire.com",
+    "zalando.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "34",
+       "chest": [
+        76,
+        79
+       ],
+       "waist": [
+        59,
+        62
+       ],
+       "hip": [
+        84,
+        87
+       ],
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "36",
+       "chest": [
+        80,
+        83
+       ],
+       "waist": [
+        63,
+        66
+       ],
+       "hip": [
+        88,
+        91
+       ],
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "38",
+       "chest": [
+        84,
+        87
+       ],
+       "waist": [
+        67,
+        70
+       ],
+       "hip": [
+        92,
+        95
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://thebradery.com/en/pages/size-chart-zadig-voltaire",
+     "confidence": "low"
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": null,
+       "chest": [
+        91,
+        94
+       ],
+       "waist": [
+        80,
+        83
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": null,
+       "chest": [
+        95,
+        98
+       ],
+       "waist": [
+        84,
+        87
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": null,
+       "chest": [
+        99,
+        102
+       ],
+       "waist": [
+        88,
+        91
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://en.thebradery.com/pages/size-chart-zadig-voltaire",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
    "id": "zara",
    "brand": "Zara",
    "origin": "ES",
@@ -14140,6 +23492,131 @@
      ],
      "source": "https://www.zara.com/webapp/wcs/stores/servlet/ProductGuideSizeAjaxView?langId=-1&productId=234560&storeId=10701",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "brand": "Zero",
+   "origin": "DE",
+   "shops": [
+    "zero.de",
+    "zalando.de",
+    "aboutyou.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "women",
+     "cat": "all",
+     "rows": [
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": [
+        83,
+        87
+       ],
+       "waist": [
+        67,
+        71
+       ],
+       "hip": [
+        90,
+        94
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": [
+        87,
+        91
+       ],
+       "waist": [
+        71,
+        75
+       ],
+       "hip": [
+        94,
+        98
+       ],
+       "inseam": null
+      },
+      {
+       "label": "38",
+       "eu": "38",
+       "chest": [
+        91,
+        95
+       ],
+       "waist": [
+        75,
+        79
+       ],
+       "hip": [
+        98,
+        102
+       ],
+       "inseam": null
+      },
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": [
+        95,
+        99
+       ],
+       "waist": [
+        79,
+        83
+       ],
+       "hip": [
+        102,
+        106
+       ],
+       "inseam": null
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": [
+        100,
+        105
+       ],
+       "waist": [
+        84,
+        89
+       ],
+       "hip": [
+        107,
+        112
+       ],
+       "inseam": null
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        106,
+        111
+       ],
+       "waist": [
+        90,
+        95
+       ],
+       "hip": [
+        112,
+        117
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://zero.de/groessentabelle",
+     "confidence": "high"
     }
    ]
   }
