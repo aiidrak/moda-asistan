@@ -6110,7 +6110,9 @@ function medLock(){const el=$('#mediaL');$('#delAll').hidden=true;$('#cloudBtn')
  $('#medH').hidden=true;el.className='media';el.innerHTML=`<button class="medkey" id="medFold" type="button" aria-label="${esc(mTx('go'))}">🔑</button>`;
  $('#medFold').onclick=ev=>{ev.stopPropagation();el.className='media';el.innerHTML=`<form id="medF" class="medlock sm"><span>🔑</span><input id="medPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code"><button class="btn acc" type="submit">${esc(mTx('go'))}</button><p class="note" id="medMsg"></p></form>`;$('#medPin').focus();
  $('#medF').onsubmit=async e=>{e.preventDefault();const pin=$('#medPin').value.trim(),m=$('#medMsg');if(!pin)return;m.innerHTML=LOADH();
-  let r;try{r=await fetch(ARCH.base()+'list',{method:'POST',headers:{'X-Test-Code':pin}})}catch(x){m.textContent=mTx('net');return}
+  // only the admin code opens the folder; a device code is refused here like a wrong one
+  let r,d0={};try{r=await fetch(ARCH.base()+'ping',{method:'POST',headers:{'X-Test-Code':pin}});d0=await r.clone().json().catch(()=>({}))}catch(x){m.textContent=mTx('net');return}
+  if(r.ok&&!d0.admin){m.textContent=mTx('bad')(null);$('#medPin').value='';return}
   if(r.ok){try{sessionStorage.setItem('moda-med-ok','1')}catch(x){}
    // with a device code from the gate, that code stays for uploads; the media code is kept for this session only, to view the folder
    let dev=false;try{dev=localStorage.getItem('moda-team-ok')==='1'&&!!ARCH.code}catch(x){}if(dev){try{sessionStorage.setItem('moda-med-code',pin)}catch(x){}}else ARCH.code=pin;try{if(localStorage.getItem('moda-arch-on')==null)ARCH.on=true}catch(x){}try{ARCH.sync()}catch(x){}R.settings();return}
