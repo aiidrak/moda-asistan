@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="de" translate="no">
-<head><script>// avatar hair: reshape the stock bob into the model's chin-length, full bob with a straight fringe; translucent hologram blue, drawn after the body
+<head><meta name="robots" content="noindex,nofollow">
+<style>html.gated body>*:not(#teamGate){display:none!important}#teamGate{display:none}html.gated #teamGate{display:grid;position:fixed;inset:0;z-index:999;place-items:center;background:#0b0b0d;color:#f4f1ec;font:16px/1.4 system-ui,sans-serif;padding:24px}#teamGate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}#teamGate b{font:600 22px/1.2 Georgia,serif;letter-spacing:.02em}#teamGate input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #444;background:#17171a;color:inherit;text-align:center;letter-spacing:.2em}#teamGate button{font:inherit;padding:12px;border-radius:10px;border:0;background:#f4f1ec;color:#0b0b0d;font-weight:600}#teamGate p{margin:0;color:#b9b4ac;font-size:14px;min-height:1.4em}</style>
+<script>/* team gate: the web app opens only with the team code; the Worker checks it (5 wrong tries lock that IP for 15 minutes) */
+(function(){if(/claude\.(ai|site)/.test(location.hostname)||location.protocol==='file:')return;var ok=false;try{ok=localStorage.getItem('moda-team-ok')==='1'&&!!localStorage.getItem('moda-arch-code')}catch(e){}if(!ok)document.documentElement.classList.add('gated')})();</script>
+<script>// avatar hair: reshape the stock bob into the model's chin-length, full bob with a straight fringe; translucent hologram blue, drawn after the body
 // with an invisible copy of the body in front of it in depth, so hair behind the head stays hidden
 window.HAIR_FX=(g,av,body,grp)=>{if(g.userData.hfx)return;g.userData.hfx=1;if(av&&av.hairHolo&&!av.hairHolo.userData.hfx){const m=av.hairHolo.clone();m.userData.hfx=1;m.color&&m.color.set('#7cc4ff');m.wireframe=!1;m.opacity=.5;m.depthTest=!0;m.depthWrite=!1;av.hairHolo=av.hairMat=m;av.hair&&(av.hair.renderOrder=5)}
  if(body&&grp){const oc=new body.constructor(body.geometry,null);oc.frustumCulled=!1;oc.bind(body.skeleton,body.bindMatrix);const om=av.hairHolo.clone();om.colorWrite=!1;om.depthWrite=!0;om.transparent=!1;om.wireframe=!1;om.side=0;om.polygonOffset=!0;om.polygonOffsetFactor=1;om.polygonOffsetUnits=30;oc.material=om;oc.renderOrder=-5;grp.add(oc);av.hairOcc=oc}const P=g.attributes.position,a=P.array;g.computeBoundingBox();const b=g.boundingBox,cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2-.005,zf=b.max.z-cz,top=b.max.y;
@@ -415,6 +419,22 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 </style>
 </head>
 <body>
+<div id="teamGate"><form id="teamGateF" autocomplete="off"><b>Mode-Assistent</b><p id="teamGateT"></p><input id="teamGateC" type="password" inputmode="numeric" maxlength="24" aria-label="Code"><button type="submit" id="teamGateB"></button><p id="teamGateM" role="status"></p></form></div>
+<script>(function(){var W='https://moda-ai.gavssen.workers.dev/archive/ping',de=true;try{de=(localStorage.getItem('moda-lang')||(navigator.language||'de').slice(0,2))!=='en'}catch(e){}
+ var X=de?{t:'Nur für das Team. Bitte gib den Team-Code ein.',go:'Öffnen',bad:function(n){return 'Falscher Code.'+(n!=null?' Noch '+n+' Versuche.':'')},many:'Zu viele Versuche. Bitte warte 15 Minuten.',net:'Keine Verbindung. Bitte später erneut versuchen.'}:{t:'Team only. Please enter the team code.',go:'Open',bad:function(n){return 'Wrong code.'+(n!=null?' '+n+' tries left.':'')},many:'Too many tries. Please wait 15 minutes.',net:'No connection. Please try again later.'};
+ var $=function(i){return document.getElementById(i)},set=function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ $('teamGateT').textContent=X.t;$('teamGateB').textContent=X.go;
+ // 200 = new Worker, 404 = older Worker without /ping (the code was still checked first); 401/429 = refused
+ var check=function(code){return fetch(W,{method:'POST',headers:{'X-Test-Code':code}}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {st:r.status,d:d}})})};
+ var gated=function(){return document.documentElement.classList.contains('gated')};
+ if(gated()){setTimeout(function(){$('teamGateC').focus()},50)}
+ else if(!/claude\.(ai|site)/.test(location.hostname)&&location.protocol!=='file:'){var c='';try{c=localStorage.getItem('moda-arch-code')||''}catch(e){}
+  // the code may have been changed in the Worker: check it again quietly and lock the app if it is refused
+  check(c).then(function(x){if(x.st===401){set('moda-team-ok',null);set('moda-arch-code',null);location.reload()}}).catch(function(){})}
+ $('teamGateF').onsubmit=function(e){e.preventDefault();var c=$('teamGateC').value.trim(),m=$('teamGateM');if(!c)return;m.textContent='…';
+  check(c).then(function(x){if(x.st===200||x.st===404){set('moda-arch-code',c);set('moda-team-ok','1');location.reload();return}
+   m.textContent=x.st===429?X.many:x.st===401?X.bad(x.d.left):X.net;$('teamGateC').select()}).catch(function(){m.textContent=X.net})};
+})();</script>
 <div class="top"><div class="bar">
  <button class="back" id="back" hidden>←</button>
  <button class="mark" id="home"><span data-t="brand"></span><i>.</i></button>
@@ -5149,7 +5169,7 @@ let samp=null;
 // Outside Claude (e.g. GitHub Pages) the AI runs through our own Cloudflare Worker, which keeps the API key. Empty = no AI there.
 const AI_PROXY='https://moda-ai.gavssen.workers.dev/';
 const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
-const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const t0=Date.now();const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));TL.log('ai',{ms:Date.now()-t0,tier:o.modelTier||'default',st:r.status});if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
+const proxySampler={async json(prompt,o={}){const imgs=await Promise.all((o.images||[]).map(x=>typeof x==='string'?x:toDataURL(x)));const t0=Date.now();const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({prompt,images:imgs,tier:o.modelTier||'default'})});const d=await r.json().catch(()=>({}));TL.log('ai',{ms:Date.now()-t0,tier:o.modelTier||'default',st:r.status});if(!r.ok){const e=new Error(r.status===429?'rate limit':(d.error||'proxy '+r.status));e.status=r.status;throw e}const t=String(d.text||''),i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<i)throw new Error('no json');return JSON.parse(t.slice(i,j+1))}};
 async function AI(){if(samp)return samp;if(!window.claude||!window.claude.use){if(AI_PROXY){samp=proxySampler;return samp}return null}try{samp=await window.claude.use('sample')}catch(e){samp=null}return samp}
 function stepper(el,labels){el.innerHTML=labels.map(l=>`<li><i></i>${esc(l)}</li>`).join('');const li=[...el.children];let i=0;li[0].classList.add('run');
  const t=setInterval(()=>{if(i<li.length-2){li[i].className='ok';li[i].firstChild.textContent='✓';i++;li[i].classList.add('run')}},2600);
@@ -6017,7 +6037,7 @@ function buyRow(k,j,p){if(wOwn(p))return wOwnRow(p);const it=(k.buy||[]).find(x=
   <p class="note">${esc(it.title)}${it.price?' · '+esc(it.price):''}<br>${it.inStock===true?'✓ '+esc(bTx.in()):it.inStock===false?'✗ '+esc(bTx.out()):esc(bTx.pick(sz))}${bs?`<br>${esc(br.n)} ${esc(bs.label)}: ${esc(fitTxt(bs.fit))}`:''}</p></div></div>
   <details class="shops"><summary>${esc(bTx.other())}</summary>${shops(p.arama||p.isim,p.tur)}</details>`}
 async function findBuy(k){const idx=[];const pieces=(k.parcalar||[]).filter((p,j)=>{if(wOwn(p))return false;idx.push(j);return true}).map(p=>({tur:p.tur,isim:p.isim,renk:p.renk_adi,kesim:p.kesim,size:pieceSize(p.tur),brandSizes:pieceBrandSizes(p.tur)}));
- const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'find',pieces,cut:S.cut})});
+ const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'find',pieces,cut:S.cut})});
  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||('http '+r.status));k.buy=(d.items||[]).map(x=>({...x,i:idx[x.i]??x.i}));save();try{TL.log('find',{ad:k.ad,n:k.buy.length})}catch(e){}return k.buy}
 const lookCard=(k,i,saved)=>`<article class="look" data-i="${i}">${board(k.parcalar)}<div class="in"><p class="note" style="margin:0">${T('look')} ${i+1}</p><h3>${esc(k.ad)}</h3><p style="margin:0">${esc(k.fikir)}</p><p class="why">${esc(k.neden)}</p>${saved?'':fbRow(k)}${(k.parcalar||[]).map((p,j)=>`<div class="pc"><div class="t"><b>${esc(p.isim)}</b><span class="sz">${esc(pieceSize(p.tur))}</span></div><div class="m"><i style="background:${hex(p.renk_hex)}"></i>${esc(p.renk_adi)}${p.kesim?' · '+esc(p.kesim):''}</div>${buyRow(k,j,p)}</div>`).join('')}<div class="acts">${AI_PROXY&&!/claude\.(ai|site)/.test(location.hostname)?`<button data-a="find" class="find">${esc(k.buy?bTx.again():bTx.find())}</button>`:''}${saved?`<button data-a="del">${T('remove')}</button>`:`<button data-a="save" aria-pressed="${S.saved.some(x=>x.ad===k.ad)}">${T('save')}</button><button data-a="re" data-f="more relaxed">${T('rel')}</button><button data-a="re" data-f="more elegant">${T('ele')}</button><button data-a="re" data-f="different colours">${T('col')}</button>`}</div></div></article>`;
 R.looks=()=>{
@@ -6322,7 +6342,7 @@ async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);co
  const d=c.toDataURL('image/jpeg',.9);const L=1152,s=L/Math.max(c.width,c.height),w=Math.round(c.width*s/16)*16,h=Math.round(c.height*s/16)*16;return{d,w,h}}
 async function runTry(k,photo){
  const p=await tryShrink(photo,768);
- const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
+ const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
  const raw=await (await fetch(d.image)).blob(),key=tryKey(k),occ=tryOcc();let blob=raw,bg=0;try{blob=await tryBg(raw,occ);bg=1}catch(e){}
  await DB.put(key,{blob,raw,bg,occ,type:'try',ad:k.ad,date:Date.now()});
@@ -6389,7 +6409,7 @@ async function runTurn(k,base,onStep){const frames=TRY.turn;if(!frames)throw new
  const one=async i=>{const ex=await tryGet(turnKey(k,i));if(ex){out[i]=ex}else{
   let blob;if(i===0){blob=base}else{const p=await tryShrink(frames[i]);
    const prompt=`Virtual try-on, view ${i*360/NTURN} degrees around the person. Image 0 shows the real person from this angle. Image 1 shows the same person wearing the target outfit from the front. Dress the person in image 0 in exactly the same outfit as in image 1: same garments, colors, fabrics and lengths. Keep image 0 unchanged otherwise: same pose, same viewing angle, same face, hair, skin tone, body shape, framing and background. Photorealistic, full body.`;
-   let d={},r;for(let t=0;t<2;t++){r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});d=await r.json().catch(()=>({}));if(r.ok&&d.image)break;await new Promise(x=>setTimeout(x,1500))}
+   let d={},r;for(let t=0;t<2;t++){r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'tryon',person:p.d,garment:g.d,prompt,width:p.w,height:p.h,seed:7})});d=await r.json().catch(()=>({}));if(r.ok&&d.image)break;await new Promise(x=>setTimeout(x,1500))}
    if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));blob=await (await fetch(d.image)).blob()}
   const occ=tryOcc();let raw=blob,bg=0;if(i>0){try{blob=await tryBg(raw,occ);bg=1}catch(e){}}else bg=1;
   await DB.put(turnKey(k,i),{blob,raw,bg,occ,type:'tryturn',date:Date.now()});out[i]=blob}

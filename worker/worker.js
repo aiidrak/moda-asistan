@@ -2,7 +2,8 @@
 // The page posts {prompt, images:[dataURL...], tier}; this Worker adds the secret API key and asks Claude.
 // Secrets/vars to set in Cloudflare: ANTHROPIC_API_KEY (secret), ALLOWED_ORIGINS (comma list, e.g. https://aiidrak.github.io)
 // Body {mode:'find', pieces:[{isim,renk,kesim,tur,size,brandSizes:{Brand:size}}], cut} -> {items:[{i,shop,brand,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
-// Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name= with header X-Test-Code.
+// Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name=, /archive/ping with header X-Test-Code.
+// TEST_CODE is also the team code: with it set, every request (AI, try-on, shop search) needs X-Test-Code.
 // Binding for try-on: Workers AI, variable name AI. Body {mode:'tryon', person:dataURL, garment?:dataURL, prompt, seed?} -> {image:dataURL}
 // Photos sent here go only to Cloudflare Workers AI, which does not store inputs or train on them.
 // Raw HTTP is used on purpose: this file is pasted into the Cloudflare dashboard editor, which has no npm build step.
@@ -26,6 +27,9 @@ export default {
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'origin not allowed' }, 403, h);
     const path = new URL(req.url).pathname;
     if (path.startsWith('/archive/')) return archive(req, env, h, path);
+    // team only: AI, try-on and shop search also need the team code (same TEST_CODE and the same lock as the archive)
+    const denied = await codeCheck(req, env, h);
+    if (denied) return denied;
     if (+(req.headers.get('Content-Length') || 0) > MAX_BODY) return json({ error: 'too large' }, 413, h);
 
     let body;
@@ -149,8 +153,10 @@ async function findProducts(body, env, h) {
 
 const ARCH_MAX = 60 * 1024 * 1024;
 function sameCode(a, b) { a = String(a || ''); b = String(b || ''); if (!a || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
-async function archive(req, env, h, path) {
-  if (!env.ARCHIVE || !env.TEST_CODE) return json({ error: 'archive not set up' }, 501, h);
+// null = code accepted; otherwise the refusal to send. Without TEST_CODE set, everything stays open as before.
+async function codeCheck(req, env, h) {
+  if (!env.TEST_CODE) return null;
+  if (!env.ARCHIVE) return sameCode(req.headers.get('X-Test-Code'), env.TEST_CODE) ? null : json({ error: 'wrong code' }, 401, h);
   // brute-force guard: 5 wrong codes per IP lock the archive for that IP for 15 minutes
   const ip = (req.headers.get('CF-Connecting-IP') || 'x').replace(/[^0-9a-fA-F:.]/g, ''), lockKey = '_lock/' + ip, now = Date.now();
   let lk = null; try { const o = await env.ARCHIVE.get(lockKey); lk = o ? await o.json() : null; } catch {}
@@ -161,6 +167,13 @@ async function archive(req, env, h, path) {
     return json({ error: 'wrong code', left: Math.max(0, 5 - n) }, 401, h);
   }
   if (lk) await env.ARCHIVE.delete(lockKey);
+  return null;
+}
+async function archive(req, env, h, path) {
+  if (!env.ARCHIVE || !env.TEST_CODE) return json({ error: 'archive not set up' }, 501, h);
+  const denied = await codeCheck(req, env, h);
+  if (denied) return denied;
+  if (path === '/archive/ping') return json({ ok: true }, 200, h);
   const u = new URL(req.url), name = (u.searchParams.get('name') || '').replace(/[^A-Za-z0-9._\/-]/g, '').replace(/\.\.+/g, '.').slice(0, 200);
   if (path === '/archive/put') {
     if (!/^[A-Za-z0-9_-]{2,40}\/[A-Za-z0-9._-]{3,150}$/.test(name) || name.startsWith('_lock')) return json({ error: 'bad name' }, 400, h);
