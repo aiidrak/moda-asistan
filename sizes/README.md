@@ -2,7 +2,7 @@
 
 `brands.json` holds the body-measurement size charts of fashion brands (cm). The app compares the person's scan measurements (bust/chest, waist, hips, inseam) with each chart and picks the best size per brand, for tops, bottoms and dresses. It shows the result in the profile ("Deine Größe pro Marke"), next to the COS, H&M and ASOS shop links, and on products found by the shop search.
 
-- Collected 2026-12 from web search results. Each chart has its source URL and a confidence: h = brand's own size guide, m = a large retailer or an older brand page, l = a third-party or unclear source.
+- Collected 2026-12 from web search results and, for Network, JOOP!, Mavi, & Other Stories and Anna Field, read directly on the brand's own site. Each chart has its source URL and a confidence: h = brand's own size guide, m = a large retailer or an older brand page, l = a third-party or unclear source.
 - These are body-measurement charts, not garment measurements of single products. Slim or oversized cuts can differ.
 - Matching: the person's value is compared with each size's range; a size given as one value gets the room halfway to its neighbours. Being too big for a size counts 1.6× more than being too small (tight is worse than loose).
 
@@ -10,80 +10,135 @@ Update: put research files (JSON arrays in the format below) in folders and run 
 
 Format per brand: `{id, brand, origin, shops, runs: small|true|large, fit_de, fit_en, charts:[{gender: women|men, cat: tops|bottoms|jeans|dresses|all, rows:[{label, eu, chest:[min,max], waist, hip, inseam}], source, confidence}]}`.
 
-## Coverage (69 brands)
+## Coverage (124 brands)
 
 | Brand | Women | Men | Confidence |
 |---|---|---|---|
+| & Other Stories | all | – | h |
 | Abercrombie & Fitch | – | tops | l |
 | Adidas | bottoms, tops | bottoms, tops | h |
+| American Eagle | bottoms, tops | tops | lm |
+| Anna Field | bottoms, tops | – | h |
 | Arket | all | – | m |
 | Armani Exchange | – | tops | l |
 | ASOS Design | tops | jeans, tops | hm |
 | Avva | – | tops | l |
+| Banana Republic | all | tops | l |
+| Barbour | all | tops | m |
 | Bershka | all | tops | lm |
+| Betty Barclay | all | – | l |
+| Boohoo | all | tops | hl |
+| Brax | tops | – | h |
 | C&A | all | – | m |
 | Calvin Klein | tops | all, tops | l |
+| camel active | – | tops | l |
+| Carhartt WIP | – | all | l |
 | Cecil | all | – | m |
+| Champion | – | all | h |
+| Claudie Pierlot | all | – | h |
+| Columbia | all | all | hm |
 | Comma | all | – | m |
+| Converse | – | tops | h |
 | COS | all | tops | m |
 | DeFacto | all | tops | hl |
 | Desigual | all | tops | hm |
 | Diesel | jeans, tops | jeans, tops | lm |
+| DKNY | tops | – | m |
+| Drykorn | tops | tops | h |
+| Ellesse | all | all | hm |
 | Esprit | tops | – | m |
+| Fred Perry | all | bottoms, tops | hm |
 | G-Star RAW | jeans | jeans, tops | m |
 | GANT | all | tops | m |
 | GAP | – | tops | l |
 | Gerry Weber | bottoms, tops | – | h |
 | GUESS | all | all | h |
 | H&M | all | all | h |
+| Hackett | – | tops | l |
 | Hollister | – | tops | l |
 | Hugo Boss (BOSS / HUGO) | all | tops | hl |
 | İpekyol | all | – | h |
+| J.Crew | – | tops | h |
 | Jack & Jones | – | tops | h |
+| JDY | tops | – | l |
+| JOOP! | all, jeans | bottoms, jeans, tops | h |
 | Koton | all | tops | lm |
 | Lacoste | all | all | h |
 | LC Waikiki | all | all | hm |
 | Lee | jeans | jeans | hm |
 | Levi's | jeans, tops | jeans, tops | h |
+| Liu Jo | bottoms, dresses, tops | – | hm |
+| Lululemon | bottoms, tops | bottoms, tops | hm |
+| Machka | all | – | m |
+| Maje | all | – | h |
 | Mango | all | all | hm |
+| Marc Cain | all | – | m |
 | Marc O'Polo | tops | tops | m |
+| Marella | all | – | h |
+| Marks & Spencer | all | all | m |
 | Massimo Dutti | all | tops | l |
-| Mavi | – | jeans | m |
+| Mavi | bottoms, jeans, tops | jeans | hm |
 | Michael Kors | all | tops | hm |
+| Moncler | all | all | hm |
 | Monki | all | – | l |
+| More & More | all | – | m |
+| Mustang | jeans | jeans | hm |
+| Network | tops | bottoms | h |
 | New Balance | all | all | h |
+| Next | – | tops | m |
 | Nike | bottoms, tops | bottoms, tops | hm |
+| Noisy May | tops | – | h |
 | Object | all | – | m |
+| Old Navy | all | bottoms, tops | l |
 | Only | all | – | l |
 | Opus | all | – | l |
 | Orsay | tops | – | l |
+| Patagonia | – | all | h |
+| Patrizia Pepe | all | – | h |
+| Paul Smith | – | tops | l |
 | Pepe Jeans | jeans | jeans, tops | hm |
 | Pieces | all | – | m |
+| Pierre Cardin Türkiye | – | bottoms, tops | m |
+| Pinko | all | – | h |
 | Polo Ralph Lauren | all | tops | hm |
 | Primark | all | tops | hl |
 | Pull&Bear | all | tops | l |
 | Puma | all | all | m |
+| Replay | – | jeans | m |
 | Reserved | all, bottoms | tops | m |
+| River Island | tops | bottoms, tops | hm |
 | s.Oliver | all | bottoms, tops | h |
+| Sandro | all | tops | h |
 | Scotch & Soda | – | bottoms, tops | hm |
+| Seidensticker | – | tops | l |
 | Selected (Femme/Homme) | all | tops | lm |
+| Setre | all | – | h |
+| Shein | all | – | l |
 | Stradivarius | all | – | l |
 | Street One | bottoms, tops | tops | hm |
 | Superdry | tops | tops | lm |
+| Ted Baker | all | all | hm |
 | The North Face | – | tops | l |
 | Tom Tailor | all | jeans, tops | lm |
 | Tommy Hilfiger | tops | tops | hm |
+| Topshop | all | – | h |
+| Twinset | all | – | l |
 | Twist | all | – | h |
 | Under Armour | bottoms, tops | bottoms, tops | hm |
 | Uniqlo | all | all | l |
 | United Colors of Benetton | all | bottoms, tops | lm |
+| Urban Outfitters | all | tops | l |
 | Vakko | dresses | – | m |
+| Vans | – | all | l |
 | Vero Moda | all | – | m |
+| VILA | all | – | m |
 | Weekday | all | all | l |
 | Weekend Max Mara | all | – | m |
 | Wrangler | jeans | jeans, tops | hm |
+| Zadig & Voltaire | tops | tops | l |
 | Zara | all | bottoms, tops | m |
+| Zero | all | – | h |
 
 ## Still missing
 
-Still no usable chart: & Other Stories, Lefties, Oysho, Joop!, Network, Beymen Club, Trendyol, Colin's, Altınyıldız Classics, Kiğılı, Zalando labels (Anna Field, Zign), ABOUT YOU labels, New Yorker. Gaps: inseam in most charts, many men's bottoms, The North Face women, Armani Exchange women, Esprit men.
+No usable body-measurement chart found: Lefties, Oysho, Beymen Club, Trendyol, Colin's, Altınyıldız Classics, Kiğılı, Damat, Tween, Ramsey, Kip, Hatemoğlu, Süvari, Sarar, Mudo, Loft, Roman, Lufian, Jimmy Key, Penti, Fabrika, Les Benjamins, Ottoman Wax, Olymp, Bugatti, Hallhuber, Edited, Closed, Zign, New Yorker, Max Mara (main line), Stone Island, Jack Wolfskin. Many of these publish only garment measurements or none in cm. Gaps: inseam in most charts, many men's bottoms. Not yet re-checked on the official site: Zara, H&M hips, Uniqlo, Hollister, A&F, GAP.
