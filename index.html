@@ -6188,7 +6188,7 @@ function tlCloth(r){const D=LANG==='de',ev=(r&&r.events)||[],out=[],zn=T('zone')
  const ai=ev.filter(e=>e.k==='ai');if(ai.length){const bad=ai.filter(e=>e.st!==200);out.push((D?'KI-Aufrufe: ':'AI calls: ')+ai.length+(bad.length?' · '+(D?'Fehler ':'errors ')+bad.map(e=>e.st).join(','):' · OK'))}
  return out}
 function tlReport(){const n=navigator,sc=screen,o=(S.an&&S.an.olculer)||{};
- return{app:'mode-assistent',version:'2026-12-19.30',tester:TL.id,code:(()=>{try{return localStorage.getItem('moda-team-who')||''}catch(e){return ''}})(),run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
+ return{app:'mode-assistent',version:'2026-12-19.31',tester:TL.id,code:(()=>{try{return localStorage.getItem('moda-team-who')||''}catch(e){return ''}})(),run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
   device:{ua:n.userAgent,platform:n.platform||'',screen:`${sc.width}x${sc.height}`,dpr:devicePixelRatio,viewport:`${innerWidth}x${innerHeight}`,touch:n.maxTouchPoints||0,mem:n.deviceMemory||null,cores:n.hardwareConcurrency||null,webgl:!!(window.AV3&&AV3.ok),ai:!!(window.claude&&window.claude.use)||(typeof AI_PROXY!=='undefined'&&!!AI_PROXY),https:location.protocol==='https:',host:location.host},
   camera:TL.cam,
   input:{height:S.height,weight:S.weight,bmi:S.height?Math.round(S.weight/((S.height/100)**2)*10)/10:null,cut:S.cut,mode:S.mode},
@@ -6312,7 +6312,7 @@ async function bodyCrop(b){/* shoulders to knees at full camera detail, so small
  const r=Math.min(1,1280/Math.max(x1-x0,y1-y0)),c=document.createElement('canvas');c.width=Math.round((x1-x0)*r);c.height=Math.round((y1-y0)*r);c.getContext('2d').drawImage(v,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
  return new Promise(res=>c.toBlob(res,'image/jpeg',.9))}
 /* test switch "Alles melden": every item the AI sees stops the scan, underwear included (named only, never asked to be taken off) */
-const strictOn=()=>{try{return localStorage.getItem('moda-strict')==='1'}catch(e){return false}};
+const strictOn=()=>{try{return localStorage.getItem('moda-strict')!=='0'}catch(e){return true}};/* on unless turned off */
 function strictUI(){const el=$('#strictSet');if(!el)return;const de=LANG==='de',on=strictOn();el.innerHTML=`<span class="note">${de?'Test „Alles melden“: ':'Test "report everything": '}${on?(de?'an':'on'):(de?'aus':'off')}</span><button class="btn line" type="button" data-strict="1">${on?(de?'Ausschalten':'Turn off'):(de?'Einschalten':'Turn on')}</button>`}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-strict]'))return;try{localStorage.setItem('moda-strict',strictOn()?'0':'1')}catch(x){}strictUI();try{TL.log('strict',{on:strictOn()})}catch(x){}});
 async function aiCloth(k,b){if(S.demo)return null;const s=await AI().catch(()=>null);if(!s)return null;let crop=null;try{crop=await bodyCrop(b)}catch(e){}
