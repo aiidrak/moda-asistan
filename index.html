@@ -199,7 +199,17 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .due{border:1px solid var(--line);padding:18px;margin-top:18px;background:#fff}
 @media (max-width:520px){#shotHolo{height:360px;margin-bottom:6px}.shotWrap .pose{width:52px;float:right;margin:-70px 0 0}.shotWrap ul{margin-top:4px}#anHolo{order:-1}.holo{height:340px}.holo.sm{height:260px}.scanb .btn{flex:1}}
 .hwrap{position:relative}.cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 120px/1 var(--serif,Georgia),serif;color:#fff;text-shadow:0 0 30px rgba(52,230,120,.8);pointer-events:none}
-.recbox{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:6px;align-items:center}.rec{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.7);color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.08em;padding:6px 9px;border-radius:999px;border:1px solid #ff3b30}.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:recb 1.2s infinite}@keyframes recb{50%{opacity:.25}}.recdel{background:rgba(0,0,0,.7);color:#fff;border:1px solid #555;border-radius:999px;font:600 12px/1 system-ui,sans-serif;padding:6px 10px;cursor:pointer}.recset{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.recask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px}.recask>div{max-width:440px;background:#16161b;border:1px solid #333;border-radius:16px;padding:20px;display:grid;gap:12px;color:#eee}.recask h3{margin:0;font-size:18px}.recask p{margin:0;font-size:15px;line-height:1.45;color:#ccc}.recask p.sm{font-size:13px;color:#aaa;margin-top:-4px}.recask details{font-size:13px;color:#999}.recask summary{cursor:pointer;color:#aaa}.recask details p{font-size:13px;margin-top:6px;color:#999}.recask .row{display:flex;gap:10px;flex-wrap:wrap}
+.recbox{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:6px;align-items:center}.rec{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.7);color:#fff;font:700 12px/1 system-ui,sans-serif;letter-spacing:.08em;padding:6px 9px;border-radius:999px;border:1px solid #ff3b30}.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:recb 1.2s infinite}@keyframes recb{50%{opacity:.25}}.recdel{background:rgba(0,0,0,.7);color:#fff;border:1px solid #555;border-radius:999px;font:600 12px/1 system-ui,sans-serif;padding:6px 10px;cursor:pointer}.recset{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;margin:14px 0 18px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.stabs button{flex:1;min-height:40px;border:0;border-radius:99px;background:none;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer}
+.stabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.stab{display:none}.stab.on{display:block}
+.stab h3{margin-top:0}
+.scard{border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.scard .cta{margin:12px 0 0}.srow2{display:flex;flex-wrap:wrap;gap:8px}.scard p{margin:6px 0 0}
+.recset.srow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;justify-content:space-between}
+.recset.srow .note{flex:1 1 60%;font-size:14px;color:var(--ink)}
+.recset.srow .btn{min-height:40px;padding:0 16px}.recask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px}.recask>div{max-width:440px;background:#16161b;border:1px solid #333;border-radius:16px;padding:20px;display:grid;gap:12px;color:#eee}.recask h3{margin:0;font-size:18px}.recask p{margin:0;font-size:15px;line-height:1.45;color:#ccc}.recask p.sm{font-size:13px;color:#aaa;margin-top:-4px}.recask details{font-size:13px;color:#999}.recask summary{cursor:pointer;color:#aaa}.recask details p{font-size:13px;margin-top:6px;color:#999}.recask .row{display:flex;gap:10px;flex-wrap:wrap}
 .camdot{position:absolute;right:12px;top:12px;width:9px;height:9px;border-radius:50%;background:#34e678;box-shadow:0 0 8px #34e678}
 .vchk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
 @media (max-width:520px){.hwrap{order:-1}}
@@ -617,18 +627,26 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 
 <section class="scr" id="settings">
  <h2 data-t="settings" style="margin-top:22px"></h2>
- <h3 style="margin-top:22px" data-t="scanH"></h3>
+ <nav class="stabs" id="sTabs" role="tablist"><button type="button" role="tab" data-stab="scan"></button><button type="button" role="tab" data-stab="body"></button><button type="button" role="tab" data-stab="test"></button><button type="button" role="tab" data-stab="media"></button></nav>
+ <div class="stab" data-tab="scan">
+ <div class="scard"><h3 data-t="scanH"></h3>
  <p id="scanInfo"></p>
- <div id="recSet" class="recset"></div>
- <div id="tapeSet" class="recset"></div><div id="strictSet" class="recset"></div>
- <div class="cta"><button class="btn line" id="rescan" data-t="rescan"></button></div>
- <div class="cta"><button class="btn line" id="upBtn" type="button" onclick="upCheck(true).then(n=>{if(!n)setTimeout(upGo,600)})">↻ App aktualisieren</button></div>
- <h3 style="margin-top:30px" id="bodyH"></h3>
+ <div class="cta srow2"><button class="btn line" id="rescan" data-t="rescan"></button><button class="btn line" id="upBtn" type="button" onclick="upCheck(true).then(n=>{if(!n)setTimeout(upGo,600)})">↻ App aktualisieren</button></div></div>
+ </div>
+ <div class="stab" data-tab="body">
+ <h3 id="bodyH"></h3>
  <div class="bodyed" id="bodyEd"></div>
- <h3 style="margin-top:30px" id="medH" data-t="media"></h3>
+ </div>
+ <div class="stab" data-tab="test">
+ <div id="recSet" class="recset srow"></div>
+ <div id="tapeSet" class="recset srow"></div><div id="strictSet" class="recset srow"></div>
+ </div>
+ <div class="stab" data-tab="media">
+ <h3 id="medH" data-t="media"></h3>
  <div class="cta"><button class="btn line" id="cloudBtn" type="button" onclick="openArchive()"></button></div>
  <div class="media" id="mediaL"></div>
  <div class="cta"><button class="link" id="delAll" data-t="delAll"></button></div>
+ </div>
 </section>
 
 <section class="scr" id="savedS">
@@ -6105,7 +6123,7 @@ $('#lk').addEventListener('click',async e=>{const b=e.target.closest('button[dat
   const tmp=document.createElement('div');tmp.innerHTML=lookCard(nk,i);b.closest('.look').replaceWith(tmp.firstElementChild)}
  catch(err){b.disabled=false;b.textContent=errText(err)}
 });
-R.settings=()=>{try{bodyEd()}catch(e){}$('#medH').hidden=false;
+R.settings=()=>{try{bodyEd()}catch(e){}try{sTab()}catch(e){}$('#medH').hidden=false;
  const d=S.scanDate?new Date(S.scanDate):null,fmt=x=>x.toLocaleDateString(LANG==='de'?'de-DE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
  const prog=okN();$('#scanInfo').innerHTML=(prog&&prog<SHOTK.length?`${T('scanProg',prog,SHOTK.length)}<br>`:'')+(d?`${T('lastScan')}: <b>${fmt(d)}</b><br>${T('nextScan')}: <b>${fmt(new Date(d.getTime()+90*DAY))}</b>`:T('noScan'))+`<br><small class="note">${T('storeL')}: ${STORE.ls?'✓':'✗'} · ${T('storeM')}: ${STORE.idb?'✓':STORE.idb===false?'✗':'…'}</small>`;
  const names=Object.fromEntries(SHOTK.map((k,i)=>[k,T('shots')[i][0]]));names.session=LANG==='de'?'Scan · REC':'Scan · REC';
@@ -6188,7 +6206,7 @@ function tlCloth(r){const D=LANG==='de',ev=(r&&r.events)||[],out=[],zn=T('zone')
  const ai=ev.filter(e=>e.k==='ai');if(ai.length){const bad=ai.filter(e=>e.st!==200);out.push((D?'KI-Aufrufe: ':'AI calls: ')+ai.length+(bad.length?' · '+(D?'Fehler ':'errors ')+bad.map(e=>e.st).join(','):' · OK'))}
  return out}
 function tlReport(){const n=navigator,sc=screen,o=(S.an&&S.an.olculer)||{};
- return{app:'mode-assistent',version:'2026-12-19.31',tester:TL.id,code:(()=>{try{return localStorage.getItem('moda-team-who')||''}catch(e){return ''}})(),run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
+ return{app:'mode-assistent',version:'2026-12-19.32',tester:TL.id,code:(()=>{try{return localStorage.getItem('moda-team-who')||''}catch(e){return ''}})(),run:TL.run,note:(($('#tlNote')||{}).value||'').slice(0,200),lang:LANG,
   device:{ua:n.userAgent,platform:n.platform||'',screen:`${sc.width}x${sc.height}`,dpr:devicePixelRatio,viewport:`${innerWidth}x${innerHeight}`,touch:n.maxTouchPoints||0,mem:n.deviceMemory||null,cores:n.hardwareConcurrency||null,webgl:!!(window.AV3&&AV3.ok),ai:!!(window.claude&&window.claude.use)||(typeof AI_PROXY!=='undefined'&&!!AI_PROXY),https:location.protocol==='https:',host:location.host},
   camera:TL.cam,
   input:{height:S.height,weight:S.weight,bmi:S.height?Math.round(S.weight/((S.height/100)**2)*10)/10:null,cut:S.cut,mode:S.mode},
@@ -6313,6 +6331,11 @@ async function bodyCrop(b){/* shoulders to knees at full camera detail, so small
  return new Promise(res=>c.toBlob(res,'image/jpeg',.9))}
 /* test switch "Alles melden": every item the AI sees stops the scan, underwear included (named only, never asked to be taken off) */
 const strictOn=()=>{try{return localStorage.getItem('moda-strict')!=='0'}catch(e){return true}};/* on unless turned off */
+function sTab(t){t=t||sessionStorage.getItem('moda-stab')||'scan';try{sessionStorage.setItem('moda-stab',t)}catch(e){}
+ const L=LANG==='de'?{scan:'Scan',body:'Körper',test:'Test',media:'Medien'}:{scan:'Scan',body:'Body',test:'Test',media:'Media'};
+ document.querySelectorAll('#sTabs [data-stab]').forEach(b=>{b.textContent=L[b.dataset.stab];b.setAttribute('aria-selected',b.dataset.stab===t)});
+ document.querySelectorAll('#settings .stab').forEach(d=>d.classList.toggle('on',d.dataset.tab===t));try{strictUI()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stab]');if(b)sTab(b.dataset.stab)});
 function strictUI(){const el=$('#strictSet');if(!el)return;const de=LANG==='de',on=strictOn();el.innerHTML=`<span class="note">${de?'Test „Alles melden“: ':'Test "report everything": '}${on?(de?'an':'on'):(de?'aus':'off')}</span><button class="btn line" type="button" data-strict="1">${on?(de?'Ausschalten':'Turn off'):(de?'Einschalten':'Turn on')}</button>`}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-strict]'))return;try{localStorage.setItem('moda-strict',strictOn()?'0':'1')}catch(x){}strictUI();try{TL.log('strict',{on:strictOn()})}catch(x){}});
 async function aiCloth(k,b){if(S.demo)return null;const s=await AI().catch(()=>null);if(!s)return null;let crop=null;try{crop=await bodyCrop(b)}catch(e){}
@@ -6358,7 +6381,7 @@ function recStart(){if(!recOn()||!camS||(sessRec&&sessRec.state!=='inactive'))re
 function recStop(discard){if(sessRec&&sessRec.state!=='inactive'){const r=sessRec,ch=sessChunks;r.onstop=()=>{if(!discard&&ch.length){const b=new Blob(ch,{type:ch[0].type||'video/webm'});DB.put(`rec-session-${Date.now()}`,{blob:b,type:'video',date:Date.now(),k:'session',ok:true});setTimeout(recCount,500)}};try{r.stop()}catch(e){}}sessRec=null;sessChunks=[];recUI()}
 const isRecK=(k,v)=>/^rec-/.test(k)||(v&&v.type==='video'&&(/^cap-/.test(k)||k==='video'));
 async function recCount(){try{const m=await DB.all();REC.cnt=Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&isRecK(k,v)).length}catch(e){REC.cnt=0}recUI()}
-function recUI(){try{strictUI()}catch(e){}const on=!!(sessRec&&sessRec.state==='recording')||REC.n>0,box=$('#recBox');if(!box)return;$('#recDot').hidden=!on;$('#recDot').lastChild.textContent=REC.ok==='c'&&recCloud()?'REC ☁':'REC';box.hidden=!on;
+function recUI(){try{strictUI();sTab()}catch(e){}const on=!!(sessRec&&sessRec.state==='recording')||REC.n>0,box=$('#recBox');if(!box)return;$('#recDot').hidden=!on;$('#recDot').lastChild.textContent=REC.ok==='c'&&recCloud()?'REC ☁':'REC';box.hidden=!on;
  const s=$('#recSet');if(s)s.innerHTML=`<span class="note">${esc(REC.ok==='c'&&recCloud()?RX('setOnC'):recOn()?RX('setOn'):RX('setOff'))}</span><button class="btn line" type="button" data-rec="tog">${esc(recOn()?RX('turnOff'):RX('turnOn'))}</button>`}
 async function recDelAll(){if(!confirm(RX('delQ')))return;const live=!!(sessRec&&sessRec.state!=='inactive');recStop(true);try{if(typeof ARCH!=='undefined')ARCH.q=ARCH.q.filter(([b,kind])=>!/^rec-/.test(kind)&&!(/^cap-/.test(kind)&&/video/.test(b.type||'')))}catch(e){}
  try{const m=await DB.all();for(const[k,v]of Object.entries(m||{}))if(v&&v.blob&&isRecK(k,v)){await DB.del(k);if(k==='video')S.video=null}}catch(e){}
