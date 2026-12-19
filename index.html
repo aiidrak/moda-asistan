@@ -419,20 +419,24 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
 </style>
 </head>
 <body>
-<div id="teamGate"><form id="teamGateF" autocomplete="off"><b>Mode-Assistent</b><p id="teamGateT"></p><input id="teamGateC" type="password" inputmode="numeric" maxlength="24" aria-label="Code"><button type="submit" id="teamGateB"></button><p id="teamGateM" role="status"></p></form>
-<form id="teamNewF" autocomplete="off" hidden><b>Mode-Assistent</b><p id="teamNewT"></p><input id="teamNewN" type="text" maxlength="40" autocapitalize="words"><input id="teamNewC" type="password" inputmode="numeric" maxlength="12"><input id="teamNewC2" type="password" inputmode="numeric" maxlength="12"><button type="submit" id="teamNewB"></button><p id="teamNewM" role="status"></p></form></div>
+<div id="teamGate"><form id="teamGateF" autocomplete="off" hidden><b>Mode-Assistent</b><p id="teamGateT"></p><input id="teamGateC" type="password" inputmode="numeric" maxlength="24" aria-label="Code"><button type="submit" id="teamGateB"></button><button type="button" id="teamGoNew" class="link"></button><p id="teamGateM" role="status"></p></form>
+<form id="teamNewF" autocomplete="off"><b>Mode-Assistent</b><p id="teamNewT"></p><input id="teamNewN" type="text" maxlength="40" autocapitalize="words"><input id="teamNewC" type="password" inputmode="numeric" maxlength="12"><input id="teamNewC2" type="password" inputmode="numeric" maxlength="12"><button type="submit" id="teamNewB"></button><button type="button" id="teamGoCode" class="link"></button><p id="teamNewM" role="status"></p></form></div>
 <script>(function(){var B='https://moda-ai.gavssen.workers.dev/archive/',de=true;try{de=(localStorage.getItem('moda-lang')||(navigator.language||'de').slice(0,2))!=='en'}catch(e){}
- var X=de?{t:'Nur für das Team. Bitte gib den Code dieses Geräts ein. Neues Gerät: Admin-Code eingeben.',go:'Öffnen',bad:function(n){return 'Falscher Code.'+(n!=null?' Noch '+n+' Versuche.':'')},many:'Zu viele Versuche. Bitte warte 15 Minuten.',net:'Keine Verbindung. Bitte später erneut versuchen.',
-  nt:'Neues Gerät einrichten: Gib ihm einen Namen und einen eigenen Code (4 bis 12 Ziffern). Damit öffnet es künftig die App, und seine Aufnahmen sind unter diesem Namen zu sehen.',nn:'Name des Geräts, z. B. iPhone Gavs',nc:'Eigener Code',nc2:'Code wiederholen',nb:'Gerät anlegen',short:'Bitte 4 bis 12 Ziffern',diff:'Die Codes stimmen nicht überein.',noname:'Bitte einen Namen eingeben.',taken:'Dieser Name ist schon vergeben.',ctaken:'Dieser Code ist schon vergeben. Bitte einen anderen wählen.'}
- :{t:'Team only. Please enter this device\'s code. New device: enter the admin code.',go:'Open',bad:function(n){return 'Wrong code.'+(n!=null?' '+n+' tries left.':'')},many:'Too many tries. Please wait 15 minutes.',net:'No connection. Please try again later.',
-  nt:'Set up a new device: give it a name and its own code (4 to 12 digits). It opens the app with that code from now on, and its captures show under that name.',nn:'Device name, e.g. iPhone Gavs',nc:'Its own code',nc2:'Repeat the code',nb:'Set up device',short:'Please use 4 to 12 digits',diff:'The codes do not match.',noname:'Please enter a name.',taken:'This name is already in use.',ctaken:'This code is already in use. Please choose another.'};
+ var X=de?{t:'Bitte gib den Code dieses Geräts ein.',hasC:'Ich habe schon einen Code',newD:'Neues Gerät einrichten',go:'Öffnen',bad:function(n){return 'Falscher Code.'+(n!=null?' Noch '+n+' Versuche.':'')},many:'Zu viele Versuche. Bitte warte 15 Minuten.',net:'Keine Verbindung. Bitte später erneut versuchen.',
+  nt:'Neues Gerät: Gib ihm einen Namen und einen eigenen Code (4 bis 12 Ziffern). Damit öffnet es künftig die App, und seine Aufnahmen sind unter diesem Namen zu sehen.',nn:'Name des Geräts, z. B. iPhone Gavs',nc:'Eigener Code',nc2:'Code wiederholen',nb:'Gerät anlegen',short:'Bitte 4 bis 12 Ziffern',diff:'Die Codes stimmen nicht überein.',noname:'Bitte einen Namen eingeben.',taken:'Dieser Name ist schon vergeben.',ctaken:'Dieser Code ist schon vergeben. Bitte einen anderen wählen.'}
+ :{t:'Please enter this device\'s code.',hasC:'I already have a code',newD:'Set up a new device',go:'Open',bad:function(n){return 'Wrong code.'+(n!=null?' '+n+' tries left.':'')},many:'Too many tries. Please wait 15 minutes.',net:'No connection. Please try again later.',
+  nt:'New device: give it a name and its own code (4 to 12 digits). It opens the app with that code from now on, and its captures show under that name.',nn:'Device name, e.g. iPhone Gavs',nc:'Its own code',nc2:'Repeat the code',nb:'Set up device',short:'Please use 4 to 12 digits',diff:'The codes do not match.',noname:'Please enter a name.',taken:'This name is already in use.',ctaken:'This code is already in use. Please choose another.'};
  var $=function(i){return document.getElementById(i)},set=function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
- $('teamGateT').textContent=X.t;$('teamGateB').textContent=X.go;$('teamNewT').textContent=X.nt;$('teamNewN').placeholder=X.nn;$('teamNewC').placeholder=X.nc;$('teamNewC2').placeholder=X.nc2;$('teamNewB').textContent=X.nb;
- var post=function(p,code,body){return fetch(B+p,{method:'POST',headers:body?{'X-Test-Code':code,'Content-Type':'application/json'}:{'X-Test-Code':code},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {st:r.status,d:d}})})};
+ $('teamGateT').textContent=X.t;$('teamGateB').textContent=X.go;$('teamNewT').textContent=X.nt;$('teamNewN').placeholder=X.nn;$('teamNewC').placeholder=X.nc;$('teamNewC2').placeholder=X.nc2;$('teamNewB').textContent=X.nb;$('teamGoCode').textContent=X.hasC;$('teamGoNew').textContent=X.newD;
+ var show=function(code){$('teamGateF').hidden=!code;$('teamNewF').hidden=!!code;setTimeout(function(){$(code?'teamGateC':'teamNewN').focus()},50)};
+ $('teamGoCode').onclick=function(){show(true)};$('teamGoNew').onclick=function(){show(false)};
+ // a device that had a code before (e.g. after it was locked) starts on the code form
+ try{if(localStorage.getItem('moda-team-who')||localStorage.getItem('moda-lock-hash'))show(true)}catch(e){}
+ var post=function(p,code,body){return fetch(B+p,{method:'POST',headers:body?{'Content-Type':'application/json'}:{'X-Test-Code':code},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {st:r.status,d:d}})})};
  // 200 = new Worker, 404 = older Worker without /ping (the code was still checked first); 401/429 = refused
  var check=function(code){return post('ping',code)};
  var gated=function(){return document.documentElement.classList.contains('gated')};
- if(gated()){setTimeout(function(){$('teamGateC').focus()},50)}
+ if(gated()){}
  else if(!/claude\.(ai|site)/.test(location.hostname)&&location.protocol!=='file:'){var c='';try{c=localStorage.getItem('moda-arch-code')||''}catch(e){}
   // the code may have been removed in the Worker: check it again quietly and lock the app if it is refused
   check(c).then(function(x){if(x.st===401){set('moda-team-ok',null);set('moda-arch-code',null);set('moda-team-who',null);location.reload()}else if(x.st===200&&x.d&&x.d.who)set('moda-team-who',String(x.d.who).slice(0,40))}).catch(function(){})}
@@ -440,14 +444,12 @@ input[type=text],input[type=date]{background:var(--surf);border-color:var(--line
  var enter=function(c,who){set('moda-arch-code',c);set('moda-team-ok','1');set('moda-team-who',who?String(who).slice(0,40):null);try{if(localStorage.getItem('moda-arch-on')==null)set('moda-arch-on','1')}catch(e){}
   if(who&&who!=='Admin')set('moda-arch-dev',String(who).replace(/[^A-Za-z0-9_-]+/g,'-').slice(0,40));
   var salt=crypto.getRandomValues(new Uint32Array(4)).join('-');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+c)).then(function(b){set('moda-lock-salt',salt);set('moda-lock-hash',Array.from(new Uint8Array(b)).map(function(v){return v.toString(16).padStart(2,'0')}).join(''));try{sessionStorage.setItem('moda-lock-ok','1')}catch(e){}location.reload()})};
- var admin='';
  $('teamGateF').onsubmit=function(e){e.preventDefault();var c=$('teamGateC').value.trim(),m=$('teamGateM');if(!c)return;m.textContent='…';
-  check(c).then(function(x){if(x.st===200&&x.d&&x.d.admin){admin=c;m.textContent='';$('teamGateF').hidden=true;$('teamNewF').hidden=false;setTimeout(function(){$('teamNewN').focus()},50);return}
-   if(x.st===200||x.st===404)return enter(c,x.d&&x.d.who);
+  check(c).then(function(x){if(x.st===200||x.st===404)return enter(c,x.d&&x.d.who);
    m.textContent=x.st===429?X.many:x.st===401?X.bad(x.d.left):X.net;$('teamGateC').select()}).catch(function(){m.textContent=X.net})};
  $('teamNewF').onsubmit=function(e){e.preventDefault();var n=$('teamNewN').value.trim(),c=$('teamNewC').value.trim(),m=$('teamNewM');
   if(!n){m.textContent=X.noname;return}if(!/^[0-9]{4,12}$/.test(c)){m.textContent=X.short;return}if(c!==$('teamNewC2').value.trim()){m.textContent=X.diff;return}m.textContent='…';
-  post('addcode',admin,{who:n,code:c}).then(function(x){if(x.st===200)return enter(c,x.d.who||n);
+  post('addcode','',{who:n,code:c}).then(function(x){if(x.st===200)return enter(c,x.d.who||n);
    m.textContent=x.d&&x.d.error==='name taken'?X.taken:x.d&&x.d.error==='code taken'?X.ctaken:x.d&&x.d.error==='bad code'?X.short:x.st===429?X.many:X.net}).catch(function(){m.textContent=X.net})};
 })();</script>
 <div class="top"><div class="bar">
