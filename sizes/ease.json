@@ -1,0 +1,1235 @@
+{
+ "_meta": {
+  "unit": "cm, full circumference, ease = finished garment measurement - body measurement",
+  "fit_mapping": "slim=fitted, regular=semi-fitted, loose=loose-fitting, oversize=very loose (Big4 classes)",
+  "inseam": "not eased: garment inseam ~= body inseam (length set by hem/shoe break)",
+  "half_measurements": "brand flat/half-chest values must be doubled before subtracting ease",
+  "stretch": "for knits/stretch denim ease may be zero or negative; scale by fabric stretch % (sewingforaliving_knit)",
+  "not_found": "Cooklin, Esmod, Hohenstein, Müller DOB tables: no numeric ease retrieved via search"
+ },
+ "women": {
+  "blouse": {
+   "slim": {
+    "chest": [
+     6,
+     8,
+     10
+    ],
+    "waist": [
+     4,
+     6,
+     10
+    ],
+    "hip": [
+     4,
+     6,
+     8
+    ],
+    "note": "big4_ease_chart fitted 7.6-10.2; ourlette fitted 6; dpm_aldrich_armstrong blocks ~7-8.3 bust; dressdeveloper K3 6/6/6; waist/hip derived"
+   },
+   "regular": {
+    "chest": [
+     10,
+     11.5,
+     13
+    ],
+    "waist": [
+     8,
+     10,
+     14
+    ],
+    "hip": [
+     6,
+     8,
+     11
+    ],
+    "note": "big4_ease_chart semi-fitted 10.5-12.7; ourlette regular 10; dressdeveloper K5 10/10/7; waist/hip partly derived"
+   },
+   "loose": {
+    "chest": [
+     13,
+     16,
+     20
+    ],
+    "waist": [
+     12,
+     16,
+     22
+    ],
+    "hip": [
+     10,
+     14,
+     18
+    ],
+    "note": "big4_ease_chart loose 13-20.3; ourlette relaxed 16; charlottekan loose 12.5-20; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     20,
+     28,
+     40
+    ],
+    "waist": [
+     20,
+     28,
+     40
+    ],
+    "hip": [
+     16,
+     24,
+     36
+    ],
+    "note": "big4_ease_chart very loose >20.3; ourlette oversized 28; max and waist/hip derived"
+   }
+  },
+  "shirt": {
+   "slim": {
+    "chest": [
+     7,
+     9,
+     11
+    ],
+    "waist": [
+     5,
+     7,
+     10
+    ],
+    "hip": [
+     5,
+     7,
+     9
+    ],
+    "note": "derived from blouse (same woven top tables: big4_ease_chart, ourlette); shirts sit at upper end"
+   },
+   "regular": {
+    "chest": [
+     10,
+     12,
+     14
+    ],
+    "waist": [
+     8,
+     11,
+     14
+    ],
+    "hip": [
+     7,
+     9,
+     12
+    ],
+    "note": "derived from blouse; big4 semi-fitted; ourlette regular 10"
+   },
+   "loose": {
+    "chest": [
+     14,
+     17,
+     20
+    ],
+    "waist": [
+     14,
+     18,
+     24
+    ],
+    "hip": [
+     12,
+     15,
+     20
+    ],
+    "note": "derived from blouse; big4 loose; ourlette relaxed 16"
+   },
+   "oversize": {
+    "chest": [
+     20,
+     28,
+     40
+    ],
+    "waist": [
+     20,
+     28,
+     40
+    ],
+    "hip": [
+     18,
+     26,
+     36
+    ],
+    "note": "ourlette oversized 28; big4 very loose >20; rest derived"
+   }
+  },
+  "tshirt": {
+   "slim": {
+    "chest": [
+     -5,
+     -2,
+     2
+    ],
+    "waist": [
+     -5,
+     -2,
+     2
+    ],
+    "hip": [
+     -4,
+     -1,
+     3
+    ],
+    "note": "ourlette knit fitted -2; dartsewing fitted knit -2.5 to -5; cashmerette negative ease; waist/hip derived (scale by fabric stretch %, sewingforaliving_knit)"
+   },
+   "regular": {
+    "chest": [
+     2,
+     5,
+     10
+    ],
+    "waist": [
+     2,
+     6,
+     12
+    ],
+    "hip": [
+     2,
+     5,
+     10
+    ],
+    "note": "ourlette knit regular 5; tee_retail 4-8 regular; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     10,
+     12,
+     16
+    ],
+    "waist": [
+     10,
+     14,
+     20
+    ],
+    "hip": [
+     8,
+     12,
+     16
+    ],
+    "note": "ourlette knit relaxed 12; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     18,
+     24,
+     32
+    ],
+    "waist": [
+     18,
+     26,
+     36
+    ],
+    "hip": [
+     16,
+     22,
+     30
+    ],
+    "note": "ourlette knit oversized 24; tee_retail >=20; hoodieoem 12-20; waist/hip derived"
+   }
+  },
+  "knit": {
+   "slim": {
+    "chest": [
+     -5,
+     0,
+     5
+    ],
+    "waist": [
+     -5,
+     0,
+     5
+    ],
+    "hip": [
+     -5,
+     0,
+     5
+    ],
+    "note": "cyc_knit very fitted -5..0, close 2.5-5; waist/hip derived"
+   },
+   "regular": {
+    "chest": [
+     5,
+     7.5,
+     10
+    ],
+    "waist": [
+     5,
+     9,
+     14
+    ],
+    "hip": [
+     5,
+     7.5,
+     12
+    ],
+    "note": "cyc_knit classic 5-10; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     10,
+     12.5,
+     15
+    ],
+    "waist": [
+     12,
+     16,
+     22
+    ],
+    "hip": [
+     10,
+     13,
+     18
+    ],
+    "note": "cyc_knit loose 10-15; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     15,
+     20,
+     30
+    ],
+    "waist": [
+     18,
+     25,
+     35
+    ],
+    "hip": [
+     15,
+     20,
+     30
+    ],
+    "note": "cyc_knit oversized >=15; dreamknit 15-20; max derived"
+   }
+  },
+  "jacket": {
+   "slim": {
+    "chest": [
+     8,
+     10,
+     11
+    ],
+    "waist": [
+     5,
+     7,
+     10
+    ],
+    "hip": [
+     5,
+     7,
+     10
+    ],
+    "note": "big4_ease_chart jacket fitted 9.5-10.8; dailysew lined jacket min 9-11.5; sewingforaliving fitted jacket 7.5-10 bust, 5-7.5 waist/hip; charlottekan jacket fitted 5-7.5 (lower outlier)"
+   },
+   "regular": {
+    "chest": [
+     11,
+     13,
+     15
+    ],
+    "waist": [
+     8,
+     11,
+     14
+    ],
+    "hip": [
+     7,
+     9,
+     12
+    ],
+    "note": "big4_ease_chart jacket semi-fitted 11.1-14.6; dressdeveloper K5 10/10/7; folhoffer 12-16 over sweater; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     15,
+     20,
+     25
+    ],
+    "waist": [
+     14,
+     20,
+     26
+    ],
+    "hip": [
+     12,
+     16,
+     22
+    ],
+    "note": "big4_ease_chart jacket loose 14.9-25.4; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     25,
+     30,
+     38
+    ],
+    "waist": [
+     25,
+     32,
+     40
+    ],
+    "hip": [
+     20,
+     28,
+     36
+    ],
+    "note": "big4_ease_chart jacket very loose >25.4; max and waist/hip derived"
+   }
+  },
+  "coat": {
+   "slim": {
+    "chest": [
+     13,
+     15,
+     17
+    ],
+    "waist": [
+     10,
+     13,
+     16
+    ],
+    "hip": [
+     8,
+     10,
+     13
+    ],
+    "note": "big4_ease_chart coat fitted 13.3-17.1; charlottekan coat fitted 13.5-17; dressdeveloper K7 14/14/10; sewingforaliving coat 12.5-18; waist/hip partly derived"
+   },
+   "regular": {
+    "chest": [
+     17,
+     19,
+     21
+    ],
+    "waist": [
+     15,
+     18,
+     22
+    ],
+    "hip": [
+     12,
+     15,
+     18
+    ],
+    "note": "big4_ease_chart coat semi-fitted 17.5-20.3; charlottekan 17-20.5; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     20,
+     25,
+     30
+    ],
+    "waist": [
+     22,
+     28,
+     34
+    ],
+    "hip": [
+     16,
+     22,
+     28
+    ],
+    "note": "big4_ease_chart coat loose 20.6-30.5; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     30,
+     35,
+     45
+    ],
+    "waist": [
+     32,
+     40,
+     50
+    ],
+    "hip": [
+     28,
+     34,
+     44
+    ],
+    "note": "big4_ease_chart coat very loose >30.5; max and waist/hip derived"
+   }
+  },
+  "dress": {
+   "slim": {
+    "chest": [
+     5,
+     7,
+     10
+    ],
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     4,
+     5,
+     7.5
+    ],
+    "note": "ourlette fitted woven dress 5-8 bust, 2.5-4 waist, 4-5 hip; megep_kadin temel beden 5/2/2; big4_ease_chart fitted bust 7.6-10.2, hip 5.1-7.6; patternreview_sheath waist 1.3-3.8, hip 5-10"
+   },
+   "regular": {
+    "chest": [
+     10,
+     11.5,
+     13
+    ],
+    "waist": [
+     5,
+     8,
+     12
+    ],
+    "hip": [
+     7.5,
+     9,
+     10
+    ],
+    "note": "big4_ease_chart semi-fitted bust 10.5-12.7, hip 7.9-10.2; waist derived (shift dress: more waist ease)"
+   },
+   "loose": {
+    "chest": [
+     13,
+     16,
+     20
+    ],
+    "waist": [
+     12,
+     20,
+     30
+    ],
+    "hip": [
+     10,
+     13,
+     15
+    ],
+    "note": "big4_ease_chart loose bust 13-20.3, hip 10.5-15.2; waist derived (unshaped)"
+   },
+   "oversize": {
+    "chest": [
+     20,
+     28,
+     40
+    ],
+    "waist": [
+     25,
+     35,
+     50
+    ],
+    "hip": [
+     15,
+     22,
+     35
+    ],
+    "note": "big4_ease_chart very loose >20.3 bust, >15.2 hip; ourlette oversized 28; waist derived"
+   }
+  },
+  "skirt": {
+   "slim": {
+    "chest": null,
+    "waist": [
+     1,
+     2,
+     3
+    ],
+    "hip": [
+     2,
+     4,
+     6
+    ],
+    "note": "armstrong skirt waist +2.5 (1in), hip +5 (2in); megep_etek waist +2, hip +2; big4_ease_chart close-fitting hip 0-4.8"
+   },
+   "regular": {
+    "chest": null,
+    "waist": [
+     2,
+     2.5,
+     4
+    ],
+    "hip": [
+     5,
+     6.5,
+     8
+    ],
+    "note": "big4_ease_chart fitted hip 5.1-7.6; armstrong; megep_etek bol rows up to 4 at waist/hip; waist 2-4"
+   },
+   "loose": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     4
+    ],
+    "hip": [
+     8,
+     10,
+     15
+    ],
+    "note": "big4_ease_chart semi-fitted 7.9-10.2 / loose 10.5-15.2 hip; waist band ease barely changes with fit (derived)"
+   },
+   "oversize": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     15,
+     20,
+     30
+    ],
+    "note": "big4_ease_chart very loose hip >15.2; max derived"
+   }
+  },
+  "trousers": {
+   "slim": {
+    "chest": null,
+    "waist": [
+     1,
+     2,
+     3
+    ],
+    "hip": [
+     2,
+     4,
+     5
+    ],
+    "note": "sewingforaliving fitted trousers waist 2.5-4, hip 2.5-5; armstrong pants waist +2.5 hip +5; aldrich trouser block ~1 cm waist ease"
+   },
+   "regular": {
+    "chest": null,
+    "waist": [
+     2,
+     2.5,
+     4
+    ],
+    "hip": [
+     5,
+     6.5,
+     8
+    ],
+    "note": "ourlette fitted woven trousers hip 5; big4_ease_chart fitted hip 5.1-7.6; waist 2.5 typical"
+   },
+   "loose": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     4
+    ],
+    "hip": [
+     8,
+     11,
+     15
+    ],
+    "note": "ourlette relaxed/wide-leg 8-15 hip; big4 loose 10.5-15.2"
+   },
+   "oversize": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     15,
+     20,
+     30
+    ],
+    "note": "big4 very loose >15.2; max derived"
+   }
+  },
+  "jeans": {
+   "slim": {
+    "chest": null,
+    "waist": [
+     -2,
+     0,
+     2
+    ],
+    "hip": [
+     -5,
+     -2.5,
+     3
+    ],
+    "note": "stretch denim: closetcore Ginger waist 0, hip ~-2.5; newasia waist -2..-6, hip -2..-5; diznew skinny stretch +1-2 waist, +2-3 hip. Depends on elastane %"
+   },
+   "regular": {
+    "chest": null,
+    "waist": [
+     0,
+     2,
+     3
+    ],
+    "hip": [
+     2,
+     3,
+     5
+    ],
+    "note": "diznew straight rigid +3 waist, +3 hip; julianamartejevs straight +4/+4; ohsewfearless rigid needs more ease"
+   },
+   "loose": {
+    "chest": null,
+    "waist": [
+     1,
+     2,
+     4
+    ],
+    "hip": [
+     5,
+     10,
+     15
+    ],
+    "note": "diznew loose 4-6 in hip (10-15); waist derived"
+   },
+   "oversize": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     12,
+     18,
+     25
+    ],
+    "note": "derived (baggy cuts beyond diznew loose range)"
+   }
+  }
+ },
+ "men": {
+  "shirt": {
+   "slim": {
+    "chest": [
+     9,
+     11,
+     12
+    ],
+    "waist": [
+     9,
+     12,
+     15
+    ],
+    "hip": [
+     9,
+     11,
+     14
+    ],
+    "note": "sewguide men's shirt extreme-slim 9 / slim 12 (chest, waist, hip); patternreview_mens slim 10-12; muller_hemd schmal 5.5 half = 11 full; askandy ~10"
+   },
+   "regular": {
+    "chest": [
+     14,
+     15,
+     16
+    ],
+    "waist": [
+     14,
+     16,
+     20
+    ],
+    "hip": [
+     14,
+     16,
+     18
+    ],
+    "note": "sewguide normal 16; patternreview_mens medium 14-16; muller_hemd normal 7.5 half = 15 full"
+   },
+   "loose": {
+    "chest": [
+     18,
+     20,
+     21
+    ],
+    "waist": [
+     18,
+     22,
+     28
+    ],
+    "hip": [
+     18,
+     20,
+     24
+    ],
+    "note": "sewguide loose 20; patternreview_mens loose ~20; muller_hemd weit 10.5 half = 21 full; waist/hip upper bounds derived"
+   },
+   "oversize": {
+    "chest": [
+     24,
+     28,
+     35
+    ],
+    "waist": [
+     26,
+     32,
+     40
+    ],
+    "hip": [
+     24,
+     28,
+     36
+    ],
+    "note": "derived (beyond loose shirt values; cf ourlette woven oversized 28)"
+   }
+  },
+  "tshirt": {
+   "slim": {
+    "chest": [
+     4,
+     6,
+     8
+    ],
+    "waist": [
+     4,
+     8,
+     12
+    ],
+    "hip": [
+     4,
+     6,
+     10
+    ],
+    "note": "tee_retail fitted 5-8; waist/hip derived"
+   },
+   "regular": {
+    "chest": [
+     8,
+     12,
+     15
+    ],
+    "waist": [
+     10,
+     14,
+     18
+    ],
+    "hip": [
+     8,
+     12,
+     16
+    ],
+    "note": "tee_retail regular 10-15 (some guides 4-8); waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     14,
+     17,
+     20
+    ],
+    "waist": [
+     16,
+     20,
+     24
+    ],
+    "hip": [
+     14,
+     17,
+     20
+    ],
+    "note": "derived between regular and oversize"
+   },
+   "oversize": {
+    "chest": [
+     20,
+     26,
+     35
+    ],
+    "waist": [
+     22,
+     30,
+     40
+    ],
+    "hip": [
+     20,
+     26,
+     35
+    ],
+    "note": "tee_retail oversized >=20; hoodieoem 12-20 / +15-25% chest width; portugal factory 12-16; max derived"
+   }
+  },
+  "knit": {
+   "slim": {
+    "chest": [
+     -5,
+     0,
+     5
+    ],
+    "waist": [
+     -2,
+     3,
+     8
+    ],
+    "hip": [
+     -5,
+     0,
+     5
+    ],
+    "note": "cyc_knit very fitted -5..0, close 2.5-5; men's waist derived"
+   },
+   "regular": {
+    "chest": [
+     5,
+     7.5,
+     10
+    ],
+    "waist": [
+     8,
+     12,
+     16
+    ],
+    "hip": [
+     5,
+     8,
+     12
+    ],
+    "note": "cyc_knit classic 5-10; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     10,
+     12.5,
+     15
+    ],
+    "waist": [
+     14,
+     18,
+     24
+    ],
+    "hip": [
+     10,
+     13,
+     18
+    ],
+    "note": "cyc_knit loose 10-15; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     15,
+     20,
+     30
+    ],
+    "waist": [
+     20,
+     26,
+     36
+    ],
+    "hip": [
+     15,
+     20,
+     30
+    ],
+    "note": "cyc_knit oversized >=15; max derived"
+   }
+  },
+  "jacket": {
+   "slim": {
+    "chest": [
+     8,
+     9,
+     10
+    ],
+    "waist": [
+     6,
+     9,
+     12
+    ],
+    "hip": [
+     4,
+     6,
+     8
+    ],
+    "note": "megep_ceket dar 4-5 per half = 8-10 full; tailoring_guides modern/slim 8-10; kim2019 preferred 5.2-8.3 (Korean formal); waist/hip derived (kim2019 jacket drop 6.9-12.1)"
+   },
+   "regular": {
+    "chest": [
+     10,
+     12,
+     14
+    ],
+    "waist": [
+     10,
+     14,
+     18
+    ],
+    "hip": [
+     6,
+     9,
+     12
+    ],
+    "note": "megep_ceket normal 6-7 half = 12-14 full; tailoring_guides 10-14 regular, 10-18 typical; waist/hip derived"
+   },
+   "loose": {
+    "chest": [
+     14,
+     16,
+     18
+    ],
+    "waist": [
+     16,
+     20,
+     26
+    ],
+    "hip": [
+     10,
+     14,
+     18
+    ],
+    "note": "megep_ceket bol 7-8 half = 14-16; tailoring_guides traditional 14+; waist/hip derived"
+   },
+   "oversize": {
+    "chest": [
+     18,
+     22,
+     28
+    ],
+    "waist": [
+     22,
+     28,
+     36
+    ],
+    "hip": [
+     16,
+     20,
+     26
+    ],
+    "note": "derived (above tailoring_guides 10-18 range)"
+   }
+  },
+  "coat": {
+   "slim": {
+    "chest": [
+     14,
+     16,
+     18
+    ],
+    "waist": [
+     12,
+     16,
+     20
+    ],
+    "hip": [
+     8,
+     10,
+     14
+    ],
+    "note": "derived: jacket regular + overcoat_guides 5-8 cm over suit jacket; consistent with big4 coat fitted 13.3-17.1"
+   },
+   "regular": {
+    "chest": [
+     18,
+     21,
+     24
+    ],
+    "waist": [
+     18,
+     22,
+     26
+    ],
+    "hip": [
+     12,
+     15,
+     18
+    ],
+    "note": "derived: jacket + 5-8 (overcoat_guides), double-breasted +8-10; big4 coat semi 17.5-20.3"
+   },
+   "loose": {
+    "chest": [
+     22,
+     26,
+     30
+    ],
+    "waist": [
+     24,
+     28,
+     34
+    ],
+    "hip": [
+     16,
+     20,
+     26
+    ],
+    "note": "big4 coat loose 20.6-30.5; derived"
+   },
+   "oversize": {
+    "chest": [
+     28,
+     34,
+     42
+    ],
+    "waist": [
+     30,
+     38,
+     48
+    ],
+    "hip": [
+     24,
+     30,
+     40
+    ],
+    "note": "big4 coat very loose >30.5; derived"
+   }
+  },
+  "trousers": {
+   "slim": {
+    "chest": null,
+    "waist": [
+     1,
+     2,
+     3
+    ],
+    "hip": [
+     2.5,
+     3.5,
+     4
+    ],
+    "note": "sewingforaliving_mens slim seat 2.5-4, waist ~2.5 total; wardley seat >3-4 causes drooping in tailored trousers"
+   },
+   "regular": {
+    "chest": null,
+    "waist": [
+     2,
+     2.5,
+     4
+    ],
+    "hip": [
+     4,
+     6,
+     8
+    ],
+    "note": "sewingforaliving fitted 2.5-5 / relaxed 7.5-10; derived midpoint"
+   },
+   "loose": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     4
+    ],
+    "hip": [
+     8,
+     10,
+     12
+    ],
+    "note": "sewingforaliving_mens relaxed/wide 10-15 (one table) or 7.5-10 (other)"
+   },
+   "oversize": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     12,
+     15,
+     20
+    ],
+    "note": "sewingforaliving_mens widest 10-15; max derived"
+   }
+  },
+  "jeans": {
+   "slim": {
+    "chest": null,
+    "waist": [
+     -1,
+     1,
+     2
+    ],
+    "hip": [
+     0,
+     2,
+     3
+    ],
+    "note": "diznew skinny stretch +1-2 waist, +2-3 hip; newasia negative ease for high stretch; men's denim usually lower elastane (derived)"
+   },
+   "regular": {
+    "chest": null,
+    "waist": [
+     1,
+     2.5,
+     3
+    ],
+    "hip": [
+     3,
+     4,
+     6
+    ],
+    "note": "diznew straight rigid +3/+3; julianamartejevs +4/+4"
+   },
+   "loose": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     4
+    ],
+    "hip": [
+     6,
+     10,
+     15
+    ],
+    "note": "diznew loose 4-6 in hip; waist derived"
+   },
+   "oversize": {
+    "chest": null,
+    "waist": [
+     2,
+     3,
+     5
+    ],
+    "hip": [
+     12,
+     18,
+     25
+    ],
+    "note": "derived"
+   }
+  },
+  "_not_applicable": "blouse, dress, skirt: no men's literature values; use women's tables if needed"
+ },
+ "sources": {
+  "big4_ease_chart": "Vogue/Butterick/McCall's (McCall Pattern Co.) body-ease chart, inches; reproduced by WeaverDee fitting guide https://weaverdee.com/pages/fit_vogue-butterick-mccall , Claire Kennedy 'Typical American Ease Chart' http://clairekennedydesign.com/classinfo/easechart.pdf , Bodice Boss (Free Library) https://www.thefreelibrary.com/BODICE+BOSS-a0572551787 . Bust dresses/blouses: close 0-2 7/8, fitted 3-4, semi 4 1/8-5, loose 5 1/8-8, very loose >8; jackets: fitted 3 3/4-4 1/4, semi 4 3/8-5 3/4, loose 5 7/8-10, very loose >10; coats: fitted 5 1/4-6 3/4, semi 6 7/8-8, loose 8 1/8-12, very loose >12; hip skirts/pants: close 0-1 7/8, fitted 2-3, semi 3 1/8-4, loose 4 1/8-6, very loose >6 (converted to cm)",
+  "armstrong": "Helen Joseph-Armstrong, Patternmaking for Fashion Design, 5th ed., Pearson. Basic bodice/skirt/pants spec: bust +2in, waist +1in, hip +2in (1/4 in waist, 1/2 in hip per quarter). Preview: https://api.pageplace.de/preview/DT0400.9781292037486_A24622054/preview-9781292037486_A24622054.pdf ; summary https://sewing.patternreview.com/SewingDiscussions/topic/114502",
+  "aldrich": "Winifred Aldrich, Metric Pattern Cutting for Women's Wear (5th/6th ed., Wiley-Blackwell) and Metric Pattern Cutting for Menswear (5th ed.). Blocks 'include the basic amount of ease required for the function of the block'; close-fitting bodice drafted from half bust + 5 cm; trouser block ~1 cm waist ease. https://ia601403.us.archive.org/6/items/sewing-books/ ; https://www.academia.edu/44235174/Metric_Pattern_Cutting_for_Womens_Wear",
+  "dpm_aldrich_armstrong": "Dresspatternmaking, 'Ease in the Bodice: Aldrich' / 'Joseph-Armstrong' (measured drafts: Aldrich sleeved block ~7 cm bust, ~12.5 cm upper bust; Armstrong ~8.25 cm bust, ~13.25 cm underarm). https://dresspatternmaking.com/other/analyzing-other-block-making-intro/ease-bodice-aldrich/ , https://dresspatternmaking.com/patternmaking-basics/analyzing-other-block-making-intro/ease-in-the-bodice-joseph-armstrong",
+  "gill_chadwick2009": "Gill, S. & Chadwick, N. (2009) Determination of ease allowances included in pattern construction methods. Int. J. Fashion Design, Technology and Education 2(1):23-31. https://doi.org/10.1080/17543260903018990 (five methods give inconsistent ease; no numbers retrieved)",
+  "gill2011": "Gill, S. (2011) Improving garment fit and function through ease quantification. J. Fashion Marketing and Management 15(2):228-241. https://doi.org/10.1108/13612021111132654 (ease = function, comfort, oversize, fabric, styling; no numbers retrieved)",
+  "kim2019": "Kim, Nam & Han, A quantification of the preferred ease allowance for the men's formal jacket patterns, Fashion and Textiles (2019) https://doi.org/10.1186/s40691-018-0165-x : preferred chest ease 5.17-8.25 cm, jacket chest-waist drop 6.90-12.09 cm",
+  "dressdeveloper": "The Dress Developer, Passformklassen table (Klasse 1..10, chest +1..+20 cm; Klasse 3 = 6/6/6, Klasse 5 = 10/10/7, Klasse 7 = 14/14/10 cm chest/waist/hip). https://www.dressdeveloper.de/infos/passformklassen/ ; also werdedesigner https://www.werdedesigner.com/passformklassen/ , de.wikipedia Passform https://de.wikipedia.org/wiki/Passform (classes not standardised)",
+  "folhoffer": "Folhoffer 'Richtig Maß nehmen': close jersey ~0, close woven +2-4, normal (blouse/shirt/trousers) +6-10, loose (coat/jacket over sweater) +12-16 cm. https://www.folhoffer.eu/richtig-massnehmen/ct-1554.html",
+  "muller_hemd": "M. Müller & Sohn Herrenhemd construction as cited on Hobbyschneiderin24: total ease on half chest schmal 5.5, normal 7.5, weit 10.5 cm. https://www.hobbyschneiderin24.net/forums/topic/194226-hemdkonstruktion-nach-m%C3%BCller-sohn/ ; Müller & Sohn https://www.muellerundsohn.com/allgemein/massnehmen-und-massberechnung-bei-herren/",
+  "megep_ceket": "T.C. MEB MEGEP, Erkek Ceket Kalıbı-1: half chest + dar 4-5 / normal 6-7 / bol 7-8 cm bolluk. https://www.megep.meb.gov.tr/mte_program_modul/moduller_pdf/Erkek%20Ceket%20Kal%C4%B1b%C4%B1-%201.pdf",
+  "megep_kadin": "T.C. MEB MEGEP, Temel Kadın Beden Kalıpları-1: beden +5, bel +2, kalça +2 cm (size 40). https://www.megep.meb.gov.tr/mte_program_modul/moduller_pdf/Temel%20Kad%C4%B1n%20Beden%20Kal%C4%B1plar%C4%B1-%201.pdf",
+  "megep_etek": "T.C. MEB MEGEP, Temel Etek Kalıpları: bel +2, kalça +2; looser rows up to +4. https://www.megep.meb.gov.tr/mte_program_modul/moduller_pdf/Temel%20Etek%20Kal%C4%B1plar%C4%B1.pdf",
+  "ourlette": "Ourlette, Ease explained / ease chart by garment: wearing ease bust 5-6, waist 2.5-4, hip 4-5; woven top 6/10/16/28, knit top -2/5/12/24 (fitted/regular/relaxed/oversized); fitted dress 5-8/2.5-4/4-5; trousers fitted hip 5, relaxed 8-15. https://ourlette.com/guides/ease-explained , https://ourlette.com/blog/how-much-ease-by-garment",
+  "charlottekan": "Charlotte Kan, What is ease in sewing (metric chart). https://charlottekan.com/blogs/sewingblog/what-is-ease-in-sewing-wearing-ease-design-ease-negative-ease-explained",
+  "sewingforaliving": "Sewing for a Living: ease table (fitted jacket 7.5-10 bust, coat over jacket 12.5-18; fitted trousers waist 2.5-4, hip 2.5-5) https://sewingforaliving.com/sewing-ease-how-to-add-it-to-patterns/",
+  "sewingforaliving_mens": "Sewing for a Living, men's pants draft: seat ease slim 2.5-4, relaxed/wide 10-15, waist ~2.5. https://sewingforaliving.com/how-to-draft-a-mens-pants-pattern-from-scratch/",
+  "sewingforaliving_knit": "Knit pattern reduction by stretch %: 0-25% none, <=50% -2%, 51-75% -3.5%, 76-100% -5%. https://sewingforaliving.com/how-to-draft-a-bodice-pattern-for-knit-fabrics/",
+  "dailysew": "The Daily Sew / Sewing Workshop minimum bust ease: blouse/dress 6.5-7.5, unlined jacket 7.5-10, lined jacket 9-11.5, coat 10-12.5 cm. https://thedailysew.com/blog/2025/03/when-and-how-to-do-a-full-bust-adjustment/ , https://sewingworkshop.com/files/HowToMeasure2013.pdf",
+  "sewguide": "SewGuide, Ease & design ease: men's shirt ease (chest, waist, hip) extreme-slim 9, slim 12, normal 16, loose 20 cm. https://sewguide.com/ease-in-clothing/",
+  "patternreview_mens": "PatternReview 'Wearing ease for mens shirts': slim 10-12, medium 14-16, loose ~20 cm. https://sewing.patternreview.com/SewingDiscussions/topic/108319",
+  "askandy": "Ask Andy forum, men's shirt chest fit: ~10 cm for slim. https://www.askandyaboutclothes.com/threads/mens-shirt-chest-fit-button-pulling.231449/",
+  "patternreview_sheath": "PatternReview 'Drafting a sheath dress': hip 2-4 in, waist 1/2-1 1/2 in. https://sewing.patternreview.com/SewingDiscussions/topic/106067",
+  "cashmerette": "Cashmerette, What is negative ease. https://blog.cashmerette.com/2019/02/what-is-negative-ease-and-how-does-it-work.html",
+  "dartsewing": "Dart ease calculator: fitted knit top -1 to -2 in at bust. https://dartsewing.com/ease",
+  "cyc_knit": "Craft Yarn Council fit categories as summarised by knitting guides: very close -5..0 / close 2.5-5 / classic 5-10 / loose 10-15 / oversized >=15 cm. https://www.knytstudio.com/blog/sweater-size-chart-and-ease , https://dreamknit.com/en/blogs/knitting-size-guide",
+  "tee_retail": "T-shirt fit guides: fitted 5-8, regular 10-15 (others 4-8), oversized >=20 cm. https://seller.alibaba.com/blogs/2026/southeast-asia/apparel/t-shirt-fit-types-sizing-guide-alibaba-b2b , https://www.blankclothing.com.au/chest-measurement-sizes-guide/",
+  "hoodieoem": "Hoodie OEM calculator: oversized 12-20 vs regular 4-6 cm chest ease. https://www.hoodieoem.com/hoodie-oversized-vs-regular-fit-calculator/ ; Portugal Clothing Factory drop-shoulder half-chest 58->64-66 cm https://www.portugalclothingfactory.com/blog/drop-shoulder-hoodie-manufacturing/",
+  "tailoring_guides": "Men's jacket chest ease 10-18 cm typical; slim 8-10, regular 10-14, traditional 14+. https://www.nathantailors.com/guides/how-to-measure-chest-for-suit-jacket , https://decrum.com/blogs/news/decoding-chest-ease-and-finished-garment-dimensions",
+  "overcoat_guides": "Overcoat over suit jacket: +5-8 cm over jacket chest (DB +8-10). https://suitsizecalculator.com/overcoat-size-calculator , https://www.askandyaboutclothes.com/threads/sizing-an-overcoat-topcoat.183190/",
+  "closetcore": "Closet Core, How to choose your size when making jeans (Ginger: zero waistband ease, hip ~1in negative, stretch denim). https://blog.closetcorepatterns.com/choose-size-making-jeans/",
+  "newasia": "New Asia Garment, jeans pattern for stretch fabric: waist -2..-6, hip -2..-5, thigh -1..-4 cm. https://www.newasiagarment.com/how-do-you-make-a-jeans-pattern-for-stretch-fabric/",
+  "diznew": "Diznew, How to pattern jeans: rigid straight +3 waist/+3 hip; skinny 2-5% stretch +1-2 waist/+2-3 hip; slim 1-2in, loose 4-6in hip. https://m.diznew.com/blog/How-to-Pattern-Jeans-An-Expert-Guide_b19809",
+  "julianamartejevs": "Juliana Martejevs basic jeans pattern: ~4 cm waist and hip ease. https://julianamartejevs.com/en/store/basic-jeans-sewing-pattern/",
+  "ohsewfearless": "Oh Sew Fearless, Making jeans: rigid patterns carry ease, stretch patterns zero/negative. https://www.ohsewfearless.com/making-jeans-fabric-and-pattern-buying-guide/",
+  "clothhabit": "Cloth Habit, jeans fitting: 2.5 cm drafted ease in 35% stretch denim wore like ~10 cm. https://clothhabit.com/in-process-jeans-fitting/",
+  "wardley": "Wardley London, how men's trousers should fit (seat ease >3-4 cm droops). https://wardleylondon.co.uk/blogs/journal/how-should-mens-trousers-fit",
+  "iso8559_en13402": "EN 13402-3:2017 / ISO 8559-1: size designation by BODY dimensions; garment dimensions not specified. https://standards.iteh.ai/catalog/standards/cen/6f32b946-60fb-4e0f-b355-1d999706a661/en-13402-3-2017 ; https://standards.iteh.ai/catalog/standards/sist/ac891b17-2ce5-44b6-b88d-f19f01b55b0e/sist-en-iso-8559-1-2021",
+  "hohenstein": "Hohenstein: Passformprüfung incl. Optimierung der Fertigmaßtabelle; body measured standing (no public ease numbers found). https://www.hohenstein.com/fileadmin/user_upload/Downloads/Factsheets/Factsheet_Passformpruefung_samt_Optimierung_der_Fertigmasstabelle_DE.pdf",
+  "smartpattern": "Smartpattern, trouser measurements: inseam taken on body crotch-to-floor; length is not given ease, only adjusted to hem/shoe. https://smartpattern.de/en/instructions/take-measurements-for-womens-trousers/"
+ }
+}

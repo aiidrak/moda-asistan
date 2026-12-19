@@ -46,7 +46,7 @@ def compact(brands):
     res = []
     for b in brands:
         res.append({'id': b['id'], 'n': b['brand'], 'r': b.get('runs', 'true'), 'f': [b.get('fit_de', ''), b.get('fit_en', '')],
-                    'c': [{'g': c['gender'][0], 'k': c['cat'], 'q': c['confidence'][0], 's': c.get('source', ''),
+                    'c': [{'g': c['gender'][0], 'k': c['cat'], 'q': c['confidence'][0], 's': c.get('source', ''), **({'d': c['derived']['fit']} if c.get('derived') else {}),
                            'rows': [[x['label'], x.get('eu'), r(x.get('chest')), r(x.get('waist')), r(x.get('hip')), r(x.get('inseam'))] for x in c['rows']]}
                           for c in b['charts']]})
     return json.dumps(res, ensure_ascii=False, separators=(',', ':'))
