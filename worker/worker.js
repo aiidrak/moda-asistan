@@ -3,8 +3,9 @@
 // Secrets/vars to set in Cloudflare: ANTHROPIC_API_KEY (secret), ALLOWED_ORIGINS (comma list, e.g. https://aiidrak.github.io)
 // Body {mode:'find', pieces:[{isim,renk,kesim,tur,size,brandSizes:{Brand:size}}], cut} -> {items:[{i,shop,brand,url,title,price,image,size,inStock}]}: Claude web search in the shops below.
 // Test archive: R2 bucket binding ARCHIVE + secret TEST_CODE. POST /archive/put?name=, /archive/list, /archive/get?name=, /archive/ping with header X-Test-Code.
-// Codes: TEST_CODE is the admin code (sees every device's records). TEAM_CODES gives each device its own code:
-// name=code pairs, comma separated, e.g. iPhone-Gavs=4821,Android-Ali=7395. A device code sees only its own records.
+// Codes: TEST_CODE is the one admin code (sees every device's records). Each device gets its own code when it is first
+// opened: the app sends the admin code to POST /archive/addcode {who, code}, and the Worker keeps it in R2 under _codes/.
+// A device code sees only its own records. Optional TEAM_CODES (name=code, comma separated) adds codes by hand.
 // Every request (AI, try-on, shop search, archive) needs one of these codes in X-Test-Code.
 // The name of the code used is stored with every upload and shown in the media folder and test report.
 // Binding for try-on: Workers AI, variable name AI. Body {mode:'tryon', person:dataURL, garment?:dataURL, prompt, seed?} -> {image:dataURL}
@@ -157,7 +158,19 @@ async function findProducts(body, env, h) {
 const ARCH_MAX = 60 * 1024 * 1024;
 function sameCode(a, b) { a = String(a || ''); b = String(b || ''); if (!a || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
 // null = code accepted; otherwise the refusal to send. Without TEST_CODE set, everything stays open as before.
-function teamCodes(env) {
+let codeCache = null, codeCacheT = 0;
+async function storedCodes(env) {
+  if (!env.ARCHIVE) return [];
+  if (codeCache && Date.now() - codeCacheT < 30000) return codeCache;
+  const out = [];
+  try {
+    const r = await env.ARCHIVE.list({ prefix: '_codes/', limit: 1000, include: ['customMetadata'] });
+    for (const o of r.objects) { const m = o.customMetadata || {}; if (m.who && m.code) out.push({ who: m.who, code: m.code }); }
+  } catch {}
+  codeCache = out; codeCacheT = Date.now();
+  return out;
+}
+async function teamCodes(env) {
   const out = [];
   if (env.TEST_CODE) out.push({ who: 'Admin', code: String(env.TEST_CODE).trim(), admin: true });
   for (const p of String(env.TEAM_CODES || '').split(',')) {
@@ -165,18 +178,18 @@ function teamCodes(env) {
     const who = p.slice(0, i).trim().replace(/[^A-Za-z0-9 ._-]/g, '').slice(0, 40), code = p.slice(i + 1).trim();
     if (who && code) out.push({ who, code });
   }
-  return out;
+  return out.concat(await storedCodes(env));
 }
 // the name of the matching code, or '' (every code is compared, so the time does not tell which one was close)
-function whoOf(req, env) { const c = req.headers.get('X-Test-Code'); let who = ''; for (const x of teamCodes(env)) if (sameCode(c, x.code) && !who) who = x.who; return who; }
+async function whoOf(req, env) { const c = req.headers.get('X-Test-Code'); let who = ''; for (const x of await teamCodes(env)) if (sameCode(c, x.code) && !who) who = x.who; return who; }
 async function codeCheck(req, env, h) {
-  if (!teamCodes(env).length) return null;
-  if (!env.ARCHIVE) return whoOf(req, env) ? null : json({ error: 'wrong code' }, 401, h);
+  if (!(await teamCodes(env)).length) return null;
+  if (!env.ARCHIVE) return (await whoOf(req, env)) ? null : json({ error: 'wrong code' }, 401, h);
   // brute-force guard: 5 wrong codes per IP lock the archive for that IP for 15 minutes
   const ip = (req.headers.get('CF-Connecting-IP') || 'x').replace(/[^0-9a-fA-F:.]/g, ''), lockKey = '_lock/' + ip, now = Date.now();
   let lk = null; try { const o = await env.ARCHIVE.get(lockKey); lk = o ? await o.json() : null; } catch {}
   if (lk && lk.n >= 5 && now - lk.t < 15 * 60 * 1000) return json({ error: 'too many attempts' }, 429, h);
-  if (!whoOf(req, env)) {
+  if (!(await whoOf(req, env))) {
     const n = lk && now - lk.t < 15 * 60 * 1000 ? lk.n + 1 : 1;
     await env.ARCHIVE.put(lockKey, JSON.stringify({ n, t: now }));
     return json({ error: 'wrong code', left: Math.max(0, 5 - n) }, 401, h);
@@ -185,16 +198,30 @@ async function codeCheck(req, env, h) {
   return null;
 }
 async function archive(req, env, h, path) {
-  if (!env.ARCHIVE || !teamCodes(env).length) return json({ error: 'archive not set up' }, 501, h);
+  if (!env.ARCHIVE || !(await teamCodes(env)).length) return json({ error: 'archive not set up' }, 501, h);
   const denied = await codeCheck(req, env, h);
   if (denied) return denied;
-  const who = whoOf(req, env), admin = who === 'Admin';
+  const who = await whoOf(req, env), admin = who === 'Admin';
   // a device code reaches only the records made with it; the admin code reaches all
   const mine = o => admin || ((o && o.customMetadata) || {}).who === who;
   if (path === '/archive/ping') return json({ ok: true, who, admin }, 200, h);
+  // a new device: the admin code creates its own code (name and code chosen on the device)
+  if (path === '/archive/addcode') {
+    if (!admin) return json({ error: 'admin only' }, 403, h);
+    let b = {}; try { b = await req.json(); } catch {}
+    const nw = String(b.who || '').trim().replace(/[^A-Za-z0-9 ._-]/g, '').slice(0, 40), code = String(b.code || '').trim();
+    if (!nw || nw === 'Admin') return json({ error: 'bad name' }, 400, h);
+    if (!/^[0-9]{4,12}$/.test(code)) return json({ error: 'bad code' }, 400, h);
+    const all = await teamCodes(env);
+    if (all.some(x => x.who.toLowerCase() === nw.toLowerCase())) return json({ error: 'name taken' }, 409, h);
+    if (all.some(x => x.code === code)) return json({ error: 'code taken' }, 409, h);
+    await env.ARCHIVE.put('_codes/' + nw.replace(/ /g, '_'), '', { customMetadata: { who: nw, code } });
+    codeCache = null;
+    return json({ ok: true, who: nw }, 200, h);
+  }
   const u = new URL(req.url), name = (u.searchParams.get('name') || '').replace(/[^A-Za-z0-9._\/-]/g, '').replace(/\.\.+/g, '.').slice(0, 200);
   if (path === '/archive/put') {
-    if (!/^[A-Za-z0-9_-]{2,40}\/[A-Za-z0-9._-]{3,150}$/.test(name) || name.startsWith('_lock')) return json({ error: 'bad name' }, 400, h);
+    if (!/^[A-Za-z0-9_-]{2,40}\/[A-Za-z0-9._-]{3,150}$/.test(name) || name.startsWith('_')) return json({ error: 'bad name' }, 400, h);
     if (+(req.headers.get('Content-Length') || 0) > ARCH_MAX) return json({ error: 'too large' }, 413, h);
     const had = await env.ARCHIVE.head(name);
     if (had && !mine(had)) return json({ error: 'not yours' }, 403, h);
@@ -207,12 +234,13 @@ async function archive(req, env, h, path) {
     const out = []; let cursor;
     for (let i = 0; i < 10; i++) {
       const r = await env.ARCHIVE.list({ cursor, limit: 1000, include: ['customMetadata', 'httpMetadata'] });
-      for (const o of r.objects) if (!o.key.startsWith('_lock/') && mine(o)) out.push({ name: o.key, size: o.size, date: o.uploaded, device: [(o.customMetadata || {}).who, (o.customMetadata || {}).device].filter(Boolean).join(' · '), who: (o.customMetadata || {}).who || '', kind: (o.customMetadata || {}).kind || '', type: (o.httpMetadata || {}).contentType || '' });
+      for (const o of r.objects) if (!o.key.startsWith('_') && mine(o)) out.push({ name: o.key, size: o.size, date: o.uploaded, device: [(o.customMetadata || {}).who, (o.customMetadata || {}).device].filter(Boolean).join(' · '), who: (o.customMetadata || {}).who || '', kind: (o.customMetadata || {}).kind || '', type: (o.httpMetadata || {}).contentType || '' });
       if (!r.truncated) break; cursor = r.cursor;
     }
     out.sort((a, b) => (a.date < b.date ? 1 : -1));
     return json({ items: out }, 200, h);
   }
+  if (name.startsWith('_')) return json({ error: 'not found' }, 404, h);
   if (path === '/archive/get') {
     const o = await env.ARCHIVE.get(name);
     if (o && !mine(o)) return json({ error: 'not found' }, 404, h);
@@ -220,7 +248,7 @@ async function archive(req, env, h, path) {
     return new Response(o.body, { headers: { 'Content-Type': (o.httpMetadata && o.httpMetadata.contentType) || 'application/octet-stream', 'Cache-Control': 'private, max-age=3600', ...h } });
   }
   if (path === '/archive/del') {
-    if (!name || name.startsWith('_lock')) return json({ error: 'bad name' }, 400, h);
+    if (!name) return json({ error: 'bad name' }, 400, h);
     const o = await env.ARCHIVE.head(name);
     if (o && !mine(o)) return json({ error: 'not found' }, 404, h);
     await env.ARCHIVE.delete(name); return json({ ok: true }, 200, h);
