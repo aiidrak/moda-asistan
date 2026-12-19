@@ -5373,9 +5373,9 @@ async function localCheck(k,blobs,opt){
  const de=LANG==='de';
  const b=k==='video'?blobs[Math.floor(blobs.length/2)]:blobs[0];const img=await createImageBitmap(b);const W=img.width,H=img.height;
  let L=null;try{L=(V.pose.detect(img).landmarks||[])[0]}catch(e){}
- const vis=i=>!!(L&&L[i]&&(L[i].visibility??1)>(i>=27?.3:.45)&&L[i].y>0&&L[i].y<1&&L[i].x>0&&L[i].x<1);
+ const vis=i=>!!(L&&L[i]&&(L[i].visibility??1)>(i>=27?.5:.45)&&L[i].y>0&&L[i].y<(i>=27?.985:1)&&L[i].x>0&&L[i].x<1);/* feet: the model guesses cut-off feet near the lower edge, so they must be clearly inside */
  d.person=!!(L&&(vis(11)||vis(12))&&(vis(23)||vis(24)));d.lm=L?L.filter(q=>(q.visibility??1)>.5&&q.y>0&&q.y<1).length:0;if(!L||!(vis(11)||vis(12))||!(vis(23)||vis(24)))return{d,ok:false,problem:'noperson',info:de?'keine Person erkannt':'no person detected'};
- const headGeo=k!=='on'&&L[0]&&L[11]&&L[12]&&L[0].x>0&&L[0].x<1&&L[0].y>0&&L[0].y<Math.min(L[11].y,L[12].y),headIn=vis(0)||vis(7)||vis(8)||headGeo,feetIn=vis(27)||vis(28)||vis(29)||vis(30)||vis(31)||vis(32);
+ const headGeo=k!=='on'&&L[0]&&L[11]&&L[12]&&L[0].x>0&&L[0].x<1&&L[0].y>0&&L[0].y<Math.min(L[11].y,L[12].y),headIn=vis(0)||vis(7)||vis(8)||headGeo,feetIn=(vis(27)||vis(28))&&(vis(29)||vis(30)||vis(31)||vis(32));
  d.head=headIn;d.feet=feetIn;d.part=!headIn&&!feetIn?'both':!headIn?'head':!feetIn?'feet':null;if((!headIn||!feetIn)&&!(opt&&opt.cloth))return{d,ok:false,problem:'frame',part:!headIn&&!feetIn?'both':!headIn?'head':'feet',info:de?(!headIn?'Kopf nicht im Bild':'Füße nicht im Bild'):(!headIn?'head not in frame':'feet not in frame')};
  const av=(i,j)=>(L[i].y+L[j].y)/2,shY=av(11,12),hipY=av(23,24),knY=av(25,26),anY=av(27,28),topY=Math.max(0,L[0].y-(hipY-shY)*.55);
  let xs=[];for(const i of[0,11,12,13,14,15,16,23,24,25,26,27,28])if(vis(i))xs.push(L[i].x);
@@ -5433,7 +5433,10 @@ async function checkShot(k,blobs){
  const prompt=`You check a body-scan capture for a tailoring app. Expected view: ${SHOT_EN[k]}. Required capture: thin underwear only.
 Decide if the image is usable. Problems: "clothed" if the person wears anything beyond thin underwear or bikini-style swimwear; tight clothing (leggings, tights, shapewear, bodysuits, compression or sports tops, cycling shorts) counts as clothing because it changes the measurements (${body?'relevant here':'ignore for this view'}), "angle" if the view or orientation does not match the expected view, "frame" if body parts needed for this view are cut off, "light" if too dark or blurry.
 Return ONLY JSON: {"ok":true|false,"problem":"none|clothed|angle|frame|light|other","item":"if clothed: the garment(s) to take off, 1-3 words in ${langName()}, else empty","padded_bra":true if the person wears a padded, push-up or thick moulded bra, else false}`;
- try{const r=await s.json(prompt,{images:blobs,modelTier:'fast'});return r&&typeof r.ok==='boolean'?r:{ok:true}}catch(e){return{ok:true}}
+ try{const r=await s.json(prompt,{images:blobs,modelTier:'fast'});try{TL.log('aiCheck',{k,ok:r&&r.ok,p:r&&r.problem,item:r&&r.item})}catch(e){}
+  /* a vague 'other' (or an answer without a reason) from the AI is not a reason to reject: the on-device check decides then */
+  if(r&&r.ok===false&&!['clothed','angle','frame','light'].includes(r.problem))return localCheck(k,blobs);
+  return r&&typeof r.ok==='boolean'?r:{ok:true}}catch(e){return{ok:true}}
 }
 async function onScan(f,isVid){
  if(!f)return;const k=SHOTK[S.shotI],tok=++scanTok;
@@ -5480,14 +5483,22 @@ function camStop(){watchStop();recStop();if(camS){camS.getTracks().forEach(t=>t.
 function shotAv(){const k=SHOTK[S.shotI],w=watchOn&&BODYK.includes(k);holo($('#shotHolo'),avO({mode:'scanpose',scene:'none',done:SHOTK.filter(x=>S.ok[x]),live:S.scanning?{k,t0:S.liveT0||performance.now(),dur:k==='video'?30000:15000}:null,face:w&&S.lm&&k==='on'?0:FACE_ANG[k],alpha:.55+.45*okN()/SHOTK.length,scan:!!S.scanning,bad:!!S.bad&&!S.scanning,vis:w?S.vis:null,lm:w&&k==='on'?S.lm:null,lmAsp:S.lmAsp,tag:`${T('scanH')} · ${okN()}/${SHOTK.length}`}))}
 const BODYK=['on','yan','yan2','arka','video'],PARTK=['head','torso','arms','hips','legs','feet'],PART_Y={head:.04,torso:.3,arms:.38,hips:.5,legs:.72,feet:.94};
 let watchOn=false,watchTok=0,sessRec=null,sessChunks=[],visKey='';
-function partsVis(L){const v=i=>L&&L[i]&&(L[i].visibility??1)>(i>=27?.3:.45)&&L[i].y>0&&L[i].y<1&&L[i].x>0&&L[i].x<1;const any=a=>a.some(v);
- return{head:any([0,2,5,7,8])||!!(L&&L[0]&&L[11]&&L[12]&&(v(11)||v(12))&&L[0].x>0&&L[0].x<1&&L[0].y>0&&L[0].y<Math.min(L[11].y,L[12].y)),torso:any([11,12])&&any([23,24]),arms:any([13,14,15,16]),hips:any([23,24]),legs:any([25,26]),feet:any([27,28,29,30,31,32])}}
-async function watchStart(){if(watchOn||!camS)return;watchOn=true;const tok=++watchTok;
+function partsVis(L){const v=i=>L&&L[i]&&(L[i].visibility??1)>(i>=27?.5:.45)&&L[i].y>0&&L[i].y<(i>=27?.985:1)&&L[i].x>0&&L[i].x<1;const any=a=>a.some(v);
+ return{head:any([0,2,5,7,8])||!!(L&&L[0]&&L[11]&&L[12]&&(v(11)||v(12))&&L[0].x>0&&L[0].x<1&&L[0].y>0&&L[0].y<Math.min(L[11].y,L[12].y)),torso:any([11,12])&&any([23,24]),arms:any([13,14,15,16]),hips:any([23,24]),legs:any([25,26]),feet:any([27,28])&&any([29,30,31,32])}}
+/* Avatar follow: the raw pose jitters and low-confidence joints jump around (they made the avatar twitch).
+   Confident joints are smoothed; a joint that drops out or jumps implausibly far keeps its last good place for a short while. */
+function smoothLM(L,now){const P=smoothLM.p;if(!L){if(P&&now-smoothLM.t>800)smoothLM.p=null;return smoothLM.p}
+ if(!P||now-smoothLM.t>800){smoothLM.p=L.map(q=>({...q,_t:now}));smoothLM.t=now;return smoothLM.p}
+ const out=L.map((q,i)=>{const o=P[i],v=q.visibility??1;if(!o)return{...q,_t:now};const d=Math.hypot(q.x-o.x,q.y-o.y);
+  if(v<.5||(d>.18&&v<.85)){return now-o._t<700?o:{...q,_t:now}}
+  const a=d>.06?.7:.4;return{...q,x:o.x+(q.x-o.x)*a,y:o.y+(q.y-o.y)*a,z:q.z!=null&&o.z!=null?o.z+(q.z-o.z)*a:q.z,_t:now}});
+ smoothLM.p=out;smoothLM.t=now;return out}
+async function watchStart(){if(watchOn||!camS)return;watchOn=true;const tok=++watchTok;smoothLM.p=null;
  const V=await LV().catch(()=>null);let last=performance.now();
  while(tok===watchTok&&camS){const v=$('#cam'),now=performance.now(),dt=now-last;last=now;
   if(!V){S.vis=null;S.allVis=true;S.visSince=S.visSince||now}
   else{let L=null;if(v.videoWidth){try{L=(V.pose.detect(v).landmarks||[])[0]||null}catch(e){}}
-   S.lm=L;S.lmAsp=v.videoWidth/(v.videoHeight||1);{const raw=L?partsVis(L):Object.fromEntries(PARTK.map(p=>[p,false]));S.seen=S.seen||{};PARTK.forEach(p=>{if(raw[p])S.seen[p]=now});S.vis=Object.fromEntries(PARTK.map(p=>[p,!!S.seen[p]&&now-S.seen[p]<1200]))}
+   S.lm=smoothLM(L,now);S.lmAsp=v.videoWidth/(v.videoHeight||1);{const raw=L?partsVis(L):Object.fromEntries(PARTK.map(p=>[p,false]));S.seen=S.seen||{};PARTK.forEach(p=>{if(raw[p])S.seen[p]=now});S.vis=Object.fromEntries(PARTK.map(p=>[p,!!S.seen[p]&&now-S.seen[p]<900]))}
    S.miss=PARTK.filter(p=>!S.vis[p]);S.allVis=!S.miss.length;if(S.allVis)S.visSince=S.visSince||now;else S.visSince=0}
   const k=SHOTK[S.shotI];if(S.scanning&&BODYK.includes(k)){if(!S.allVis){S.scanPaused=true;S.liveT0+=dt}else S.scanPaused=false}else S.scanPaused=false;
   if(cur==='shot'){shotAv();visMsg()}
