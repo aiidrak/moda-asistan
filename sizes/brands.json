@@ -693,6 +693,310 @@
    ]
   },
   {
+   "id": "altinyildizclassics",
+   "brand": "Altınyıldız Classics",
+   "origin": "TR",
+   "shops": [
+    "altinyildizclassics.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        75.0,
+        77.0
+       ],
+       "hip": [
+        91.0,
+        92.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        79.0,
+        81.0
+       ],
+       "hip": [
+        95.0,
+        96.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        83.0,
+        85.0
+       ],
+       "hip": [
+        99.0,
+        100.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        87.0,
+        89.0
+       ],
+       "hip": [
+        103.0,
+        104.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        91.0,
+        93.0
+       ],
+       "hip": [
+        107.0,
+        108.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        95.0,
+        97.0
+       ],
+       "hip": [
+        111.0,
+        112.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        99.0,
+        101.0
+       ],
+       "hip": [
+        115.0,
+        116.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        103.0,
+        105.0
+       ],
+       "hip": [
+        119.0,
+        120.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "60",
+       "eu": "60",
+       "chest": null,
+       "waist": [
+        107.0,
+        109.0
+       ],
+       "hip": [
+        123.0,
+        124.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "62",
+       "eu": "62",
+       "chest": null,
+       "waist": [
+        111.0,
+        113.0
+       ],
+       "hip": [
+        127.0,
+        128.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "64",
+       "eu": "64",
+       "chest": null,
+       "waist": [
+        115.0,
+        117.0
+       ],
+       "hip": [
+        131.0,
+        132.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "66",
+       "eu": "66",
+       "chest": null,
+       "waist": [
+        119.0,
+        121.0
+       ],
+       "hip": [
+        135.0,
+        136.5
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.altinyildizclassics.com/p_slim-fit-casual-pantolon_2509183",
+     "confidence": "low",
+     "derived": {
+      "garment": "trousers",
+      "fit": "slim"
+     }
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        97.0,
+        99.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        101.0,
+        103.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        105.0,
+        107.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        111.0,
+        113.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        117.0,
+        119.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "",
+       "chest": [
+        123.0,
+        125.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4XL",
+       "eu": "",
+       "chest": [
+        129.0,
+        131.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "5XL",
+       "eu": "",
+       "chest": [
+        135.0,
+        137.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "6XL",
+       "eu": "",
+       "chest": [
+        141.0,
+        143.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.altinyildizclassics.com/p_regular-fit-desenli-gomlek_3732848",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
+    }
+   ]
+  },
+  {
    "id": "americaneagle",
    "brand": "American Eagle",
    "origin": "US",
@@ -3131,13 +3435,57 @@
    "brand": "Carhartt WIP",
    "origin": "DE",
    "shops": [
-    "carhartt-wip.com",
-    "zalando.de"
+    "carhartt-wip.com"
    ],
    "runs": "true",
    "fit_de": "",
    "fit_en": "",
    "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        100.0,
+        104.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        108.0,
+        112.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        118.0,
+        122.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://merchantmenswear.co.uk/pages/copy-of-carhartt-wip-merton-crew-knit-size-chart-1",
+     "confidence": "low",
+     "derived": {
+      "garment": "jacket",
+      "fit": "regular"
+     }
+    },
     {
      "gender": "men",
      "cat": "all",
@@ -3569,6 +3917,335 @@
      ],
      "source": "https://int.claudiepierlot.com/en/size-guide/sizeguide.html",
      "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "colins",
+   "brand": "Colin's",
+   "origin": "TR",
+   "shops": [
+    "colins.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "27",
+       "eu": "27",
+       "chest": null,
+       "waist": [
+        72.5,
+        75.5
+       ],
+       "hip": [
+        89.5,
+        92.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "28",
+       "eu": "28",
+       "chest": null,
+       "waist": [
+        75.0,
+        78.0
+       ],
+       "hip": [
+        92.0,
+        95.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "29",
+       "eu": "29",
+       "chest": null,
+       "waist": [
+        77.5,
+        80.5
+       ],
+       "hip": [
+        94.5,
+        97.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "30",
+       "eu": "30",
+       "chest": null,
+       "waist": [
+        80.0,
+        83.0
+       ],
+       "hip": [
+        97.0,
+        100.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "31",
+       "eu": "31",
+       "chest": null,
+       "waist": [
+        82.5,
+        85.5
+       ],
+       "hip": [
+        99.5,
+        102.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "32",
+       "eu": "32",
+       "chest": null,
+       "waist": [
+        85.0,
+        88.0
+       ],
+       "hip": [
+        102.0,
+        105.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "33",
+       "eu": "33",
+       "chest": null,
+       "waist": [
+        87.5,
+        90.5
+       ],
+       "hip": [
+        104.5,
+        107.5
+       ],
+       "inseam": null
+      },
+      {
+       "label": "34",
+       "eu": "34",
+       "chest": null,
+       "waist": [
+        90.0,
+        93.0
+       ],
+       "hip": [
+        107.0,
+        110.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "36",
+       "eu": "36",
+       "chest": null,
+       "waist": [
+        95.0,
+        98.0
+       ],
+       "hip": [
+        112.0,
+        115.0
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.colins.com.tr/p/slim-fit-erkek-black-denim-jean-pantolon-50559",
+     "confidence": "medium",
+     "derived": {
+      "garment": "jeans",
+      "fit": "slim"
+     }
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        86.0,
+        92.0
+       ],
+       "waist": [
+        80.0,
+        88.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        90.0,
+        96.0
+       ],
+       "waist": [
+        84.0,
+        92.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        94.0,
+        100.0
+       ],
+       "waist": [
+        88.0,
+        96.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        98.0,
+        104.0
+       ],
+       "waist": [
+        92.0,
+        100.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        104.0,
+        110.0
+       ],
+       "waist": [
+        98.0,
+        106.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        110.0,
+        116.0
+       ],
+       "waist": [
+        104.0,
+        112.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.colins.com.tr/p/slim-fit-erkek-black-denim-jean-pantolon-50559",
+     "confidence": "medium",
+     "derived": {
+      "garment": "coat",
+      "fit": "regular"
+     }
+    },
+    {
+     "gender": "women",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        76.0,
+        80.0
+       ],
+       "waist": [
+        72.0,
+        78.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        80.0,
+        84.0
+       ],
+       "waist": [
+        76.0,
+        82.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        84.0,
+        88.0
+       ],
+       "waist": [
+        80.0,
+        86.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        89.0,
+        93.0
+       ],
+       "waist": [
+        85.0,
+        91.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        94.0,
+        98.0
+       ],
+       "waist": [
+        90.0,
+        96.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.colins.com.tr/p/slim-fit-erkek-black-denim-jean-pantolon-50559",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
     }
    ]
   },
@@ -4265,17 +4942,176 @@
    ]
   },
   {
-   "id": "defacto",
-   "brand": "DeFacto",
+   "id": "damat",
+   "brand": "Damat",
    "origin": "TR",
    "shops": [
-    "defacto.com.tr",
-    "trendyol.com"
+    "dsdamat.com",
+    "damattween.com"
    ],
    "runs": "true",
    "fit_de": "",
    "fit_en": "",
    "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        92.0,
+        95.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        96.0,
+        99.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        100.0,
+        103.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        104.0,
+        107.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        108.0,
+        111.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        112.0,
+        115.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.dsdamat.com/urun/ds-damat-smokin-gomlek-slim-fit--398861.html",
+     "confidence": "low",
+     "derived": {
+      "garment": "shirt",
+      "fit": "slim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "defacto",
+   "brand": "DeFacto",
+   "origin": "TR",
+   "shops": [
+    "defacto.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "28",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        79.0,
+        82.0
+       ],
+       "hip": [
+        97.0,
+        100.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "30",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        83.0,
+        86.0
+       ],
+       "hip": [
+        101.0,
+        104.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "32",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        87.0,
+        90.0
+       ],
+       "hip": [
+        105.0,
+        108.0
+       ],
+       "inseam": null
+      },
+      {
+       "label": "34",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        93.0,
+        96.0
+       ],
+       "hip": [
+        109.0,
+        112.0
+       ],
+       "inseam": null
+      }
+     ],
+     "source": "https://www.amazon.com.tr/DeFacto-R8788AZ-Pedro-Normal-Pantolon/dp/B09JKQTX52",
+     "confidence": "low",
+     "derived": {
+      "garment": "jeans",
+      "fit": "slim"
+     }
+    },
     {
      "gender": "women",
      "cat": "all",
@@ -5748,6 +6584,88 @@
      ],
      "source": "https://www.intersport.de/esprit-groessentabelle/",
      "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "eterna",
+   "brand": "ETERNA",
+   "origin": "DE",
+   "shops": [
+    "eterna.de",
+    "hemden.de"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "M",
+       "eu": "39/40",
+       "chest": [
+        100.0,
+        102.0
+       ],
+       "waist": [
+        86.0,
+        92.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "41/42",
+       "chest": [
+        106.0,
+        108.0
+       ],
+       "waist": [
+        94.0,
+        100.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "45/46",
+       "chest": [
+        122.0,
+        124.0
+       ],
+       "waist": [
+        110.0,
+        116.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "47/48",
+       "chest": [
+        130.0,
+        132.0
+       ],
+       "waist": [
+        118.0,
+        124.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.eterna.de/eterna-groessentabelle",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
     }
    ]
   },
@@ -9050,17 +9968,462 @@
    ]
   },
   {
-   "id": "koton",
-   "brand": "Koton",
+   "id": "kigili",
+   "brand": "Kiğılı",
    "origin": "TR",
    "shops": [
-    "koton.com",
-    "trendyol.com"
+    "kigili.com"
    ],
    "runs": "true",
    "fit_de": "",
    "fit_en": "",
    "charts": [
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "40",
+       "eu": "40",
+       "chest": null,
+       "waist": [
+        67.0,
+        69.0
+       ],
+       "hip": [
+        81.0,
+        82.5
+       ],
+       "inseam": [
+        80,
+        80
+       ]
+      },
+      {
+       "label": "42",
+       "eu": "42",
+       "chest": null,
+       "waist": [
+        71.0,
+        73.0
+       ],
+       "hip": [
+        85.0,
+        86.5
+       ],
+       "inseam": [
+        80,
+        80
+       ]
+      },
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": null,
+       "waist": [
+        75.0,
+        77.0
+       ],
+       "hip": [
+        89.0,
+        90.5
+       ],
+       "inseam": [
+        80,
+        80
+       ]
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        79.0,
+        81.0
+       ],
+       "hip": [
+        93.0,
+        94.5
+       ],
+       "inseam": [
+        80,
+        80
+       ]
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        83.0,
+        85.0
+       ],
+       "hip": [
+        97.0,
+        98.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        87.0,
+        89.0
+       ],
+       "hip": [
+        101.0,
+        102.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        91.0,
+        93.0
+       ],
+       "hip": [
+        105.0,
+        106.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        95.0,
+        97.0
+       ],
+       "hip": [
+        109.0,
+        110.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        99.0,
+        101.0
+       ],
+       "hip": [
+        113.0,
+        114.5
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        103.0,
+        105.0
+       ],
+       "hip": [
+        117.0,
+        118.5
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "60",
+       "eu": "60",
+       "chest": null,
+       "waist": [
+        107.0,
+        109.0
+       ],
+       "hip": [
+        121.0,
+        122.5
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "62",
+       "eu": "62",
+       "chest": null,
+       "waist": [
+        111.0,
+        113.0
+       ],
+       "hip": [
+        125.0,
+        126.5
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      },
+      {
+       "label": "64",
+       "eu": "64",
+       "chest": null,
+       "waist": [
+        115.0,
+        117.0
+       ],
+       "hip": [
+        129.0,
+        130.5
+       ],
+       "inseam": [
+        82,
+        82
+       ]
+      }
+     ],
+     "source": "https://www.kigili.com/products/mavi-uzun-kol-slim-fit-pamuk-cizgili-gomlek-ky26400000069690",
+     "confidence": "medium",
+     "derived": {
+      "garment": "trousers",
+      "fit": "slim"
+     }
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        93.0,
+        95.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        97.0,
+        99.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        101.0,
+        103.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        105.0,
+        107.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        110.0,
+        112.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "2X",
+       "eu": "",
+       "chest": [
+        116.0,
+        118.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3X",
+       "eu": "",
+       "chest": [
+        124.0,
+        126.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4X",
+       "eu": "",
+       "chest": [
+        130.0,
+        132.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "5X",
+       "eu": "",
+       "chest": [
+        136.0,
+        138.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "6X",
+       "eu": "",
+       "chest": [
+        142.0,
+        144.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "7X",
+       "eu": "",
+       "chest": [
+        148.0,
+        150.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.kigili.com/products/mavi-uzun-kol-slim-fit-pamuk-cizgili-gomlek-ky26400000069690",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
+    }
+   ]
+  },
+  {
+   "id": "koton",
+   "brand": "Koton",
+   "origin": "TR",
+   "shops": [
+    "koton.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "jeans",
+     "rows": [
+      {
+       "label": "29",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        75.0,
+        78.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "30",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        77.0,
+        80.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "31",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        79.5,
+        82.5
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "32",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        82.0,
+        85.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "33",
+       "eu": "",
+       "chest": null,
+       "waist": [
+        84.5,
+        87.5
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.koton.com/tr/erkek-brad-slim-fit-jean-pantolon/p/1KAM45014LD740",
+     "confidence": "low",
+     "derived": {
+      "garment": "jeans",
+      "fit": "slim"
+     }
+    },
     {
      "gender": "women",
      "cat": "all",
@@ -13518,6 +14881,102 @@
    ]
   },
   {
+   "id": "muji",
+   "brand": "MUJI",
+   "origin": "JP",
+   "shops": [
+    "muji.us",
+    "muji.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        91.0,
+        93.0
+       ],
+       "waist": [
+        83.0,
+        89.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        96.0,
+        98.0
+       ],
+       "waist": [
+        88.0,
+        94.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        101.0,
+        103.0
+       ],
+       "waist": [
+        93.0,
+        99.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        109.0,
+        111.0
+       ],
+       "waist": [
+        101.0,
+        107.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        117.0,
+        119.0
+       ],
+       "waist": [
+        109.0,
+        115.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.muji.us/products/mens-washed-broad-shirt-aca9622a",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
+    }
+   ]
+  },
+  {
    "id": "mustang",
    "brand": "Mustang",
    "origin": "DE",
@@ -15040,6 +16499,115 @@
      ],
      "source": "https://sizechart.net/what-is-the-size-chart-at-old-navy/",
      "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "olymp",
+   "brand": "OLYMP",
+   "origin": "DE",
+   "shops": [
+    "olymp.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": "37-38",
+       "chest": [
+        98.0,
+        100.0
+       ],
+       "waist": [
+        82.0,
+        88.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "39-40",
+       "chest": [
+        104.0,
+        106.0
+       ],
+       "waist": [
+        86.0,
+        92.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "41-42",
+       "chest": [
+        110.0,
+        112.0
+       ],
+       "waist": [
+        92.0,
+        98.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "43-44",
+       "chest": [
+        116.0,
+        118.0
+       ],
+       "waist": [
+        102.0,
+        108.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "45-46",
+       "chest": [
+        122.0,
+        124.0
+       ],
+       "waist": [
+        110.0,
+        116.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "47-48",
+       "chest": [
+        128.0,
+        130.0
+       ],
+       "waist": [
+        118.0,
+        124.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.olymp.com/de_de/style/ratgeber/passformen/businesshemden/luxor-modern-fit",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
     }
    ]
   },
@@ -17372,6 +18940,350 @@
    ]
   },
   {
+   "id": "ramsey",
+   "brand": "Ramsey",
+   "origin": "TR",
+   "shops": [
+    "ramsey.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "bottoms",
+     "rows": [
+      {
+       "label": "46/28",
+       "eu": "46",
+       "chest": null,
+       "waist": [
+        76.0,
+        78.0
+       ],
+       "hip": [
+        95.0,
+        96.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "48/30",
+       "eu": "48",
+       "chest": null,
+       "waist": [
+        80.0,
+        82.0
+       ],
+       "hip": [
+        99.0,
+        100.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "50/32",
+       "eu": "50",
+       "chest": null,
+       "waist": [
+        84.0,
+        86.0
+       ],
+       "hip": [
+        103.0,
+        104.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "52/34",
+       "eu": "52",
+       "chest": null,
+       "waist": [
+        88.0,
+        90.0
+       ],
+       "hip": [
+        107.0,
+        108.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "54/36",
+       "eu": "54",
+       "chest": null,
+       "waist": [
+        92.0,
+        94.0
+       ],
+       "hip": [
+        111.0,
+        112.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "56/38",
+       "eu": "56",
+       "chest": null,
+       "waist": [
+        96.0,
+        98.0
+       ],
+       "hip": [
+        115.0,
+        116.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "58/40",
+       "eu": "58",
+       "chest": null,
+       "waist": [
+        100.0,
+        102.0
+       ],
+       "hip": [
+        119.0,
+        120.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "60/42",
+       "eu": "60",
+       "chest": null,
+       "waist": [
+        104.0,
+        106.0
+       ],
+       "hip": [
+        123.0,
+        124.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      },
+      {
+       "label": "62/44",
+       "eu": "62",
+       "chest": null,
+       "waist": [
+        108.0,
+        110.0
+       ],
+       "hip": [
+        127.0,
+        128.5
+       ],
+       "inseam": [
+        81,
+        81
+       ]
+      }
+     ],
+     "source": "https://www.ramsey.com.tr/products/siyah-dokuma-slim-fit-casual-pantolon-10156666-100",
+     "confidence": "medium",
+     "derived": {
+      "garment": "trousers",
+      "fit": "slim"
+     }
+    },
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "44",
+       "eu": "44",
+       "chest": [
+        87.0,
+        89.0
+       ],
+       "waist": [
+        71.0,
+        77.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "46",
+       "eu": "46",
+       "chest": [
+        91.0,
+        93.0
+       ],
+       "waist": [
+        75.0,
+        81.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "48",
+       "eu": "48",
+       "chest": [
+        95.0,
+        97.0
+       ],
+       "waist": [
+        79.0,
+        85.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "50",
+       "eu": "50",
+       "chest": [
+        99.0,
+        101.0
+       ],
+       "waist": [
+        83.0,
+        89.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "52",
+       "eu": "52",
+       "chest": [
+        103.0,
+        105.0
+       ],
+       "waist": [
+        87.0,
+        93.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "54",
+       "eu": "54",
+       "chest": [
+        107.0,
+        109.0
+       ],
+       "waist": [
+        91.0,
+        97.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "56",
+       "eu": "56",
+       "chest": [
+        111.0,
+        113.0
+       ],
+       "waist": [
+        96.0,
+        102.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "58",
+       "eu": "58",
+       "chest": [
+        115.0,
+        117.0
+       ],
+       "waist": [
+        100.0,
+        106.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "60",
+       "eu": "60",
+       "chest": [
+        119.0,
+        121.0
+       ],
+       "waist": [
+        104.0,
+        110.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "62",
+       "eu": "62",
+       "chest": [
+        123.0,
+        125.0
+       ],
+       "waist": [
+        108.0,
+        114.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "64",
+       "eu": "64",
+       "chest": [
+        127.0,
+        129.0
+       ],
+       "waist": [
+        112.0,
+        118.0
+       ],
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.ramsey.com.tr/products/siyah-duz-zeroweight-slim-fit-100-yun-ceket-10145980-100",
+     "confidence": "medium",
+     "derived": {
+      "garment": "jacket",
+      "fit": "slim"
+     }
+    }
+   ]
+  },
+  {
    "id": "replay",
    "brand": "Replay",
    "origin": "IT",
@@ -18653,9 +20565,7 @@
    "brand": "Seidensticker",
    "origin": "DE",
    "shops": [
-    "seidensticker.com",
-    "zalando.de",
-    "hemden.de"
+    "seidensticker.com"
    ],
    "runs": "true",
    "fit_de": "",
@@ -18666,64 +20576,138 @@
      "cat": "tops",
      "rows": [
       {
-       "label": "37/38",
-       "eu": null,
+       "label": "S",
+       "eu": "38",
        "chest": [
-        92,
-        96
+        94.0,
+        96.0
        ],
        "waist": [
-        80,
-        84
+        80.0,
+        86.0
        ],
        "hip": null,
        "inseam": null
       },
       {
-       "label": "39/40",
-       "eu": null,
+       "label": "M",
+       "eu": "39/40",
        "chest": [
-        98,
-        102
+        100.0,
+        102.0
        ],
        "waist": [
-        86,
-        90
+        88.0,
+        94.0
        ],
        "hip": null,
        "inseam": null
       },
       {
-       "label": "41/42",
-       "eu": null,
+       "label": "L",
+       "eu": "41/42",
        "chest": [
-        104,
-        108
+        108.0,
+        110.0
        ],
        "waist": [
-        92,
-        96
+        96.0,
+        102.0
        ],
        "hip": null,
        "inseam": null
       },
       {
-       "label": "43/44",
-       "eu": null,
+       "label": "XL",
+       "eu": "43/44",
        "chest": [
-        110,
-        114
+        116.0,
+        118.0
        ],
        "waist": [
-        98,
-        102
+        106.0,
+        112.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "45/46",
+       "chest": [
+        124.0,
+        126.0
+       ],
+       "waist": [
+        114.0,
+        120.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "47/48",
+       "chest": [
+        134.0,
+        136.0
+       ],
+       "waist": [
+        126.0,
+        132.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "4XL",
+       "eu": "49/50",
+       "chest": [
+        140.0,
+        142.0
+       ],
+       "waist": [
+        136.0,
+        142.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "5XL",
+       "eu": "51/52",
+       "chest": [
+        144.0,
+        146.0
+       ],
+       "waist": [
+        144.0,
+        150.0
+       ],
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "6XL",
+       "eu": "53/54",
+       "chest": [
+        148.0,
+        150.0
+       ],
+       "waist": [
+        150.0,
+        156.0
        ],
        "hip": null,
        "inseam": null
       }
      ],
-     "source": "https://www.fashion-stoff.de/seidensticker-businesshemd-shaped-shaped-kurzarm-kentkragen-druck/",
-     "confidence": "low"
+     "source": "https://www.seidensticker.com/de/de/simple_content/size-tables",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "regular"
+     }
     }
    ]
   },
@@ -19142,6 +21126,86 @@
      ],
      "source": "https://www.quicksize.fr/en/marques/shein/",
      "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "stoneisland",
+   "brand": "Stone Island",
+   "origin": "IT",
+   "shops": [
+    "stoneisland.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        88.0,
+        92.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        96.0,
+        100.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        100.0,
+        104.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        108.0,
+        112.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        112.0,
+        116.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://drophyper.com/en/size-guide",
+     "confidence": "low",
+     "derived": {
+      "garment": "jacket",
+      "fit": "regular"
+     }
     }
    ]
   },
@@ -19783,6 +21847,108 @@
      ],
      "source": "https://www.hardloop.de/shop/groessentabelle/superdry-groessentabelle",
      "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "suvari",
+   "brand": "Süvari",
+   "origin": "TR",
+   "shops": [
+    "suvari.com.tr"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        84.0,
+        87.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        88.0,
+        91.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        92.0,
+        95.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        96.0,
+        99.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        100.0,
+        103.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "2XL",
+       "eu": "",
+       "chest": [
+        106.0,
+        109.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "",
+       "chest": [
+        112.0,
+        115.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.suvari.com.tr/siyah-slim-fit-duz-dugmeli-yaka-gomlek-gm2008100116-s09",
+     "confidence": "low",
+     "derived": {
+      "garment": "shirt",
+      "fit": "slim"
+     }
     }
    ]
   },
@@ -20655,6 +22821,97 @@
    ]
   },
   {
+   "id": "tween",
+   "brand": "Tween",
+   "origin": "TR",
+   "shops": [
+    "damattween.com"
+   ],
+   "runs": "true",
+   "fit_de": "",
+   "fit_en": "",
+   "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        92.0,
+        95.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        96.0,
+        99.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        100.0,
+        103.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        104.0,
+        107.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        108.0,
+        111.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        112.0,
+        115.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.damattween.com/tween-slim-fit-siyah-gomlek-8682364350520/",
+     "confidence": "medium",
+     "derived": {
+      "garment": "shirt",
+      "fit": "slim"
+     }
+    }
+   ]
+  },
+  {
    "id": "twinset",
    "brand": "Twinset",
    "origin": "IT",
@@ -21307,6 +23564,95 @@
    "fit_de": "",
    "fit_en": "",
    "charts": [
+    {
+     "gender": "men",
+     "cat": "tops",
+     "rows": [
+      {
+       "label": "XS",
+       "eu": "",
+       "chest": [
+        79.0,
+        86.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "S",
+       "eu": "",
+       "chest": [
+        85.0,
+        92.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "M",
+       "eu": "",
+       "chest": [
+        91.0,
+        98.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "L",
+       "eu": "",
+       "chest": [
+        99.0,
+        106.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XL",
+       "eu": "",
+       "chest": [
+        107.0,
+        114.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "XXL",
+       "eu": "",
+       "chest": [
+        115.0,
+        122.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      },
+      {
+       "label": "3XL",
+       "eu": "",
+       "chest": [
+        123.0,
+        130.0
+       ],
+       "waist": null,
+       "hip": null,
+       "inseam": null
+      }
+     ],
+     "source": "https://www.uniqlo.com/us/en/size/087355_size.html",
+     "confidence": "medium",
+     "derived": {
+      "garment": "tshirt",
+      "fit": "regular"
+     }
+    },
     {
      "gender": "women",
      "cat": "all",
