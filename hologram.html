@@ -6677,7 +6677,10 @@ async function runTry(k,photo){
  const p=await tryShrink(photo,1024);
  // the face close-up from the scan goes along as image 1, so the model keeps this person's own face
  let face=null;try{if(S.imgs&&S.imgs.yuz)face=(await tryShrink(S.imgs.yuz,512)).d}catch(e){}
- const prompt=tryPrompt(k)+(face?' Image 1 is a close-up of the same person\'s face: the face, hairline, beard and glasses in the result must be exactly the face in image 1. Never show a different person.':' Never show a different person.');
+ const bm=S.height&&S.weight?S.weight/((S.height/100)**2):0,M=S.meas||{};
+ const build=bm>=30?'heavy-set with a clearly visible round belly':bm>=27?'stocky with a visible belly':bm>=25?'solid build with a slight belly':'';
+ const bodyTxt=(bm?` The person weighs ${S.weight} kg at ${S.height} cm (BMI ${bm.toFixed(1)})`+(build?`, ${build}`:'')+(M.gobek?`, belly girth ${Math.round(M.gobek)} cm`:'')+(M.gogus?`, chest ${Math.round(M.gogus)} cm`:'')+`. Keep exactly this body weight and shape from image 0; never make the person slimmer, younger or more athletic.`:'');
+ const prompt=tryPrompt(k)+bodyTxt+(face?' Image 1 is a close-up of the same person\'s face: the face, hairline, beard and glasses in the result must be exactly the face in image 1. Never show a different person.':' Never show a different person.');
  const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'tryon',person:p.d,...(face?{garment:face}:{}),prompt,width:p.w,height:p.h,seed:7})});
  try{TL.log('tryface',{face:!!face,w:p.w,h:p.h})}catch(e){}
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
