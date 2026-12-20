@@ -6627,7 +6627,7 @@ const tTx={btn:()=>tD()?'Auf mir anprobieren':'Try it on me',timer:()=>tD()?'Fot
  off:()=>tD()?'Anprobieren funktioniert in der Web-App (aiidrak.github.io).':'Try-on works in the web app (aiidrak.github.io).',
  recent:()=>tD()?'Zuletzt anprobiert':'Recently tried',none:()=>tD()?'Noch nichts anprobiert. Wähle einen Look und tippe „Auf mir anprobieren“.':'Nothing tried yet. Pick a look and tap “Try it on me”.',
  err:()=>tD()?'Das hat nicht geklappt. Bitte erneut versuchen.':'That did not work. Please try again.',ai:()=>tD()?'KI-Bild · Passform siehe Größenangabe':'AI image · for fit see the size note'};
-const TRYV='v3';// bump when the try-on prompt changes, so old cached pictures are not shown again
+const TRYV='v4f';// bump when the try-on prompt changes, so old cached pictures are not shown again
 const tryKey=k=>'try-'+TRYV+'-'+String(k&&k.ad||'').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-').slice(0,60);
 const tryList=()=>{try{return JSON.parse(localStorage.getItem('moda-tries')||'[]')}catch(e){return[]}};
 const trySetList=l=>{try{localStorage.setItem('moda-tries',JSON.stringify(l.slice(0,8)))}catch(e){}};
@@ -6674,8 +6674,15 @@ function tryPrompt(k){const parts=(k.parcalar||[]).filter(p=>!/iç giyim/.test(p
 async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);const r=Math.min(1,(box-8)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  const d=c.toDataURL('image/jpeg',.9);const L=1152,s=L/Math.max(c.width,c.height),w=Math.round(c.width*s/16)*16,h=Math.round(c.height*s/16)*16;return{d,w,h}}
 async function runTry(k,photo){
- const p=await tryShrink(photo,768);
- const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'tryon',person:p.d,prompt:tryPrompt(k),width:p.w,height:p.h,seed:7})});
+ const p=await tryShrink(photo,1024);
+ // the face close-up from the scan goes along as image 1, so the model keeps this person's own face
+ let face=null;try{if(S.imgs&&S.imgs.yuz)face=(await tryShrink(S.imgs.yuz,512)).d}catch(e){}
+ const bm=S.height&&S.weight?S.weight/((S.height/100)**2):0,M=S.meas||{};
+ const build=bm>=30?'heavy-set with a clearly visible round belly':bm>=27?'stocky with a visible belly':bm>=25?'solid build with a slight belly':'';
+ const bodyTxt=(bm?` The person weighs ${S.weight} kg at ${S.height} cm (BMI ${bm.toFixed(1)})`+(build?`, ${build}`:'')+(M.gobek?`, belly girth ${Math.round(M.gobek)} cm`:'')+(M.gogus?`, chest ${Math.round(M.gogus)} cm`:'')+`. Keep exactly this body weight and shape from image 0; never make the person slimmer, younger or more athletic.`:'');
+ const prompt=tryPrompt(k)+bodyTxt+(face?' Image 1 is a close-up of the same person\'s face: the face, hairline, beard and glasses in the result must be exactly the face in image 1. Never show a different person.':' Never show a different person.');
+ const r=await fetch(AI_PROXY,{method:'POST',headers:{'Content-Type':'application/json','X-Test-Code':ARCH.code},body:JSON.stringify({mode:'tryon',person:p.d,...(face?{garment:face}:{}),prompt,width:p.w,height:p.h,seed:7})});
+ try{TL.log('tryface',{face:!!face,w:p.w,h:p.h})}catch(e){}
  const d=await r.json().catch(()=>({}));if(!r.ok||!d.image)throw new Error(d.error||('http '+r.status));
  const raw=await (await fetch(d.image)).blob(),key=tryKey(k),occ=tryOcc();let blob=raw,bg=0;try{blob=await tryBg(raw,occ);bg=1}catch(e){}
  await DB.put(key,{blob,raw,bg,occ,type:'try',ad:k.ad,date:Date.now()});
