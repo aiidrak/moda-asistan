@@ -5170,6 +5170,7 @@ S.mode='ic';
 const save=()=>{try{localStorage.setItem('moda-v3',JSON.stringify(Object.fromEntries(KEEP.map(k=>[k,S[k]]))))}catch(e){}};
 
 const BASE=[{tur:'üst',isim:'Basic Longsleeve',renk_hex:'#2d2c30'},{tur:'alt',isim:'Leggings',renk_hex:'#2d2c30'},{tur:'ayakkabı',isim:'Sneaker',renk_hex:'#e9e4da'}];
+const BASE_SUIT=[{tur:'üst',isim:'Basic Longsleeve',renk_hex:'#7a8494'},{tur:'alt',isim:'Leggings',renk_hex:'#566070'},{tur:'ayakkabı',isim:'Socks',renk_hex:'#454b55'}];
 const avO=(x={})=>{const ut=(((S.an||{}).renk||{}).alt_ton||'').toLowerCase();const skinC=/warm|sıcak/.test(ut)?'#c99a78':/kühl|kuhl|cool|soğuk/.test(ut)?'#d3aa98':'#c9a089';
  const o={meas:S.meas,H:S.height,W:S.weight,skinC,...x};return o};
 const STORE={ls:false,idb:null};try{localStorage.setItem('moda-t','1');STORE.ls=localStorage.getItem('moda-t')==='1'}catch(e){}
@@ -5749,7 +5750,7 @@ function frames0(file,n){return new Promise((res,rej)=>{const v=document.createE
  v.onloadedmetadata=()=>{const d=v.duration||1;const seek=()=>{v.currentTime=d*(i+.5)/n};v.onseeked=()=>{const r=Math.min(1,768/Math.max(v.videoWidth,v.videoHeight));const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*r);c.height=Math.round(v.videoHeight*r);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>{if(b)out.push(b);i++;if(i<n)seek();else res(out)},'image/jpeg',.8)};seek()}})}
 
 R.analyze=async()=>{
- show('analyze',{prog:.52});holo($('#anHolo'),avO({scan:true,tag:T('scanH')}));$('#anErr').textContent='';$('#anRetry').hidden=true;
+ show('analyze',{prog:.52});holo($('#anHolo'),avO({parts:BASE_SUIT,scan:true,tag:T('scanH')}));$('#anErr').textContent='';$('#anRetry').hidden=true;
  const st=stepper($('#anSteps'),T('anSteps'));
  try{
   const s=await AI();if(!s)throw{message:T('noAI')};
@@ -5780,7 +5781,7 @@ function startMeasure(){const o=S.an.olculer||{};S.meas={};regFix(o);for(const k
  S.ask=MEAS.filter(m=>{const v=o[m.k];return !v||typeof v.cm!=='number'||v.guven!=='yüksek'}).map(m=>m.k);S.mi=0;S.ri=0;save();go('reveal')}
 R.reveal=()=>{
  const a=S.an,r=a.renk||{},i=S.ri;
- if(i===0){$('#revSay').textContent=a.stilist_notu||'';$('#revBody').innerHTML=`<p class="note">${T('bodyType')}</p><h2>${esc(a.vucut_tipi)}</h2><p>${esc(a.vucut_aciklama)}</p><p class="note">${T('posture')}: ${esc(a.durus||'—')}</p>`;$('#revArt').className='holo';holo($('#revArt'),avO({mode:'life',scene:'atelier',tag:`${T('avatar')} · ${a.vucut_tipi||''}`}))}
+ if(i===0){$('#revSay').textContent=a.stilist_notu||'';$('#revBody').innerHTML=`<p class="note">${T('bodyType')}</p><h2>${esc(a.vucut_tipi)}</h2><p>${esc(a.vucut_aciklama)}</p><p class="note">${T('posture')}: ${esc(a.durus||'—')}</p>`;$('#revArt').className='holo';holo($('#revArt'),avO({parts:BASE_SUIT,mode:'life',scene:'atelier',tag:`${T('avatar')} · ${a.vucut_tipi||''}`}))}
  else{$('#revArt').className='art';$('#revSay').textContent=T('colorsSay');$('#revBody').innerHTML=`<p class="note">${esc(r.alt_ton||'')} · ${T('undertone')}</p><h2>${esc(r.sezon||'')}</h2><p>${esc(r.aciklama)}</p><p class="note">${T('awayFace')}</p><div class="pal no">${(r.kacin||[]).map(h=>`<i style="background:${hex(h)}"></i>`).join('')}</div>`;$('#revArt').innerHTML=`<div class="pal" style="width:100%;grid-template-columns:repeat(4,minmax(0,1fr))">${(r.palet||[]).map(h=>`<i style="background:${hex(h)}"></i>`).join('')}</div>`}
  show('reveal',{prog:.56+i*.02,next:()=>{if(i===0){S.ri=1;cur=null;go('reveal')}else S.ask.length?go('measure'):go('ward')},label:i===0?T('next'):S.ask.length?T('toMeasure',S.ask.length):T('next')});
 };
@@ -5988,18 +5989,27 @@ const ANSUR={"m":{"boyun":[19.2187,0.0349,0.0396,0.0278,0.3683,1.46],"gogus":[23
 const AGE_MID={'18–24':21,'25–34':30,'35–44':40,'45–54':50,'55–64':60,'65+':68};
 function regPred(k){const h=+S.height,w=+S.weight;if(!(h>120&&h<230&&w>35&&w<250))return null;const key=k.replace(/_(sol|sag)$/,'');
  const sx=S.cut==='kadın'?['f']:S.cut==='erkek'?['m']:['m','f'];const a=Math.max(17,Math.min(65,(S.dna&&AGE_MID[S.dna.age])||35)),b=w/((h/100)**2);
- let y=0,sd=0;for(const x of sx){const c=ANSUR[x][key];if(!c)return null;y+=c[0]+c[1]*h+c[2]*w+c[3]*a+c[4]*b;sd+=c[5]}
+ const wb=key==='bel';let y=0,sd=0;for(const x of sx){const c=ANSUR[x][wb?'gobek':key];if(!c)return null;y+=(c[0]+c[1]*h+c[2]*w+c[3]*a+c[4]*b)*(wb?(x==='m'?.97:.88):1);sd+=c[5]*(wb?1.3:1)}
  y/=sx.length;sd/=sx.length;if(sx.length>1)sd*=1.3;if(h<148||h>195||w<45||w>130)sd*=1.5;
  if(key==='pazi')y-=1.5;
  return{cm:r1(y),sd:Math.max(.3,r1(sd))}}
 function regNote(){if(S.demo)return'';const o=[];for(const m of MEAS){if(m.side==='sag')continue;const p=regPred(m.k);if(p)o.push(`${m.pair||m.k} ${p.cm}±${p.sd}`)}
  return o.length?`\nStatistical prior from a large body-measurement survey for this sex, height, weight and age (expected cm ± 1 SD for people of the same build; left and right use the same value): ${o.join(', ')}. Start from these values and move away only where the images clearly show a different body, for example a larger belly, broader hips or longer arms. Stay within about 3 SD unless the images are unambiguous.`:''}
 function regFix(o){if(S.demo)return;for(const m of MEAS){const p=regPred(m.k),v=o[m.k];
- const sv=S.sil&&S.sil[m.k];if((!v||typeof v.cm!=='number')&&sv){o[m.k]={cm:sv,guven:'orta',src:'sil'};continue}
+ const lo=p?r1(p.cm-3*p.sd):-1/0,hi=p?r1(p.cm+3*p.sd):1/0,inB=x=>typeof x==='number'&&x>=lo&&x<=hi;
+ let sv=S.sil&&S.sil[m.k];if(sv!=null&&!inB(sv)){try{TL.log('silOut',{k:m.k,sil:sv,p:p&&p.cm})}catch(e){}sv=null}
+ if((!v||typeof v.cm!=='number')&&sv){o[m.k]={cm:sv,guven:'orta',src:'sil'};continue}
  if(!p)continue;
  if(!v||typeof v.cm!=='number'){o[m.k]={cm:p.cm,guven:'düşük',src:'reg'};continue}
  if(sv){if(Math.abs(v.cm-sv)>=6){v.ai=v.cm;v.cm=sv;v.guven='düşük';v.src='sil'}continue}
- const lo=r1(p.cm-3.5*p.sd),hi=r1(p.cm+3.5*p.sd);if(v.cm<lo||v.cm>hi){v.ai=v.cm;v.cm=v.cm<lo?lo:hi;v.guven='düşük';v.src='reg'}}}
+ if(!inB(v.cm)){v.ai=v.cm;v.cm=p.cm;v.guven='düşük';v.src='reg'}}}
+/* trial page: a saved profile whose measurements lie far outside what is plausible for the stated height and weight
+   (more than 3.5 SD from the survey prior) is corrected once on load; tape-measured values are kept */
+function measCheck(){if(S.demo||!S.meas||!S.an)return;const C=S.calib||{},o=(S.an.olculer)||{};let n=0;
+ for(const m of MEAS){const v=S.meas[m.k];if(typeof v!=='number'||C[m.k])continue;const p=regPred(m.k);if(!p)continue;
+  if(v<p.cm-3*p.sd||v>p.cm+3*p.sd){S.meas[m.k]=p.cm;if(o[m.k]){o[m.k].ai=o[m.k].ai??v;o[m.k].cm=p.cm;o[m.k].guven='düşük';o[m.k].src='reg'}n++}}
+ if(n){save();try{TL.log('measCheck',{n})}catch(e){}}}
+try{measCheck()}catch(e){}
 function nextM(){save();if(S.mi<S.ask.length-1){S.mi++;cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else go('ward')}
 $('#mPrev').addEventListener('click',()=>{const k=S.ask[S.mi],x=+$('#mVal').value;if(x>0){S.meas[k]=r1(x);calibRec(k,x)}if(S.mi>0){S.mi--;save();cur=null;go('measure');if(hist.at(-1)==='measure')hist.pop()}else{save();history.length;$('#back')&&!$('#back').hidden&&$('#back').click()}});
 $('#mSkip').addEventListener('click',()=>{delete S.meas[S.ask[S.mi]];nextM()});
@@ -6144,7 +6154,7 @@ R.profile=()=>{
  <div><h3>${T('pStyle')}</h3><div class="big" style="font-size:26px">${esc(S.styles.map(sName).join(', ')||T('open'))}</div><p class="note">${T('fits')[S.fit]} · ${T('buds')[S.budget]}</p><p class="note">${T('cover')}: ${esc(S.areas.map(aName).join(', ')||'—')}${S.areaNote?' · '+esc(S.areaNote):''}</p></div>`;
  $('#brQ').placeholder=bT().find;brandPanel();
  $('#allm').innerHTML=MEAS.map(m=>`<p><span>${mName(m)}</span><b>${S.meas[m.k]!=null?esc(S.meas[m.k]):'—'}</b></p>`).join('');
- holo($('#pHolo'),avO({mode:'life',scene:'atelier',tag:`${T('avatar')} · ${T('dragHint')}`}));
+ holo($('#pHolo'),avO({parts:BASE_SUIT,mode:'life',scene:'atelier',tag:`${T('avatar')} · ${T('dragHint')}`}));
  show('profile',{prog:1,next:()=>go('dash'),label:T('firstLook')});
 };
 
@@ -6158,7 +6168,7 @@ R.dash=()=>{
  $('#dSaved').innerHTML=S.saved.length?S.saved.slice(-4).reverse().map(l=>`<button class="mini"><span>${(l.parcalar||[]).map(p=>`<i style="background:${hex(p.renk_hex)}"></i>`).join('')}</span><b>${esc(l.ad)}</b></button>`).join(''):`<p class="note">${T('noSaved')}</p>`;
  const due=scanAge()>180;$('#dDue').innerHTML=due?`<div class="due"><h3 style="margin:0">${T('due')}</h3><p>${T('dueP')}</p><button class="btn acc" id="dRescan">${T('rescan')}</button></div>`:'';
  $('#dTiles').hidden=due;if(due)$('#dRescan').onclick=startRescan;
- holo($('#dHolo'),avO({mode:'life',scene:'atelier',tag:T('avatar')}));
+ holo($('#dHolo'),avO({parts:BASE_SUIT,mode:'life',scene:'atelier',tag:T('avatar')}));
  cur=null;show('dash',{push:false});
 };
 $('#brQ').addEventListener('input',brandPanel);
