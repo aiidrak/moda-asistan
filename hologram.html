@@ -5571,7 +5571,7 @@ var HSCAN=(()=>{
   smooth(c,P.map(([u,v])=>f(u,v)));if(b.female){const p=f(0,-13.5),r=4.6*g.k;c.moveTo(p[0]+r,p[1]);c.ellipse(p[0],p[1],r,r*.85,0,0,7)}}
 
  // ---- static layers, rebuilt when the pose or the size changes ----
- function build(b,W,H,dpr,back){const g=geo(b),k=g.k;
+ function build(b,W,H,dpr,back,cols){const g=geo(b),k=g.k;
   const [m,mq]=mk(W,H);mq.setTransform(dpr,0,0,dpr,0,0);mq.fillStyle='#fff';
   const fill=fn=>{mq.beginPath();fn();mq.fill()};
   fill(()=>torso(mq,g,g.hipY+3*k));
@@ -5603,6 +5603,13 @@ var HSCAN=(()=>{
   for(const i of[0,1]){const l=legP(b,i,g),r=armP(b,i,g);sf(()=>foot(q,b,i,g));sf(()=>limb(q,l.pts,l.ws));sf(()=>q.arc(r.pts[0][0],r.pts[0][1],r.ws[0]*1.08,0,7));
    sf(()=>limb(q,r.pts.slice(0,4).concat([mid(r.pts[3],r.pts[4],.85)]),r.ws.map(v=>v*1.07)))}
   sf(()=>torso(q,g,g.hipY+3*k));
+  // a look's own colours: top (with sleeves), bottom (legs and seat), shoes
+  if(cols){const tint=(c,...clips)=>{if(!c)return;q.save();q.globalCompositeOperation='source-atop';for(const clip of clips){q.beginPath();clip();q.clip()}q.globalAlpha=.9;q.fillStyle=c;q.fillRect(-W,-H,W*3,H*3);q.restore()};
+   tint(cols.top);
+   tint(cols.bottom,()=>{q.rect(-W,tb,W*3,H*3)},()=>{torso(q,g,g.hipY+3*k);for(const i of[0,1]){const l=legP(b,i,g);limb(q,l.pts,l.ws)}});
+   if(cols.dress)tint(cols.dress,()=>{q.rect(-W,-H,W*3,H*3)});
+   tint(cols.shoe,()=>{for(const i of[0,1])foot(q,b,i,g)});
+   q.save();q.globalCompositeOperation='source-atop';q.fillStyle=gs;q.globalAlpha=.35;q.fillRect(-W,-H,W*3,H*3);q.restore()}
   q.save();q.globalCompositeOperation='source-atop';q.strokeStyle='rgba(150,170,200,.12)';q.lineCap='round';
   for(const i of[0,1]){const l=legP(b,i,g);q.lineWidth=g.w.calf*.7*k;q.beginPath();q.moveTo(...l.pts[0]);for(const p of l.pts.slice(1,5))q.lineTo(p[0]-(i?-1:1)*1.2*k,p[1]);q.stroke()}
   q.lineWidth=g.w.chest*.6*k;q.beginPath();q.moveTo(g.cx-g.w.chest*.35*k,g.shY+6*k);q.lineTo(g.cx-g.w.waist*.3*k,tb);q.stroke();
@@ -5682,14 +5689,14 @@ var HSCAN=(()=>{
  // dressed hologram for the result screens: the saved scan pose (or a standing pose), the person's measurements, the base suit on
  const ST=new Map();
  function savedLM(){try{const v=JSON.parse(localStorage.getItem('moda-holo-lm')||'null');if(!v||!v.L)return null;const L=[];for(let i=0;i<33;i++)L.push({x:.5,y:.5});v.L.forEach(([i,x,y])=>L[i]={x,y});return {L,asp:v.asp}}catch(e){return null}}
- function dress(el){if(!el)return;let o=ST.get(el);
+ function dress(el,cols){if(!el)return;let o=ST.get(el);
   if(!o||!el.contains(o.cv)){const cv=document.createElement('canvas');cv.className='hscan hs-fill';cv.setAttribute('aria-hidden','true');el.appendChild(cv);o={cv,key:'',V:null,raf:0};ST.set(el,o)}
-  el.classList.add('hs-static');if(!o.raf)o.raf=requestAnimationFrame(()=>still(el,o))}
+  o.cols=cols||null;el.classList.add('hs-static');if(!o.raf)o.raf=requestAnimationFrame(()=>still(el,o))}
  function still(el,o){o.raf=0;if(!el.isConnected||!el.contains(o.cv)){ST.delete(el);return}
   const cw=el.clientWidth,ch=el.clientHeight;if(!cw||!ch||!el.offsetParent){o.raf=setTimeout(()=>{o.raf=requestAnimationFrame(()=>still(el,o))},400);return}
   const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cw*dpr),H=Math.round(ch*dpr),cv=o.cv;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  const key=W+'x'+H+JSON.stringify(S.meas||{})+S.cut+S.height+S.weight;
-  if(o.key!==key){o.key=key;const sv=savedLM();const b=body(sv&&sv.L,sv?sv.asp:.5625,cw,ch,!!sv);o.V=build(b,W,H,dpr,false)}
+  const key=W+'x'+H+JSON.stringify(S.meas||{})+S.cut+S.height+S.weight+JSON.stringify(o.cols||0);
+  if(o.key!==key){o.key=key;const sv=savedLM();const b=body(sv&&sv.L,sv?sv.asp:.5625,cw,ch,!!sv);o.V=build(b,W,H,dpr,false,o.cols)}
   const c=cv.getContext('2d'),V=o.V,t=(performance.now()-st.t0)/1000;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.setTransform(dpr,0,0,dpr,0,0);
   hud(c,cw,ch,t,0,false);
   c.save();c.globalAlpha=.92+.08*Math.sin(t*23)*Math.sin(t*6.1);c.shadowColor=BLUE;c.shadowBlur=14;c.drawImage(V.h,0,0,cw,ch);c.restore();
@@ -5789,7 +5796,7 @@ R.analyze=async()=>{
   if(!S.imgs.on&&!S.video)throw{message:T('noMedia')};
   const N={on:'front',yan:'left profile',yan2:'right profile',arka:'back',yuz:'face and colour, white sheet next to face',eller:'both hands from above, bank card 85.6×54 mm as scale',ayaklar:'both feet from above on A4 paper 297×210 mm'};
   const blobs=[],names=[];
-  for(const k of SHOTK){if(k==='video')continue;
+  for(const k of SHOTK){if(k==='video')continue;if(!S.imgs[k]&&!Object.keys(S.imgs).some(x=>x.startsWith('cap-'+k+'-')))await archPhoto(k);
    // the step's own picture first, then the step's saved captures, newest first
    const cand=[S.imgs[k],...Object.keys(S.imgs).filter(x=>x.startsWith('cap-'+k+'-')).sort((x,y)=>(+y.split('-').pop()||0)-(+x.split('-').pop()||0)).map(x=>S.imgs[x])].filter(Boolean);
    let b=null;for(const c of cand){try{b=await shrink(c,1024);break}catch(e){try{TL.log('anImg',{k,err:String(e&&e.message||e).slice(0,60)})}catch(_){}}}
@@ -6189,7 +6196,7 @@ function brandPanel(){const box=$('#brList');if(!box)return;const q=($('#brQ').v
   ${b.f[LANG==='de'?0:1]?`<p class="note">${esc(b.f[LANG==='de'?0:1])}</p>`:''}<p class="note">${parts.map(([,r])=>r.src).filter((s,i,a)=>s&&a.indexOf(s)===i).map(s=>`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(t.src)}</a>`).join(' · ')} · ${esc(parts.some(([,r])=>r.d)?t.qd:(t.q[parts[0][1].q]||''))}</p></div></details>`).join(''):`<p class="note">${esc(t.none)}</p>`}
 function asym(){const out=[],seen=new Set();MEAS.forEach(x=>{if(!x.pair||seen.has(x.pair))return;seen.add(x.pair);const l=S.meas[x.pair+'_sol'],r=S.meas[x.pair+'_sag'];if(!l||!r)return;if(Math.abs(l-r)>=(x.g==='hands'?.4:1.5))out.push(`${L2(x.t)[0]} (${T('L')} ${l} / ${T('R')} ${r})`)});return out}
 
-const hasScan=()=>Object.keys(S.imgs||{}).some(k=>k!=='video'&&S.imgs[k]);
+const hasScan=()=>Object.keys(S.imgs||{}).some(k=>k!=='video'&&S.imgs[k])||(()=>{try{return Object.keys(ARCH.map||{}).some(k=>/^cap-/.test(k))}catch(e){return false}})();
 const demoNote=()=>!S.demo?(hasScan()?`<div style="margin-bottom:12px"><button class="btn line" type="button" data-rean>${LANG==='de'?'Gespeicherten Scan neu auswerten':'Re-analyse saved scan'}</button></div>`:''):`<div class="wpcard" style="border:1px solid var(--acc);margin-bottom:12px"><h3>${LANG==='de'?'Beispielergebnis':'Sample result'}</h3><p>${LANG==='de'?'Maße, Figurtyp und Avatar sind gerade ein Beispiel, nicht deine Auswertung. Ich werte deinen gespeicherten Scan aus, ohne neuen Scan.':'Measurements, body shape and avatar are a sample right now, not your analysis. I analyse your saved scan, no new scan needed.'}</p><button class="btn" type="button" data-rean>${LANG==='de'?'Mit meinem Scan auswerten':'Analyse my scan'}</button></div>`;
 document.addEventListener('click',e=>{if(e.target.closest('[data-rean]'))go('analyze')});
 R.profile=()=>{
@@ -6332,7 +6339,10 @@ R.looks=()=>{
  show('looks',{prog:1,next:()=>go('dash'),label:T('another')});
 };
 const lkSc=()=>EV2SC[S.occ.event]||'city';
-function dressLook(i){const L=(S.looks&&S.looks.kombinler)||[],k=L[i];if(!k)return;holo($('#lkHolo'),avO({mode:'stand',scene:lkSc(),parts:k.parcalar,tag:`${T('look')} ${i+1} · ${k.ad}`}))}
+// the look's colours on the person's own dressed hologram (outerwear over top, dress over both)
+function lookCols(k){const P=(k&&k.parcalar)||[],hx=re=>{const p=P.find(x=>re.test(x.tur||''));return p&&/^#[0-9a-f]{6}$/i.test(p.renk_hex||'')?p.renk_hex:null};
+ return {top:hx(/dış giyim/)||hx(/üst/),bottom:hx(/^alt/),dress:hx(/elbise/),shoe:hx(/ayakkabı/)}}
+function dressLook(i){const L=(S.looks&&S.looks.kombinler)||[],k=L[i];if(!k)return;holo($('#lkHolo'),avO({mode:'stand',scene:lkSc(),parts:k.parcalar,tag:`${T('look')} ${i+1} · ${k.ad}`}));HSCAN&&HSCAN.dress($('#lkHolo'),lookCols(k))}
 let lkI=0;$('#lk').addEventListener('scroll',()=>{const c=$('#lk').querySelector('.look');if(!c)return;const i=Math.round($('#lk').scrollLeft/(c.offsetWidth+14));if(i!==lkI){lkI=i;dressLook(i)}},{passive:true});
 const scrollBy=(el,d)=>{const c=el.querySelector('.look');if(c)el.scrollBy({left:d*(c.offsetWidth+14),behavior:'smooth'})};
 $('#lkPrev').addEventListener('click',()=>scrollBy($('#lk'),-1));$('#lkNext').addEventListener('click',()=>scrollBy($('#lk'),1));
@@ -6676,7 +6686,7 @@ async function tryShrink(blob,box=512){const im=await createImageBitmap(blob);co
 async function runTry(k,photo){
  const p=await tryShrink(photo,1024);
  // the face close-up from the scan goes along as image 1, so the model keeps this person's own face
- let face=null;try{if(S.imgs&&S.imgs.yuz)face=(await tryShrink(S.imgs.yuz,512)).d}catch(e){}
+ let face=null;try{if(!(S.imgs&&S.imgs.yuz))await archPhoto('yuz');if(S.imgs&&S.imgs.yuz)face=(await tryShrink(S.imgs.yuz,512)).d}catch(e){}
  const bm=S.height&&S.weight?S.weight/((S.height/100)**2):0,M=S.meas||{};
  const build=bm>=30?'heavy-set with a clearly visible round belly':bm>=27?'stocky with a visible belly':bm>=25?'solid build with a slight belly':'';
  const bodyTxt=(bm?` The person weighs ${S.weight} kg at ${S.height} cm (BMI ${bm.toFixed(1)})`+(build?`, ${build}`:'')+(M.gobek?`, belly girth ${Math.round(M.gobek)} cm`:'')+(M.gogus?`, chest ${Math.round(M.gogus)} cm`:'')+`. Keep exactly this body weight and shape from image 0; never make the person slimmer, younger or more athletic.`:'');
@@ -6691,9 +6701,16 @@ async function runTry(k,photo){
  return blob}
 function vidFrame(b){return new Promise(res=>{try{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const u=URL.createObjectURL(b);let done=false;const end=x=>{if(done)return;done=true;URL.revokeObjectURL(u);res(x)};
  v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3)};v.onseeked=()=>{try{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(x=>end(x),'image/jpeg',.9)}catch(e){end(null)}};v.onerror=()=>end(null);setTimeout(()=>end(null),6000);v.src=u;v.load()}catch(e){res(null)}})}
+// a scan picture of step k that is no longer on this phone: fetch it back from the test archive (one scan, kept for good)
+async function archPhoto(k){try{if(typeof ARCH==='undefined'||!ARCH.base()||!ARCH.code)return null;const re=new RegExp('cap-'+k+'-(?:foto-)?(\\d+)');
+  let names=Object.entries(ARCH.map||{}).filter(([key])=>re.test(key)).map(([key,n])=>[+key.match(re)[1],n]);
+  if(!names.length){const L=await ARCH.list();names=L.map(x=>x.name).filter(n=>re.test(n)&&/\.jpg$/.test(n)).map(n=>[+n.match(re)[1],n])}
+  names.sort((a,b)=>b[0]-a[0]);
+  for(const[,n]of names.slice(0,4)){try{const b=await ARCH.blob(n);if(b&&b.size>2000){await createImageBitmap(b);S.imgs[k]=b;DB.put(k,{blob:b,type:'image',date:Date.now()});try{TL.log('archPhoto',{k})}catch(e){}return b}}catch(e){}}}catch(e){}return null}
 async function tryFindPhoto(){let p=tryPhoto();if(p)return p;
  try{const m=await DB.all();const e=Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&v.type==='image'&&/^cap-(on|yan)-/.test(k)).sort((a,b)=>((b[1].k==='on')-(a[1].k==='on'))||((b[1].ok?1:0)-(a[1].ok?1:0))||((b[1].date||0)-(a[1].date||0)));if(e.length){TRY.auto=e[0][1].blob;return TRY.auto}
   const vids=[S.video,...Object.entries(m||{}).filter(([k,v])=>v&&v.blob&&v.type==='video').map(([k,v])=>v.blob)].filter(Boolean);for(const vb of vids){const f=await vidFrame(vb);if(f){TRY.auto=f;return f}}}catch(e){}
+ for(const k of['on','yan']){const b=await archPhoto(k);if(b){TRY.auto=b;return b}}
  return null}
 
 const NTURN=8;
