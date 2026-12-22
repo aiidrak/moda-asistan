@@ -6880,15 +6880,16 @@ const ARCH=(()=>{const g=k=>{try{return localStorage.getItem(k)||''}catch(e){ret
  const tl=document.getElementById('tlBox');if(tl)new MutationObserver(()=>{const row=tl.querySelector('.row');if(row&&!row.querySelector('[data-arch]')){const b=document.createElement('button');b.dataset.arch='1';b.textContent=t('t');b.onclick=()=>{tl.hidden=true;openArchive()};row.prepend(b)}}).observe(tl,{childList:true,subtree:true});
 }
 /* ===== Usage log: when the app was opened and when each capture was made =====
-   Only time, kind and device name, never a picture. Kept on the phone (moda-use) and, when the upload of captures is on, copied to the
-   cloud folder as empty .json records, so the times stay even after the pictures are deleted. The record name (kind) holds everything:
+   Only time, kind and device name, never a picture. Kept in the cloud folder; the phone (moda-use) holds a copy until it is sent. Saved there as empty .json records, so the times stay even after the pictures are deleted. The record name (kind) holds everything:
    use-open-<ms>, use-cap-<step>-<1|0>-<ms>, use-try-<ms>. The media folder does not list .json records. */
 const USE=(()=>{const KEY='moda-use',GAP=10*60e3;let busy=false,hidAt=0;
  const list=()=>{try{const l=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}};
  const put=l=>{try{localStorage.setItem(KEY,JSON.stringify(l.slice(-800)))}catch(e){}};
  const parse=s=>{let m=/^use-(open|try)-(\d{13})$/.exec(s);if(m)return{e:m[1],t:+m[2]};m=/^use-cap-([a-z0-9]+)-([01])-(\d{13})$/.exec(s);return m?{e:'cap',k:m[1],ok:m[2]==='1',t:+m[3]}:null};
  const add=id=>{const l=list();if(l.some(x=>x.id===id))return;l.push({id});put(l);setTimeout(flush,1500)};
- async function flush(){if(busy||!ARCH.ok())return;busy=true;
+ // the log goes to the cloud on every device that has a code, also when the upload of pictures is off
+ const can=()=>!!(ARCH.base()&&ARCH.code&&!/claude\.(ai|site)/.test(location.hostname));
+ async function flush(){if(busy||!can())return;busy=true;
   try{for(const x of list().filter(x=>!x.up)){const p=parse(x.id);if(!p)continue;const dev=String(ARCH.dev).replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,40).padEnd(2,'x');
     const name=`${dev}/${new Date(p.t).toISOString().replace(/[:.]/g,'-').slice(0,19)}-${x.id}.json`;
     const r=await ARCH.call(`put?name=${encodeURIComponent(name)}&device=${encodeURIComponent(ARCH.dev)}&kind=${encodeURIComponent(x.id)}`,{body:'{}',headers:{'Content-Type':'application/json'}});
@@ -6902,13 +6903,13 @@ const USE=(()=>{const KEY='moda-use',GAP=10*60e3;let busy=false,hidAt=0;
  async function all(){const me=ARCH.dev||'',out=new Map(),push=(id,dev)=>{const p=parse(id);if(p&&!out.has(id))out.set(id,{...p,dev})};
   list().forEach(x=>push(x.id,me));
   try{for(const[k,v]of Object.entries(await DB.all()||{})){const m=/^cap-([a-z0-9]+)-(?:foto-)?(\d{13})$/.exec(k);if(m&&v)push(`use-cap-${m[1]}-${v.ok===false?0:1}-${m[2]}`,me);else if(/^try-/.test(k)&&v&&v.type==='try'&&v.date)push('use-try-'+v.date,me)}}catch(e){}
-  let cloud=null;if(ARCH.ok())try{const r=await ARCH.call('list');if(r.ok){cloud=true;const seen=new Set([...out.values()].map(x=>x.e+x.t));for(const x of(await r.json()).items||[]){const kd=x.kind||'';
+  let cloud=null;if(can())try{const r=await ARCH.call('list');if(r.ok){cloud=true;const seen=new Set([...out.values()].map(x=>x.e+x.t));for(const x of(await r.json()).items||[]){const kd=x.kind||'';
      if(/^use-/.test(kd)){const p=parse(kd);if(p&&!seen.has(p.e+p.t)){seen.add(p.e+p.t);push(kd,x.device||'')}}
      else{const m=/^cap-([a-z0-9]+)-(?:foto-)?(\d{13})$/.exec(kd);if(m&&!seen.has('cap'+m[2])){seen.add('cap'+m[2]);push(`use-cap-${m[1]}-1-${m[2]}`,x.device||'')}}}}else cloud=false}catch(e){cloud=false}
   return{ev:[...out.values()].sort((a,b)=>b.t-a.t),cloud}}
  return{open,all,flush}})();
-{const X={de:{h:'Nutzung',b:'Nutzung anzeigen',n:'Zeigt jedes Öffnen der App und jede Aufnahme mit Tag und Uhrzeit. Gespeichert werden nur Zeit und Art, keine Bilder.',open:'App geöffnet',try:'Anprobe erstellt',cap:'Aufnahme',bad:'nicht verwertbar',sum:(o,c,g,t)=>`${o} × geöffnet · ${c} Aufnahmen (${g} gültig) · ${t} Anproben`,none:'Noch keine Einträge.',copy:'Kopieren',copied:'Kopiert ✓',off:'Die Cloud ist gerade nicht erreichbar. Angezeigt wird nur dieses Gerät.'},
- en:{h:'Usage',b:'Show usage',n:'Shows every opening of the app and every capture with day and time. Only time and kind are stored, no pictures.',open:'App opened',try:'Try-on created',cap:'Capture',bad:'not usable',sum:(o,c,g,t)=>`${o} × opened · ${c} captures (${g} valid) · ${t} try-ons`,none:'No entries yet.',copy:'Copy',copied:'Copied ✓',off:'The cloud cannot be reached right now. Only this device is shown.'}};
+{const X={de:{h:'Nutzung',b:'Nutzung anzeigen',n:'Zeigt jedes Öffnen der App und jede Aufnahme mit Tag und Uhrzeit. In der Cloud gespeichert werden nur Zeit, Art und Gerätename, keine Bilder.',open:'App geöffnet',try:'Anprobe erstellt',cap:'Aufnahme',bad:'nicht verwertbar',sum:(o,c,g,t)=>`${o} × geöffnet · ${c} Aufnahmen (${g} gültig) · ${t} Anproben`,none:'Noch keine Einträge.',copy:'Kopieren',copied:'Kopiert ✓',off:'Die Cloud ist gerade nicht erreichbar. Angezeigt wird nur dieses Gerät.'},
+ en:{h:'Usage',b:'Show usage',n:'Shows every opening of the app and every capture with day and time. Only time, kind and device name are stored in the cloud, no pictures.',open:'App opened',try:'Try-on created',cap:'Capture',bad:'not usable',sum:(o,c,g,t)=>`${o} × opened · ${c} captures (${g} valid) · ${t} try-ons`,none:'No entries yet.',copy:'Copy',copied:'Copied ✓',off:'The cloud cannot be reached right now. Only this device is shown.'}};
  const x=k=>X[LANG==='de'?'de':'en'][k],nm=e=>e.e==='cap'?`${x('cap')}: ${(T('shots')[SHOTK.indexOf(e.k)]||[e.k])[0]}${e.ok?'':' · '+x('bad')}`:x(e.e);
  const hm=t=>new Date(t).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}),dl=t=>new Date(t).toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
  const sum=l=>x('sum')(l.filter(e=>e.e==='open').length,l.filter(e=>e.e==='cap').length,l.filter(e=>e.e==='cap'&&e.ok).length,l.filter(e=>e.e==='try').length);
