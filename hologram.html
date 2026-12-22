@@ -6886,13 +6886,21 @@ const USE=(()=>{const KEY='moda-use',GAP=10*60e3;let busy=false,hidAt=0;
  const list=()=>{try{const l=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}};
  const put=l=>{try{localStorage.setItem(KEY,JSON.stringify(l.slice(-800)))}catch(e){}};
  const parse=s=>{let m=/^use-(open|try)-(\d{13})$/.exec(s);if(m)return{e:m[1],t:+m[2]};m=/^use-cap-([a-z0-9]+)-([01])-(\d{13})$/.exec(s);return m?{e:'cap',k:m[1],ok:m[2]==='1',t:+m[3]}:null};
+ // phone model. Android and Windows browsers name it; an iPhone never does, so there the screen size gives the models that share it
+ const IPH={'375x667@2':'SE/7/8','320x568@2':'SE (2016)','414x736@3':'7 Plus/8 Plus','375x812@3':'X/XS/11 Pro/12 mini/13 mini','414x896@2':'XR/11','414x896@3':'XS Max/11 Pro Max','390x844@3':'12/13/14/16e/17e','428x926@3':'12 Pro Max/13 Pro Max/14 Plus','393x852@3':'14 Pro/15/15 Pro/16','430x932@3':'14 Pro Max/15 Plus/15 Pro Max/16 Plus','402x874@3':'16 Pro/17/17 Pro','420x912@3':'Air','440x956@3':'16 Pro Max/17 Pro Max'};
+ const uaModel=(u,w,h,d,touch)=>{if(/iPhone/.test(u)){const a=Math.min(w,h),b=Math.max(w,h);return 'iPhone '+(IPH[`${a}x${b}@${d}`]||`${a}x${b}`)}
+  if(/iPad/.test(u)||(/Macintosh/.test(u)&&touch>1))return'iPad';const m=/Android [\d.]+; ([^;)]+?)(?: Build\/[^;)]*)?[;)]/.exec(u);if(m)return/^(K|Mobile|Tablet)$|^rv:/.test(m[1])?'Android':m[1];
+  return/Windows/.test(u)?'Windows-PC':/Macintosh/.test(u)?'Mac':/Linux/.test(u)?'Linux':''};
+ let model=uaModel(navigator.userAgent,screen.width,screen.height,devicePixelRatio,navigator.maxTouchPoints||0);
+ const mdl=(async()=>{try{const h=await navigator.userAgentData.getHighEntropyValues(['model']);if(h.model)model=h.model}catch(e){}})();
+ const label=()=>[ARCH.dev,model].filter(Boolean).join(' · ').slice(0,60);
  const add=id=>{const l=list();if(l.some(x=>x.id===id))return;l.push({id});put(l);setTimeout(flush,1500)};
  // the log goes to the cloud on every device that has a code, also when the upload of pictures is off
  const can=()=>!!(ARCH.base()&&ARCH.code&&!/claude\.(ai|site)/.test(location.hostname));
- async function flush(){if(busy||!can())return;busy=true;
+ async function flush(){if(busy||!can())return;busy=true;await mdl;
   try{for(const x of list().filter(x=>!x.up)){const p=parse(x.id);if(!p)continue;const dev=String(ARCH.dev).replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'').slice(0,40).padEnd(2,'x');
     const name=`${dev}/${new Date(p.t).toISOString().replace(/[:.]/g,'-').slice(0,19)}-${x.id}.json`;
-    const r=await ARCH.call(`put?name=${encodeURIComponent(name)}&device=${encodeURIComponent(ARCH.dev)}&kind=${encodeURIComponent(x.id)}`,{body:'{}',headers:{'Content-Type':'application/json'}});
+    const r=await ARCH.call(`put?name=${encodeURIComponent(name)}&device=${encodeURIComponent(label())}&kind=${encodeURIComponent(x.id)}`,{body:'{}',headers:{'Content-Type':'application/json'}});
     if(!r.ok)break;put(list().map(y=>y.id===x.id?{...y,up:1}:y))}}catch(e){}busy=false}
  // a reload within a minute is the same opening; coming back after 10 minutes in the background is a new one
  const open=()=>{if(document.documentElement.classList.contains('gated'))return;const last=list().map(x=>parse(x.id)).filter(p=>p&&p.e==='open').pop();if(last&&Date.now()-last.t<60e3)return;add('use-open-'+Date.now())};
@@ -6900,7 +6908,7 @@ const USE=(()=>{const KEY='moda-use',GAP=10*60e3;let busy=false,hidAt=0;
  const cap=(k,v)=>{const m=/^cap-([a-z0-9]+)-(?:foto-)?(\d{13})$/.exec(k);if(m){if(v&&typeof v.ok==='boolean')add(`use-cap-${m[1]}-${v.ok?1:0}-${m[2]}`)}else if(/^try-/.test(k)&&v&&v.type==='try'&&Date.now()-(v.date||0)<5000)add('use-try-'+v.date)};
  const _put=DB.put;DB.put=(k,v)=>{const r=_put(k,v);try{cap(k,v)}catch(e){}return r};
  // everything known: this phone's log, captures still stored on it (also from before the log existed), and the cloud records
- async function all(){const me=ARCH.dev||'',out=new Map(),push=(id,dev)=>{const p=parse(id);if(p&&!out.has(id))out.set(id,{...p,dev})};
+ async function all(){await mdl;const me=label(),out=new Map(),push=(id,dev)=>{const p=parse(id);if(p&&!out.has(id))out.set(id,{...p,dev})};
   list().forEach(x=>push(x.id,me));
   try{for(const[k,v]of Object.entries(await DB.all()||{})){const m=/^cap-([a-z0-9]+)-(?:foto-)?(\d{13})$/.exec(k);if(m&&v)push(`use-cap-${m[1]}-${v.ok===false?0:1}-${m[2]}`,me);else if(/^try-/.test(k)&&v&&v.type==='try'&&v.date)push('use-try-'+v.date,me)}}catch(e){}
   let cloud=null;if(can())try{const r=await ARCH.call('list');if(r.ok){cloud=true;const seen=new Set([...out.values()].map(x=>x.e+x.t));for(const x of(await r.json()).items||[]){const kd=x.kind||'';
@@ -6910,21 +6918,21 @@ const USE=(()=>{const KEY='moda-use',GAP=10*60e3;let busy=false,hidAt=0;
  // captures made before the log existed and still stored on this phone get their record too
  async function back(){try{const l=list(),has=new Set(l.map(x=>x.id)),n=[];for(const[k,v]of Object.entries(await DB.all()||{})){if(!v)continue;const m=/^cap-([a-z0-9]+)-(?:foto-)?(\d{13})$/.exec(k),id=m?(typeof v.ok==='boolean'?`use-cap-${m[1]}-${v.ok?1:0}-${m[2]}`:''):/^try-/.test(k)&&v.type==='try'&&v.date?'use-try-'+v.date:'';if(id&&!has.has(id))n.push({id})}
   if(n.length)put([...n,...list()])}catch(e){}flush()}
- return{open,all,back}})();
-{const X={de:{h:'Nutzung',b:'Nutzung anzeigen',n:'Zeigt jedes Öffnen der App und jede Aufnahme mit Tag und Uhrzeit. In der Cloud gespeichert werden nur Zeit, Art und Gerätename, keine Bilder.',open:'App geöffnet',try:'Anprobe erstellt',cap:'Aufnahme',bad:'nicht verwertbar',sum:(o,c,g,t)=>`${o} × geöffnet · ${c} Aufnahmen (${g} gültig) · ${t} Anproben`,none:'Noch keine Einträge.',copy:'Kopieren',copied:'Kopiert ✓',off:'Die Cloud ist gerade nicht erreichbar. Angezeigt wird nur dieses Gerät.'},
- en:{h:'Usage',b:'Show usage',n:'Shows every opening of the app and every capture with day and time. Only time, kind and device name are stored in the cloud, no pictures.',open:'App opened',try:'Try-on created',cap:'Capture',bad:'not usable',sum:(o,c,g,t)=>`${o} × opened · ${c} captures (${g} valid) · ${t} try-ons`,none:'No entries yet.',copy:'Copy',copied:'Copied ✓',off:'The cloud cannot be reached right now. Only this device is shown.'}};
+ return{open,all,back,uaModel}})();
+{const X={de:{h:'Nutzung',b:'Nutzung anzeigen',n:'Zeigt jedes Öffnen der App und jede Aufnahme mit Tag und Uhrzeit. In der Cloud gespeichert werden nur Zeit, Art und Gerätename, keine Bilder.',open:'App geöffnet',try:'Anprobe erstellt',cap:'Aufnahme',bad:'nicht verwertbar',sum:(o,c,g,t)=>`${o} × geöffnet · ${c} Aufnahmen (${g} gültig) · ${t} Anproben`,none:'Noch keine Einträge.',copy:'Kopieren',copied:'Kopiert ✓',name:'Name dieses Geräts',save:'Speichern',saved:'Gespeichert ✓',off:'Die Cloud ist gerade nicht erreichbar. Angezeigt wird nur dieses Gerät.'},
+ en:{h:'Usage',b:'Show usage',n:'Shows every opening of the app and every capture with day and time. Only time, kind and device name are stored in the cloud, no pictures.',open:'App opened',try:'Try-on created',cap:'Capture',bad:'not usable',sum:(o,c,g,t)=>`${o} × opened · ${c} captures (${g} valid) · ${t} try-ons`,none:'No entries yet.',copy:'Copy',copied:'Copied ✓',name:'Name of this device',save:'Save',saved:'Saved ✓',off:'The cloud cannot be reached right now. Only this device is shown.'}};
  const x=k=>X[LANG==='de'?'de':'en'][k],nm=e=>e.e==='cap'?`${x('cap')}: ${(T('shots')[SHOTK.indexOf(e.k)]||[e.k])[0]}${e.ok?'':' · '+x('bad')}`:x(e.e);
  const hm=t=>new Date(t).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}),dl=t=>new Date(t).toLocaleDateString(loc(),{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
  const sum=l=>x('sum')(l.filter(e=>e.e==='open').length,l.filter(e=>e.e==='cap').length,l.filter(e=>e.e==='cap'&&e.ok).length,l.filter(e=>e.e==='try').length);
- const st=document.createElement('style');st.textContent='#useSet{display:block}#useSet h3{margin:0 0 6px}#useOut details{border-top:1px solid var(--line);padding:10px 0}#useOut summary{display:block;cursor:pointer;font-weight:700}#useOut summary small{display:block;font-weight:400;color:var(--mute)}#useOut ol{list-style:none;margin:8px 0 0;padding:0}#useOut li{display:flex;gap:12px;padding:4px 0}#useOut li time{flex:0 0 3.2em;font-variant-numeric:tabular-nums;color:var(--mute)}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='#useSet{display:block}#useSet h3{margin:0 0 6px}#useDev{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:16px}#useOut details{border-top:1px solid var(--line);padding:10px 0}#useOut summary{display:block;cursor:pointer;font-weight:700}#useOut summary small{display:block;font-weight:400;color:var(--mute)}#useOut ol{list-style:none;margin:8px 0 0;padding:0}#useOut li{display:flex;gap:12px;padding:4px 0}#useOut li time{flex:0 0 3.2em;font-variant-numeric:tabular-nums;color:var(--mute)}';document.head.appendChild(st);
  const box=document.createElement('div');box.id='useSet';box.className='recset srow';const host=document.querySelector('#settings [data-tab=test]');if(host)host.appendChild(box);let txt='';
- const ui=()=>{box.innerHTML=`<h3>${esc(x('h'))}</h3><p class="note">${esc(x('n'))}</p><button class="btn line" type="button" data-use="show">${esc(x('b'))}</button><div id="useOut"></div>`};
+ const ui=()=>{box.innerHTML=`<h3>${esc(x('h'))}</h3><p class="note">${esc(x('n'))}</p><label class="note">${esc(x('name'))}<input id="useDev" type="text" maxlength="24" autocomplete="off" value="${esc(ARCH.dev)}"></label><button class="btn line" type="button" data-use="name">${esc(x('save'))}</button> <button class="btn line" type="button" data-use="show">${esc(x('b'))}</button><div id="useOut"></div>`};
  const show=async()=>{const o=$('#useOut');o.innerHTML=`<p class="note">${LOADH()}</p>`;const{ev,cloud}=await USE.all();if(!o.isConnected)return;
   if(!ev.length){o.innerHTML=`<p class="note">${esc(x('none'))}</p>`;return}
-  const days={};ev.forEach(e=>(days[dayKey(e.t)]||=[]).push(e));const many=new Set(ev.map(e=>e.dev)).size>1,line=e=>nm(e)+(many&&e.dev?' · '+e.dev:'');
+  const days={};ev.forEach(e=>(days[dayKey(e.t)]||=[]).push(e));const line=e=>nm(e)+(e.dev?' · '+e.dev:'');
   txt=[sum(ev),...Object.values(days).map(l=>`\n${dl(l[0].t)} · ${sum(l)}\n`+l.map(e=>`${hm(e.t)}  ${line(e)}`).join('\n'))].join('\n');
   o.innerHTML=(cloud===false?`<p class="note">${esc(x('off'))}</p>`:'')+`<p><b>${esc(sum(ev))}</b></p>`+Object.values(days).map((l,i)=>`<details${i?'':' open'}><summary>${esc(dl(l[0].t))}<small>${esc(sum(l))}</small></summary><ol>${l.map(e=>`<li><time>${hm(e.t)}</time><span>${esc(line(e))}</span></li>`).join('')}</ol></details>`).join('')+`<button class="btn line" type="button" data-use="copy">${esc(x('copy'))}</button>`};
- box.addEventListener('click',async e=>{const b=e.target.closest('[data-use]');if(!b)return;if(b.dataset.use==='show')show();else{try{await navigator.clipboard.writeText(txt);b.textContent=x('copied')}catch(err){}}});
+ box.addEventListener('click',async e=>{const b=e.target.closest('[data-use]');if(!b)return;if(b.dataset.use==='show')show();else if(b.dataset.use==='name'){const v=$('#useDev').value.trim();if(v){ARCH.dev=v;b.textContent=x('saved')}}else{try{await navigator.clipboard.writeText(txt);b.textContent=x('copied')}catch(err){}}});
  const f=R.settings;R.settings=function(...a){const r=f.apply(this,a);try{ui()}catch(e){}return r}}
 USE.open();setTimeout(()=>USE.back(),6000);
 applyStatic();
