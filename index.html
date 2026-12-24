@@ -6330,7 +6330,7 @@ async function bodyCrop(b){/* shoulders to knees at full camera detail, so small
  const r=Math.min(1,1280/Math.max(x1-x0,y1-y0)),c=document.createElement('canvas');c.width=Math.round((x1-x0)*r);c.height=Math.round((y1-y0)*r);c.getContext('2d').drawImage(v,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
  return new Promise(res=>c.toBlob(res,'image/jpeg',.9))}
 /* test switch "Alles melden": every item the AI sees stops the scan, underwear included (named only, never asked to be taken off) */
-const strictOn=()=>{try{return localStorage.getItem('moda-strict')!=='0'}catch(e){return true}};/* on unless turned off */
+const strictOn=()=>{try{return localStorage.getItem('moda-strict')==='1'}catch(e){return false}};/* off unless turned on: it stops every scan done in underwear */
 function sTab(t){t=t||sessionStorage.getItem('moda-stab')||'scan';try{sessionStorage.setItem('moda-stab',t)}catch(e){}
  const L=LANG==='de'?{scan:'Scan',body:'Körper',test:'Test',media:'Medien'}:{scan:'Scan',body:'Body',test:'Test',media:'Media'};
  document.querySelectorAll('#sTabs [data-stab]').forEach(b=>{b.textContent=L[b.dataset.stab];b.setAttribute('aria-selected',b.dataset.stab===t)});
