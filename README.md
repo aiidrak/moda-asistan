@@ -8,4 +8,4 @@ Team only: the link is used by the team only. A new device sets itself up on fir
 
 `hologram.html` is a trial copy of the app for the hologram scan: the same app and the same scan rules, but on the front and back scan steps the card shows a blue hologram built from the live pose landmarks (never the camera image) instead of the avatar. During each shot the hologram is scanned in from the feet up, then the standard base suit (socks, leggings, long-sleeved top) is woven on from the feet up. `index.html` is unchanged.
 
-Usage log: the app notes each opening and each capture (time, kind, device name; no pictures) as empty `use-*.json` records in the archive, on every device with a code, also when the upload of captures is off. Settings > Test > Nutzung lists them by day.
+Usage log: the app notes each opening, each capture, each unfinished body scan with its step and reason, try-on photos and scanned garments (time, kind, device name; no pictures) as empty `use-*.json` records in the archive, on every device with a code, also when the upload of captures is off. Settings > Test > Nutzung lists them by day.
